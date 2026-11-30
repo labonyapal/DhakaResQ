@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" font-family="Inter,Segoe UI,sans-serif">
+<rect width="860" height="340" fill="#ffffff"/>
+<text x="64" y="22" font-size="15" font-weight="600" fill="#1d1d1b">Unmet resource slots</text>
+<text x="64" y="38" font-size="11" fill="#6b6a64">mean ± 1 SD over solver seeds · unit: slots</text>
+<line x1="64" x2="840" y1="276.0" y2="276.0" stroke="#e6e5e0"/>
+<text x="58" y="280.0" font-size="10" text-anchor="end" fill="#6b6a64">0</text>
+<line x1="64" x2="840" y1="219.0" y2="219.0" stroke="#e6e5e0"/>
+<text x="58" y="223.0" font-size="10" text-anchor="end" fill="#6b6a64">134</text>
+<line x1="64" x2="840" y1="162.0" y2="162.0" stroke="#e6e5e0"/>
+<text x="58" y="166.0" font-size="10" text-anchor="end" fill="#6b6a64">268</text>
+<line x1="64" x2="840" y1="105.0" y2="105.0" stroke="#e6e5e0"/>
+<text x="58" y="109.0" font-size="10" text-anchor="end" fill="#6b6a64">402</text>
+<line x1="64" x2="840" y1="48.0" y2="48.0" stroke="#e6e5e0"/>
+<text x="58" y="52.0" font-size="10" text-anchor="end" fill="#6b6a64">536</text>
+<rect x="87.7" y="275.6" width="26.0" height="0.5" fill="#2a78d6"/>
+<rect x="115.7" y="275.6" width="26.0" height="0.5" fill="#eb6834"/>
+<rect x="143.7" y="275.6" width="26.0" height="0.5" fill="#1baf7a"/>
+<text x="128.7" y="294" font-size="11" text-anchor="middle" fill="#1d1d1b">small-ample</text>
+<text x="128.7" y="308" font-size="10" text-anchor="middle" fill="#6b6a64">25 inc · 65 vars</text>
+<rect x="217.0" y="272.2" width="26.0" height="3.8" fill="#2a78d6"/>
+<rect x="245.0" y="272.2" width="26.0" height="3.8" fill="#eb6834"/>
+<rect x="273.0" y="272.2" width="26.0" height="3.8" fill="#1baf7a"/>
+<text x="258.0" y="294" font-size="11" text-anchor="middle" fill="#1d1d1b">small-scarce</text>
+<text x="258.0" y="308" font-size="10" text-anchor="middle" fill="#6b6a64">25 inc · 58 vars</text>
+<rect x="346.3" y="275.2" width="26.0" height="0.8" fill="#2a78d6"/>
+<rect x="374.3" y="275.2" width="26.0" height="0.8" fill="#eb6834"/>
+<path d="M402.3,276.0 V274.6 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#1baf7a"><title>MC · medium-ample: 12.67 ± 2.05</title></path>
+<path d="M415.3,269.7 V271.5 M412.3,269.7 h6 M412.3,271.5 h6" stroke="#1d1d1b" stroke-width="1"/>
+<text x="387.3" y="294" font-size="11" text-anchor="middle" fill="#1d1d1b">medium-ample</text>
+<text x="387.3" y="308" font-size="10" text-anchor="middle" fill="#6b6a64">100 inc · 196 vars</text>
+<path d="M475.7,276.0 V229.9 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#2a78d6"><title>BT · medium-scarce: 118.00 ± 0.00</title></path>
+<path d="M503.7,276.0 V230.7 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#eb6834"><title>CBJ · medium-scarce: 116.00 ± 0.00</title></path>
+<path d="M531.7,276.0 V231.6 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#1baf7a"><title>MC · medium-scarce: 114.00 ± 0.82</title></path>
+<path d="M544.7,227.2 V227.9 M541.7,227.2 h6 M541.7,227.9 h6" stroke="#1d1d1b" stroke-width="1"/>
+<text x="516.7" y="294" font-size="11" text-anchor="middle" fill="#1d1d1b">medium-scarce</text>
+<text x="516.7" y="308" font-size="10" text-anchor="middle" fill="#6b6a64">100 inc · 201 vars</text>
+<path d="M605.0,276.0 V141.5 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#2a78d6"><title>BT · large-normal: 326.00 ± 0.00</title></path>
+<path d="M633.0,276.0 V137.2 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#eb6834"><title>CBJ · large-normal: 336.00 ± 0.00</title></path>
+<path d="M661.0,276.0 V142.2 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#1baf7a"><title>MC · large-normal: 324.33 ± 1.25</title></path>
+<path d="M674.0,137.6 V138.7 M671.0,137.6 h6 M671.0,138.7 h6" stroke="#1d1d1b" stroke-width="1"/>
+<text x="646.0" y="294" font-size="11" text-anchor="middle" fill="#1d1d1b">large-normal</text>
+<text x="646.0" y="308" font-size="10" text-anchor="middle" fill="#6b6a64">280 inc · 574 vars</text>
+<path d="M734.3,276.0 V76.4 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#2a78d6"><title>BT · large-scarce: 479.00 ± 0.00</title></path>
+<path d="M762.3,276.0 V80.3 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#eb6834"><title>CBJ · large-scarce: 470.00 ± 0.00</title></path>
+<path d="M790.3,276.0 V82.7 q0,-4 4,-4 h18.0 q4,0 4,4 V276.0 Z" fill="#1baf7a"><title>MC · large-scarce: 464.33 ± 1.25</title></path>
+<path d="M803.3,78.1 V79.2 M800.3,78.1 h6 M800.3,79.2 h6" stroke="#1d1d1b" stroke-width="1"/>
+<text x="775.3" y="294" font-size="11" text-anchor="middle" fill="#1d1d1b">large-scarce</text>
+<text x="775.3" y="308" font-size="10" text-anchor="middle" fill="#6b6a64">280 inc · 598 vars</text>
+<rect x="64" y="324" width="10" height="10" rx="2" fill="#2a78d6"/><text x="78" y="333" font-size="11" fill="#1d1d1b">Backtracking (FC)</text>
+<rect x="214" y="324" width="10" height="10" rx="2" fill="#eb6834"/><text x="228" y="333" font-size="11" fill="#1d1d1b">CBJ</text>
+<rect x="364" y="324" width="10" height="10" rx="2" fill="#1baf7a"/><text x="378" y="333" font-size="11" fill="#1d1d1b">Min-Conflicts</text>
+<line x1="64" x2="840" y1="276" y2="276" stroke="#9c9a92"/></svg>

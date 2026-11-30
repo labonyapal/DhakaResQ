@@ -1,0 +1,437 @@
+{
+  "note": "Hospital/fire-station locations from OpenStreetMap (ODbL); rescue bases are simulated. No unit counts are stored here.",
+  "bases": [
+    {
+      "id": "HSP-01",
+      "kind": "hospital",
+      "name": "AL-Barakah General Hospital",
+      "lat": 23.7410273,
+      "lon": 90.4186838,
+      "source": "OSM",
+      "osm_ref": "node/3731446676"
+    },
+    {
+      "id": "HSP-02",
+      "kind": "hospital",
+      "name": "Anwar Khan Modern Medical College Hospital",
+      "lat": 23.745296,
+      "lon": 90.3819718,
+      "source": "OSM",
+      "osm_ref": "node/4518419989"
+    },
+    {
+      "id": "HSP-03",
+      "kind": "hospital",
+      "name": "Bangladesh Medical College Hospital",
+      "lat": 23.7501949,
+      "lon": 90.3697475,
+      "source": "OSM",
+      "osm_ref": "node/1787174815"
+    },
+    {
+      "id": "HSP-04",
+      "kind": "hospital",
+      "name": "Dhaka Medical College Hospital",
+      "lat": 23.7259071,
+      "lon": 90.3980448,
+      "source": "OSM",
+      "osm_ref": "way/1049690948"
+    },
+    {
+      "id": "HSP-05",
+      "kind": "hospital",
+      "name": "Ibn Sina Medical College Hospital",
+      "lat": 23.7783842,
+      "lon": 90.3622462,
+      "source": "OSM",
+      "osm_ref": "way/369787789"
+    },
+    {
+      "id": "HSP-06",
+      "kind": "hospital",
+      "name": "Mugda Medical College Hospital",
+      "lat": 23.7325132,
+      "lon": 90.4300518,
+      "source": "OSM",
+      "osm_ref": "way/1100986259"
+    },
+    {
+      "id": "HSP-07",
+      "kind": "hospital",
+      "name": "Nibedita General Hospital",
+      "lat": 23.7179419,
+      "lon": 90.4159896,
+      "source": "OSM",
+      "osm_ref": "node/4388781962"
+    },
+    {
+      "id": "HSP-08",
+      "kind": "hospital",
+      "name": "Uttara Adhunik Medical College",
+      "lat": 23.8747993,
+      "lon": 90.396733,
+      "source": "OSM",
+      "osm_ref": "node/266877864"
+    },
+    {
+      "id": "HSP-09",
+      "kind": "hospital",
+      "name": "Abeer General Hospital",
+      "lat": 23.7480291,
+      "lon": 90.398816,
+      "source": "OSM",
+      "osm_ref": "node/11951698340"
+    },
+    {
+      "id": "HSP-10",
+      "kind": "hospital",
+      "name": "Aichi Medical College Hospital",
+      "lat": 23.7409807,
+      "lon": 90.4785129,
+      "source": "OSM",
+      "osm_ref": "node/11097917006"
+    },
+    {
+      "id": "HSP-11",
+      "kind": "hospital",
+      "name": "Al-Karim General Hospital limited",
+      "lat": 23.7131855,
+      "lon": 90.4306206,
+      "source": "OSM",
+      "osm_ref": "node/12057091932"
+    },
+    {
+      "id": "HSP-12",
+      "kind": "hospital",
+      "name": "Aleya Islam General Hospital",
+      "lat": 23.7171694,
+      "lon": 90.3719977,
+      "source": "OSM",
+      "osm_ref": "node/3528885127"
+    },
+    {
+      "id": "HSP-13",
+      "kind": "hospital",
+      "name": "Ashiyan Medical College Hospital",
+      "lat": 23.8351199,
+      "lon": 90.4535587,
+      "source": "OSM",
+      "osm_ref": "node/4608145192"
+    },
+    {
+      "id": "HSP-14",
+      "kind": "hospital",
+      "name": "Badda General Hospital",
+      "lat": 23.7844845,
+      "lon": 90.425671,
+      "source": "OSM",
+      "osm_ref": "node/7312606213"
+    },
+    {
+      "id": "HSP-15",
+      "kind": "hospital",
+      "name": "Bangladesh Institute of Dermatology STD And AIDS, Hospital",
+      "lat": 23.7840522,
+      "lon": 90.3518566,
+      "source": "OSM",
+      "osm_ref": "node/12518126187"
+    },
+    {
+      "id": "HSP-16",
+      "kind": "hospital",
+      "name": "Capital General Hospital",
+      "lat": 23.7023917,
+      "lon": 90.4191119,
+      "source": "OSM",
+      "osm_ref": "node/7539436885"
+    },
+    {
+      "id": "HSP-17",
+      "kind": "hospital",
+      "name": "Care Medical College Hospital Ltd",
+      "lat": 23.7688984,
+      "lon": 90.3686892,
+      "source": "OSM",
+      "osm_ref": "node/6900269026"
+    },
+    {
+      "id": "HSP-18",
+      "kind": "hospital",
+      "name": "Kurmitola General Hospital",
+      "lat": 23.8192874,
+      "lon": 90.409441,
+      "source": "OSM",
+      "osm_ref": "way/235430646"
+    },
+    {
+      "id": "HSP-19",
+      "kind": "hospital",
+      "name": "M H Samorita Hospital and Medical College",
+      "lat": 23.762861,
+      "lon": 90.4032113,
+      "source": "OSM",
+      "osm_ref": "way/490296860"
+    },
+    {
+      "id": "HSP-20",
+      "kind": "hospital",
+      "name": "Meghna General Hospital, General hospital, Islampur Rd, Dhaka",
+      "lat": 23.7113791,
+      "lon": 90.4038418,
+      "source": "OSM",
+      "osm_ref": "node/11749914986"
+    },
+    {
+      "id": "HSP-21",
+      "kind": "hospital",
+      "name": "Mirpur general hospital",
+      "lat": 23.8207664,
+      "lon": 90.367299,
+      "source": "OSM",
+      "osm_ref": "node/12216061701"
+    },
+    {
+      "id": "HSP-22",
+      "kind": "hospital",
+      "name": "National Healthcare Network, Ibrahim General Hospital, Hospital",
+      "lat": 23.8064718,
+      "lon": 90.367232,
+      "source": "OSM",
+      "osm_ref": "node/13264876696"
+    },
+    {
+      "id": "HSP-23",
+      "kind": "hospital",
+      "name": "National Institute of Diseases of the Chest & Hospital",
+      "lat": 23.7762603,
+      "lon": 90.4087339,
+      "source": "OSM",
+      "osm_ref": "node/2993197559"
+    },
+    {
+      "id": "HSP-24",
+      "kind": "hospital",
+      "name": "Sikder Medical College Hospital",
+      "lat": 23.740944,
+      "lon": 90.3587459,
+      "source": "OSM",
+      "osm_ref": "node/3320927147"
+    },
+    {
+      "id": "FST-01",
+      "kind": "fire_station",
+      "name": "Bangladesh Fire Service & Civil Defence",
+      "lat": 23.7586196,
+      "lon": 90.373481,
+      "source": "OSM",
+      "osm_ref": "way/1531151893"
+    },
+    {
+      "id": "FST-02",
+      "kind": "fire_station",
+      "name": "Colombo Fire Station Head Office",
+      "lat": 23.7885173,
+      "lon": 90.4197982,
+      "source": "OSM",
+      "osm_ref": "node/2419473509"
+    },
+    {
+      "id": "FST-03",
+      "kind": "fire_station",
+      "name": "Dhaka Inland Container Depot (ICD) Fire Station",
+      "lat": 23.7254232,
+      "lon": 90.4285611,
+      "source": "OSM",
+      "osm_ref": "node/12043386528"
+    },
+    {
+      "id": "FST-04",
+      "kind": "fire_station",
+      "name": "Fire Service & Civil Defence",
+      "lat": 23.7645212,
+      "lon": 90.4006231,
+      "source": "OSM",
+      "osm_ref": "node/4524600092"
+    },
+    {
+      "id": "FST-05",
+      "kind": "fire_station",
+      "name": "Fire Service & Civil Defence",
+      "lat": 23.7227188,
+      "lon": 90.4063208,
+      "source": "OSM",
+      "osm_ref": "way/234114776"
+    },
+    {
+      "id": "FST-06",
+      "kind": "fire_station",
+      "name": "Fire Service & Civil Defence",
+      "lat": 23.7244401,
+      "lon": 90.371201,
+      "source": "OSM",
+      "osm_ref": "way/463407071"
+    },
+    {
+      "id": "FST-07",
+      "kind": "fire_station",
+      "name": "Fire Service and Civil Defence Khilgao",
+      "lat": 23.746025,
+      "lon": 90.4307839,
+      "source": "OSM",
+      "osm_ref": "node/6534986752"
+    },
+    {
+      "id": "FST-08",
+      "kind": "fire_station",
+      "name": "Fire Service and Civil Defence Station Baridhara",
+      "lat": 23.7970301,
+      "lon": 90.4243521,
+      "source": "OSM",
+      "osm_ref": "way/323600522"
+    },
+    {
+      "id": "FST-09",
+      "kind": "fire_station",
+      "name": "Fire Station HSIA",
+      "lat": 23.8523935,
+      "lon": 90.3987611,
+      "source": "OSM",
+      "osm_ref": "node/3486588504"
+    },
+    {
+      "id": "FST-10",
+      "kind": "fire_station",
+      "name": "Hazaribag Fire Station",
+      "lat": 23.7474836,
+      "lon": 90.3870934,
+      "source": "OSM",
+      "osm_ref": "way/1129736047"
+    },
+    {
+      "id": "FST-11",
+      "kind": "fire_station",
+      "name": "Kotowali Fire Station",
+      "lat": 23.7065453,
+      "lon": 90.4088572,
+      "source": "OSM",
+      "osm_ref": "node/513000466"
+    },
+    {
+      "id": "FST-12",
+      "kind": "fire_station",
+      "name": "Kurmitola Fire Station",
+      "lat": 23.8260087,
+      "lon": 90.4058564,
+      "source": "OSM",
+      "osm_ref": "node/4386346523"
+    },
+    {
+      "id": "FST-13",
+      "kind": "fire_station",
+      "name": "Lalbagh Fire Station",
+      "lat": 23.7216219,
+      "lon": 90.3903229,
+      "source": "OSM",
+      "osm_ref": "node/5233901522"
+    },
+    {
+      "id": "FST-14",
+      "kind": "fire_station",
+      "name": "Purbachal Fire Service & Civil Defence",
+      "lat": 23.8391773,
+      "lon": 90.4857914,
+      "source": "OSM",
+      "osm_ref": "node/9903237709"
+    },
+    {
+      "id": "FST-15",
+      "kind": "fire_station",
+      "name": "Rescue Fire Fighting Stationq",
+      "lat": 23.8342353,
+      "lon": 90.4137162,
+      "source": "OSM",
+      "osm_ref": "way/1301592200"
+    },
+    {
+      "id": "FST-16",
+      "kind": "fire_station",
+      "name": "Tongi Fire Service and Civil Defence Stationq",
+      "lat": 23.8899469,
+      "lon": 90.4022365,
+      "source": "OSM",
+      "osm_ref": "way/1301592205"
+    },
+    {
+      "id": "RSC-01",
+      "kind": "rescue_base",
+      "name": "Rescue Base – Mirpur (simulated)",
+      "lat": 23.8069,
+      "lon": 90.3687,
+      "source": "SIMULATED",
+      "osm_ref": null
+    },
+    {
+      "id": "RSC-02",
+      "kind": "rescue_base",
+      "name": "Rescue Base – Uttara (simulated)",
+      "lat": 23.874,
+      "lon": 90.399,
+      "source": "SIMULATED",
+      "osm_ref": null
+    },
+    {
+      "id": "RSC-03",
+      "kind": "rescue_base",
+      "name": "Rescue Base – Gulshan/Badda (simulated)",
+      "lat": 23.7805,
+      "lon": 90.425,
+      "source": "SIMULATED",
+      "osm_ref": null
+    },
+    {
+      "id": "RSC-04",
+      "kind": "rescue_base",
+      "name": "Rescue Base – Motijheel (simulated)",
+      "lat": 23.731,
+      "lon": 90.418,
+      "source": "SIMULATED",
+      "osm_ref": null
+    },
+    {
+      "id": "RSC-05",
+      "kind": "rescue_base",
+      "name": "Rescue Base – Dhanmondi (simulated)",
+      "lat": 23.747,
+      "lon": 90.374,
+      "source": "SIMULATED",
+      "osm_ref": null
+    },
+    {
+      "id": "RSC-06",
+      "kind": "rescue_base",
+      "name": "Rescue Base – Jatrabari (simulated)",
+      "lat": 23.71,
+      "lon": 90.435,
+      "source": "SIMULATED",
+      "osm_ref": null
+    },
+    {
+      "id": "RSC-07",
+      "kind": "rescue_base",
+      "name": "Rescue Base – Mohammadpur (simulated)",
+      "lat": 23.76,
+      "lon": 90.359,
+      "source": "SIMULATED",
+      "osm_ref": null
+    },
+    {
+      "id": "RSC-08",
+      "kind": "rescue_base",
+      "name": "Rescue Base – Tejgaon (simulated)",
+      "lat": 23.764,
+      "lon": 90.399,
+      "source": "SIMULATED",
+      "osm_ref": null
+    }
+  ]
+}

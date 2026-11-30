@@ -1,0 +1,37 @@
+{
+  "_note": "SIMULATION parameters (editable). Response windows are assignment parameters, not official Bangladesh standards.",
+  "response_windows_minutes": {"super_emergency": 30, "emergency": 60, "less_urgent": 120},
+  "turnout_minutes": 2.0,
+  "max_domain": 24,
+  "joint_rescue": true,
+  "scales": {
+    "small":  {"incidents": 25,  "arrival_span_minutes": 45},
+    "medium": {"incidents": 100, "arrival_span_minutes": 120},
+    "large":  {"incidents": 280, "arrival_span_minutes": 240}
+  },
+  "category_mix": {"medical": 0.32, "road_accident": 0.24, "fire": 0.16, "flood": 0.12,
+                   "manhole": 0.08, "earthquake": 0.08},
+  "severity_mix": {"1": 0.45, "2": 0.38, "3": 0.17},
+  "supply_levels": {
+    "scarce": {"ambulances_per_hospital": [1, 2], "fire_units_per_station": [1, 2], "teams_per_base": [2, 3], "unavailable_fraction": 0.15},
+    "normal": {"ambulances_per_hospital": [2, 3], "fire_units_per_station": [2, 3], "teams_per_base": [3, 5], "unavailable_fraction": 0.10},
+    "ample":  {"ambulances_per_hospital": [3, 5], "fire_units_per_station": [3, 4], "teams_per_base": [5, 7], "unavailable_fraction": 0.05}
+  },
+  "capability_rates": {
+    "ambulance": {"ALS": 0.45},
+    "fire": {"ladder": 0.30, "hazmat": 0.20},
+    "rescue": {"confined_space": 0.35, "water_rescue": 0.45, "collapse_search": 0.40},
+    "rescue_team_size_10_rate": 0.5,
+    "ambulance_capacity_2_rate": 0.4
+  },
+  "costs": {
+    "ambulance": {"base": 10, "per_km": 1.0},
+    "fire": {"base": 25, "per_km": 2.0},
+    "rescue": {"base": 15, "per_km": 1.5}
+  },
+  "road_condition_levels": {
+    "none":   {"closures": 0,  "waterlog_zones": 0, "congestion_factor": 1.0},
+    "light":  {"closures": 6,  "waterlog_zones": 2, "congestion_factor": 1.1},
+    "heavy":  {"closures": 18, "waterlog_zones": 5, "congestion_factor": 1.3}
+  }
+}

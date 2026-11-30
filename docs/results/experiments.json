@@ -1,0 +1,7192 @@
+{
+ "generated_at": "2026-11-30T15:37:29+00:00",
+ "environment": {
+  "python": "3.15.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpu_count": 28
+ },
+ "database": "postgresql",
+ "limits": {
+  "time_limit_s": 10.0,
+  "node_limit": 200000,
+  "max_iterations": 20000,
+  "max_restarts": 5,
+  "seed": 42,
+  "solver_seeds": [
+   1,
+   2,
+   3
+  ]
+ },
+ "scenarios": [
+  {
+   "label": "small-ample",
+   "scenario_id": 2,
+   "params": {
+    "scale": "small",
+    "seed": 101,
+    "incident_count": null,
+    "supply_level": "ample",
+    "road_level": "light",
+    "arrival_span_minutes": null,
+    "budget": null,
+    "name": "EXP small-ample seed 101"
+   },
+   "incidents": 25,
+   "units": 203,
+   "units_available": 191,
+   "variables": 65,
+   "routing_ms": 3980.5,
+   "ac3": {
+    "consistent": true,
+    "variables": 65,
+    "arcs_initial": 1306,
+    "arcs_processed": 1306,
+    "revisions": 0,
+    "values_removed": 0,
+    "constraint_checks": 0,
+    "time_ms": 1.064,
+    "domain_total_before": 1369,
+    "domain_total_after": 1369,
+    "domain_mean_before": 21.062,
+    "domain_mean_after": 21.062,
+    "unary_wipeouts": 1,
+    "ac3_wipeouts": 0
+   },
+   "ac3_wipeouts": 0,
+   "unary_wipeouts": 1,
+   "batch_id": "6086bfac87a5",
+   "aggregate": {
+    "backtracking": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 359.6063,
+      "std": 59.2866,
+      "min": 280.936,
+      "max": 424.053
+     },
+     "ac3_ms": {
+      "mean": 1.632,
+      "std": 0.0,
+      "min": 1.632,
+      "max": 1.632
+     },
+     "total_ms": {
+      "mean": 376.1577,
+      "std": 59.3089,
+      "min": 297.472,
+      "max": 440.655
+     },
+     "nodes": {
+      "mean": 200027.0,
+      "std": 0.0,
+      "min": 200027,
+      "max": 200027
+     },
+     "constraint_checks": {
+      "mean": 84510.0,
+      "std": 0.0,
+      "min": 84510,
+      "max": 84510
+     },
+     "backtracks": {
+      "mean": 11564.0,
+      "std": 0.0,
+      "min": 11564,
+      "max": 11564
+     },
+     "incidents_fully_served": {
+      "mean": 24.0,
+      "std": 0.0,
+      "min": 24,
+      "max": 24
+     },
+     "incidents_fully_served_pct": {
+      "mean": 96.0,
+      "std": 0.0,
+      "min": 96.0,
+      "max": 96.0
+     },
+     "slots_filled": {
+      "mean": 64.0,
+      "std": 0.0,
+      "min": 64,
+      "max": 64
+     },
+     "slots_filled_pct": {
+      "mean": 98.46,
+      "std": 0.0,
+      "min": 98.46,
+      "max": 98.46
+     },
+     "slots_unmet": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+     },
+     "unmet_weight": {
+      "mean": 124.0,
+      "std": 0.0,
+      "min": 124,
+      "max": 124
+     },
+     "avg_travel_minutes": {
+      "mean": 18.27,
+      "std": 0.0,
+      "min": 18.27,
+      "max": 18.27
+     },
+     "total_route_km": {
+      "mean": 405.47,
+      "std": 0.0,
+      "min": 405.47,
+      "max": 405.47
+     },
+     "total_cost": {
+      "mean": 1548.27,
+      "std": 0.0,
+      "min": 1548.27,
+      "max": 1548.27
+     },
+     "utilization_pct": {
+      "mean": 33.51,
+      "std": 0.0,
+      "min": 33.51,
+      "max": 33.51
+     },
+     "served_super_emergency": {
+      "mean": 7.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 14.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 3.0,
+      "std": 0.0
+     }
+    },
+    "cbj": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 999.07,
+      "std": 15.9456,
+      "min": 978.938,
+      "max": 1017.935
+     },
+     "ac3_ms": {
+      "mean": 1.632,
+      "std": 0.0,
+      "min": 1.632,
+      "max": 1.632
+     },
+     "total_ms": {
+      "mean": 1016.026,
+      "std": 16.2216,
+      "min": 995.649,
+      "max": 1035.341
+     },
+     "nodes": {
+      "mean": 200002.0,
+      "std": 0.0,
+      "min": 200002,
+      "max": 200002
+     },
+     "constraint_checks": {
+      "mean": 102295.0,
+      "std": 0.0,
+      "min": 102295,
+      "max": 102295
+     },
+     "backtracks": {
+      "mean": 8348.0,
+      "std": 0.0,
+      "min": 8348,
+      "max": 8348
+     },
+     "backjumps": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "incidents_fully_served": {
+      "mean": 24.0,
+      "std": 0.0,
+      "min": 24,
+      "max": 24
+     },
+     "incidents_fully_served_pct": {
+      "mean": 96.0,
+      "std": 0.0,
+      "min": 96.0,
+      "max": 96.0
+     },
+     "slots_filled": {
+      "mean": 64.0,
+      "std": 0.0,
+      "min": 64,
+      "max": 64
+     },
+     "slots_filled_pct": {
+      "mean": 98.46,
+      "std": 0.0,
+      "min": 98.46,
+      "max": 98.46
+     },
+     "slots_unmet": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+     },
+     "unmet_weight": {
+      "mean": 124.0,
+      "std": 0.0,
+      "min": 124,
+      "max": 124
+     },
+     "avg_travel_minutes": {
+      "mean": 18.18,
+      "std": 0.0,
+      "min": 18.18,
+      "max": 18.18
+     },
+     "total_route_km": {
+      "mean": 402.37,
+      "std": 0.0,
+      "min": 402.37,
+      "max": 402.37
+     },
+     "total_cost": {
+      "mean": 1546.0,
+      "std": 0.0,
+      "min": 1546.0,
+      "max": 1546.0
+     },
+     "utilization_pct": {
+      "mean": 33.51,
+      "std": 0.0,
+      "min": 33.51,
+      "max": 33.51
+     },
+     "served_super_emergency": {
+      "mean": 7.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 14.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 3.0,
+      "std": 0.0
+     }
+    },
+    "min_conflicts": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 179.4863,
+      "std": 8.2469,
+      "min": 171.823,
+      "max": 190.932
+     },
+     "ac3_ms": {
+      "mean": 1.632,
+      "std": 0.0,
+      "min": 1.632,
+      "max": 1.632
+     },
+     "total_ms": {
+      "mean": 196.3207,
+      "std": 8.5994,
+      "min": 188.442,
+      "max": 208.283
+     },
+     "nodes": {
+      "mean": 10003.3333,
+      "std": 0.9428,
+      "min": 10002,
+      "max": 10004
+     },
+     "constraint_checks": {
+      "mean": 8963.3333,
+      "std": 204.5358,
+      "min": 8712,
+      "max": 9213
+     },
+     "iterations": {
+      "mean": 10003.3333,
+      "std": 0.9428,
+      "min": 10002,
+      "max": 10004
+     },
+     "restarts": {
+      "mean": 5.0,
+      "std": 0.0,
+      "min": 5,
+      "max": 5
+     },
+     "best_conflict_score": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "feasibility_rate": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "incidents_fully_served": {
+      "mean": 24.0,
+      "std": 0.0,
+      "min": 24,
+      "max": 24
+     },
+     "incidents_fully_served_pct": {
+      "mean": 96.0,
+      "std": 0.0,
+      "min": 96.0,
+      "max": 96.0
+     },
+     "slots_filled": {
+      "mean": 64.0,
+      "std": 0.0,
+      "min": 64,
+      "max": 64
+     },
+     "slots_filled_pct": {
+      "mean": 98.46,
+      "std": 0.0,
+      "min": 98.46,
+      "max": 98.46
+     },
+     "slots_unmet": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1,
+      "max": 1
+     },
+     "unmet_weight": {
+      "mean": 124.0,
+      "std": 0.0,
+      "min": 124,
+      "max": 124
+     },
+     "avg_travel_minutes": {
+      "mean": 12.7833,
+      "std": 0.1008,
+      "min": 12.68,
+      "max": 12.92
+     },
+     "total_route_km": {
+      "mean": 241.4933,
+      "std": 3.4597,
+      "min": 236.7,
+      "max": 244.74
+     },
+     "total_cost": {
+      "mean": 1343.3633,
+      "std": 12.1101,
+      "min": 1331.21,
+      "max": 1359.89
+     },
+     "utilization_pct": {
+      "mean": 34.2033,
+      "std": 0.2451,
+      "min": 34.03,
+      "max": 34.55
+     },
+     "served_super_emergency": {
+      "mean": 7.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 14.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 3.0,
+      "std": 0.0
+     }
+    }
+   },
+   "runs": [
+    {
+     "id": 2,
+     "algorithm": "backtracking",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 424.053,
+      "total_ms": 440.655
+     },
+     "solver_stats": {
+      "nodes": 200027,
+      "backtracks": 11564,
+      "fc_wipeouts": 0,
+      "bound_prunes": 188391,
+      "budget_prunes": 0,
+      "solutions": 10,
+      "max_depth": 65,
+      "constraint_checks": 84510,
+      "time_ms": 424.053,
+      "first_solution_ms": 5.82,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 124,
+      "best_travel": 1169.544,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 1169.54,
+      "avg_travel_minutes": 18.27,
+      "total_route_km": 405.47,
+      "avg_route_km": 6.335,
+      "total_cost": 1548.27,
+      "units_used": 64,
+      "units_available": 191,
+      "utilization_pct": 33.51,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 3,
+     "algorithm": "cbj",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 978.938,
+      "total_ms": 995.649
+     },
+     "solver_stats": {
+      "nodes": 200002,
+      "backtracks": 8348,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 140404,
+      "budget_prunes": 0,
+      "solutions": 10,
+      "max_depth": 65,
+      "constraint_checks": 102295,
+      "time_ms": 978.938,
+      "first_solution_ms": 1.74,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 124,
+      "best_travel": 1163.553,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 1163.55,
+      "avg_travel_minutes": 18.18,
+      "total_route_km": 402.37,
+      "avg_route_km": 6.287,
+      "total_cost": 1546.0,
+      "units_used": 64,
+      "units_available": 191,
+      "utilization_pct": 33.51,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 4,
+     "algorithm": "min_conflicts",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 171.823,
+      "total_ms": 188.442
+     },
+     "solver_stats": {
+      "iterations": 10004,
+      "restarts": 5,
+      "repair_steps": 1,
+      "improve_steps": 9997,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 12.27,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 8712,
+      "time_ms": 171.823,
+      "first_solution_ms": 12.27,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 124,
+      "best_travel": 811.283,
+      "nodes": 10004,
+      "seed": 1,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 811.28,
+      "avg_travel_minutes": 12.68,
+      "total_route_km": 236.7,
+      "avg_route_km": 3.698,
+      "total_cost": 1331.21,
+      "units_used": 65,
+      "units_available": 191,
+      "utilization_pct": 34.03,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 5,
+     "algorithm": "backtracking",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 373.83,
+      "total_ms": 390.346
+     },
+     "solver_stats": {
+      "nodes": 200027,
+      "backtracks": 11564,
+      "fc_wipeouts": 0,
+      "bound_prunes": 188391,
+      "budget_prunes": 0,
+      "solutions": 10,
+      "max_depth": 65,
+      "constraint_checks": 84510,
+      "time_ms": 373.83,
+      "first_solution_ms": 6.48,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 124,
+      "best_travel": 1169.544,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 1169.54,
+      "avg_travel_minutes": 18.27,
+      "total_route_km": 405.47,
+      "avg_route_km": 6.335,
+      "total_cost": 1548.27,
+      "units_used": 64,
+      "units_available": 191,
+      "utilization_pct": 33.51,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 6,
+     "algorithm": "cbj",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 1000.337,
+      "total_ms": 1017.088
+     },
+     "solver_stats": {
+      "nodes": 200002,
+      "backtracks": 8348,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 140404,
+      "budget_prunes": 0,
+      "solutions": 10,
+      "max_depth": 65,
+      "constraint_checks": 102295,
+      "time_ms": 1000.337,
+      "first_solution_ms": 3.6,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 124,
+      "best_travel": 1163.553,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 1163.55,
+      "avg_travel_minutes": 18.18,
+      "total_route_km": 402.37,
+      "avg_route_km": 6.287,
+      "total_cost": 1546.0,
+      "units_used": 64,
+      "units_available": 191,
+      "utilization_pct": 33.51,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 7,
+     "algorithm": "min_conflicts",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 175.704,
+      "total_ms": 192.237
+     },
+     "solver_stats": {
+      "iterations": 10002,
+      "restarts": 5,
+      "repair_steps": 0,
+      "improve_steps": 9996,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 6.68,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 9213,
+      "time_ms": 175.704,
+      "first_solution_ms": 6.68,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 124,
+      "best_travel": 815.791,
+      "nodes": 10002,
+      "seed": 2,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 815.79,
+      "avg_travel_minutes": 12.75,
+      "total_route_km": 244.74,
+      "avg_route_km": 3.824,
+      "total_cost": 1359.89,
+      "units_used": 66,
+      "units_available": 191,
+      "utilization_pct": 34.55,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 8,
+     "algorithm": "backtracking",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 280.936,
+      "total_ms": 297.472
+     },
+     "solver_stats": {
+      "nodes": 200027,
+      "backtracks": 11564,
+      "fc_wipeouts": 0,
+      "bound_prunes": 188391,
+      "budget_prunes": 0,
+      "solutions": 10,
+      "max_depth": 65,
+      "constraint_checks": 84510,
+      "time_ms": 280.936,
+      "first_solution_ms": 4.21,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 124,
+      "best_travel": 1169.544,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 1169.54,
+      "avg_travel_minutes": 18.27,
+      "total_route_km": 405.47,
+      "avg_route_km": 6.335,
+      "total_cost": 1548.27,
+      "units_used": 64,
+      "units_available": 191,
+      "utilization_pct": 33.51,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 9,
+     "algorithm": "cbj",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 1017.935,
+      "total_ms": 1035.341
+     },
+     "solver_stats": {
+      "nodes": 200002,
+      "backtracks": 8348,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 140404,
+      "budget_prunes": 0,
+      "solutions": 10,
+      "max_depth": 65,
+      "constraint_checks": 102295,
+      "time_ms": 1017.935,
+      "first_solution_ms": 2.86,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 124,
+      "best_travel": 1163.553,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 1163.55,
+      "avg_travel_minutes": 18.18,
+      "total_route_km": 402.37,
+      "avg_route_km": 6.287,
+      "total_cost": 1546.0,
+      "units_used": 64,
+      "units_available": 191,
+      "utilization_pct": 33.51,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 10,
+     "algorithm": "min_conflicts",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.348,
+      "build_ms": 15.161,
+      "ac3_ms": 1.632,
+      "solver_ms": 190.932,
+      "total_ms": 208.283
+     },
+     "solver_stats": {
+      "iterations": 10004,
+      "restarts": 5,
+      "repair_steps": 1,
+      "improve_steps": 9997,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 12.72,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 8965,
+      "time_ms": 190.932,
+      "first_solution_ms": 12.72,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 124,
+      "best_travel": 826.675,
+      "nodes": 10004,
+      "seed": 3,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 24,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 96.0,
+      "slots_total": 65,
+      "slots_filled": 64,
+      "slots_unmet": 1,
+      "slots_filled_pct": 98.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 8,
+        "fully_served_within_window": 7,
+        "slots": 32,
+        "slots_filled": 31
+       },
+       "emergency": {
+        "incidents": 14,
+        "fully_served_within_window": 14,
+        "slots": 30,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 3,
+        "fully_served_within_window": 3,
+        "slots": 3,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 124,
+      "total_travel_minutes": 826.68,
+      "avg_travel_minutes": 12.92,
+      "total_route_km": 243.04,
+      "avg_route_km": 3.798,
+      "total_cost": 1338.99,
+      "units_used": 65,
+      "units_available": 191,
+      "utilization_pct": 34.03,
+      "unmet_reason_counts": {
+       "No eligible rescue [confined_space]": 1
+      }
+     },
+     "violations": []
+    }
+   ]
+  },
+  {
+   "label": "small-scarce",
+   "scenario_id": 3,
+   "params": {
+    "scale": "small",
+    "seed": 102,
+    "incident_count": null,
+    "supply_level": "scarce",
+    "road_level": "heavy",
+    "arrival_span_minutes": null,
+    "budget": null,
+    "name": "EXP small-scarce seed 102"
+   },
+   "incidents": 25,
+   "units": 77,
+   "units_available": 65,
+   "variables": 58,
+   "routing_ms": 6068.9,
+   "ac3": {
+    "consistent": true,
+    "variables": 58,
+    "arcs_initial": 1074,
+    "arcs_processed": 1125,
+    "revisions": 6,
+    "values_removed": 6,
+    "constraint_checks": 2201,
+    "time_ms": 1.585,
+    "domain_total_before": 761,
+    "domain_total_after": 755,
+    "domain_mean_before": 13.121,
+    "domain_mean_after": 13.017,
+    "unary_wipeouts": 4,
+    "ac3_wipeouts": 0
+   },
+   "ac3_wipeouts": 0,
+   "unary_wipeouts": 4,
+   "batch_id": "82c4423423e0",
+   "aggregate": {
+    "backtracking": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 2844.5713,
+      "std": 30.1951,
+      "min": 2808.022,
+      "max": 2881.97
+     },
+     "ac3_ms": {
+      "mean": 1.541,
+      "std": 0.0,
+      "min": 1.541,
+      "max": 1.541
+     },
+     "total_ms": {
+      "mean": 2850.3187,
+      "std": 30.1719,
+      "min": 2813.798,
+      "max": 2887.689
+     },
+     "nodes": {
+      "mean": 200002.0,
+      "std": 0.0,
+      "min": 200002,
+      "max": 200002
+     },
+     "constraint_checks": {
+      "mean": 887721.0,
+      "std": 0.0,
+      "min": 887721,
+      "max": 887721
+     },
+     "backtracks": {
+      "mean": 85668.0,
+      "std": 0.0,
+      "min": 85668,
+      "max": 85668
+     },
+     "incidents_fully_served": {
+      "mean": 18.0,
+      "std": 0.0,
+      "min": 18,
+      "max": 18
+     },
+     "incidents_fully_served_pct": {
+      "mean": 72.0,
+      "std": 0.0,
+      "min": 72.0,
+      "max": 72.0
+     },
+     "slots_filled": {
+      "mean": 49.0,
+      "std": 0.0,
+      "min": 49,
+      "max": 49
+     },
+     "slots_filled_pct": {
+      "mean": 84.48,
+      "std": 0.0,
+      "min": 84.48,
+      "max": 84.48
+     },
+     "slots_unmet": {
+      "mean": 9.0,
+      "std": 0.0,
+      "min": 9,
+      "max": 9
+     },
+     "unmet_weight": {
+      "mean": 1137.0,
+      "std": 0.0,
+      "min": 1137,
+      "max": 1137
+     },
+     "avg_travel_minutes": {
+      "mean": 25.82,
+      "std": 0.0,
+      "min": 25.82,
+      "max": 25.82
+     },
+     "total_route_km": {
+      "mean": 403.74,
+      "std": 0.0,
+      "min": 403.74,
+      "max": 403.74
+     },
+     "total_cost": {
+      "mean": 1239.82,
+      "std": 0.0,
+      "min": 1239.82,
+      "max": 1239.82
+     },
+     "utilization_pct": {
+      "mean": 75.38,
+      "std": 0.0,
+      "min": 75.38,
+      "max": 75.38
+     },
+     "served_super_emergency": {
+      "mean": 2.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 13.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 3.0,
+      "std": 0.0
+     }
+    },
+    "cbj": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 761.728,
+      "std": 27.2155,
+      "min": 726.558,
+      "max": 792.853
+     },
+     "ac3_ms": {
+      "mean": 1.541,
+      "std": 0.0,
+      "min": 1.541,
+      "max": 1.541
+     },
+     "total_ms": {
+      "mean": 767.529,
+      "std": 27.2131,
+      "min": 732.353,
+      "max": 798.638
+     },
+     "nodes": {
+      "mean": 200006.0,
+      "std": 0.0,
+      "min": 200006,
+      "max": 200006
+     },
+     "constraint_checks": {
+      "mean": 396815.0,
+      "std": 0.0,
+      "min": 396815,
+      "max": 396815
+     },
+     "backtracks": {
+      "mean": 7991.0,
+      "std": 0.0,
+      "min": 7991,
+      "max": 7991
+     },
+     "backjumps": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "incidents_fully_served": {
+      "mean": 18.0,
+      "std": 0.0,
+      "min": 18,
+      "max": 18
+     },
+     "incidents_fully_served_pct": {
+      "mean": 72.0,
+      "std": 0.0,
+      "min": 72.0,
+      "max": 72.0
+     },
+     "slots_filled": {
+      "mean": 49.0,
+      "std": 0.0,
+      "min": 49,
+      "max": 49
+     },
+     "slots_filled_pct": {
+      "mean": 84.48,
+      "std": 0.0,
+      "min": 84.48,
+      "max": 84.48
+     },
+     "slots_unmet": {
+      "mean": 9.0,
+      "std": 0.0,
+      "min": 9,
+      "max": 9
+     },
+     "unmet_weight": {
+      "mean": 1137.0,
+      "std": 0.0,
+      "min": 1137,
+      "max": 1137
+     },
+     "avg_travel_minutes": {
+      "mean": 26.33,
+      "std": 0.0,
+      "min": 26.33,
+      "max": 26.33
+     },
+     "total_route_km": {
+      "mean": 414.01,
+      "std": 0.0,
+      "min": 414.01,
+      "max": 414.01
+     },
+     "total_cost": {
+      "mean": 1266.26,
+      "std": 0.0,
+      "min": 1266.26,
+      "max": 1266.26
+     },
+     "utilization_pct": {
+      "mean": 75.38,
+      "std": 0.0,
+      "min": 75.38,
+      "max": 75.38
+     },
+     "served_super_emergency": {
+      "mean": 2.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 13.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 3.0,
+      "std": 0.0
+     }
+    },
+    "min_conflicts": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 489.2963,
+      "std": 45.0644,
+      "min": 450.768,
+      "max": 552.525
+     },
+     "ac3_ms": {
+      "mean": 1.541,
+      "std": 0.0,
+      "min": 1.541,
+      "max": 1.541
+     },
+     "total_ms": {
+      "mean": 495.1987,
+      "std": 45.2614,
+      "min": 456.555,
+      "max": 558.712
+     },
+     "nodes": {
+      "mean": 10075.3333,
+      "std": 37.1872,
+      "min": 10031,
+      "max": 10122
+     },
+     "constraint_checks": {
+      "mean": 161557.6667,
+      "std": 11180.6598,
+      "min": 147263,
+      "max": 174558
+     },
+     "iterations": {
+      "mean": 10075.3333,
+      "std": 37.1872,
+      "min": 10031,
+      "max": 10122
+     },
+     "restarts": {
+      "mean": 5.0,
+      "std": 0.0,
+      "min": 5,
+      "max": 5
+     },
+     "best_conflict_score": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "feasibility_rate": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "incidents_fully_served": {
+      "mean": 18.3333,
+      "std": 0.4714,
+      "min": 18,
+      "max": 19
+     },
+     "incidents_fully_served_pct": {
+      "mean": 73.3333,
+      "std": 1.8856,
+      "min": 72.0,
+      "max": 76.0
+     },
+     "slots_filled": {
+      "mean": 49.0,
+      "std": 0.0,
+      "min": 49,
+      "max": 49
+     },
+     "slots_filled_pct": {
+      "mean": 84.48,
+      "std": 0.0,
+      "min": 84.48,
+      "max": 84.48
+     },
+     "slots_unmet": {
+      "mean": 9.0,
+      "std": 0.0,
+      "min": 9,
+      "max": 9
+     },
+     "unmet_weight": {
+      "mean": 1205.6667,
+      "std": 88.624,
+      "min": 1143,
+      "max": 1331
+     },
+     "avg_travel_minutes": {
+      "mean": 23.7733,
+      "std": 0.2504,
+      "min": 23.43,
+      "max": 24.02
+     },
+     "total_route_km": {
+      "mean": 369.0933,
+      "std": 3.4567,
+      "min": 364.21,
+      "max": 371.73
+     },
+     "total_cost": {
+      "mean": 1206.8667,
+      "std": 4.863,
+      "min": 1200.3,
+      "max": 1211.92
+     },
+     "utilization_pct": {
+      "mean": 77.9467,
+      "std": 0.726,
+      "min": 76.92,
+      "max": 78.46
+     },
+     "served_super_emergency": {
+      "mean": 2.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 12.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 4.333,
+      "std": 0.471
+     }
+    }
+   },
+   "runs": [
+    {
+     "id": 11,
+     "algorithm": "backtracking",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 2881.97,
+      "total_ms": 2887.689
+     },
+     "solver_stats": {
+      "nodes": 200002,
+      "backtracks": 85668,
+      "fc_wipeouts": 0,
+      "bound_prunes": 114272,
+      "budget_prunes": 0,
+      "solutions": 9,
+      "max_depth": 58,
+      "constraint_checks": 887721,
+      "time_ms": 2881.97,
+      "first_solution_ms": 2.17,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 1137,
+      "best_travel": 1265.141,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 18,
+      "incidents_partial": 4,
+      "incidents_unserved": 3,
+      "incidents_fully_served_pct": 72.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 20
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 13,
+        "slots": 26,
+        "slots_filled": 26
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 3,
+        "slots": 6,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 1137,
+      "total_travel_minutes": 1265.14,
+      "avg_travel_minutes": 25.82,
+      "total_route_km": 403.74,
+      "avg_route_km": 8.24,
+      "total_cost": 1239.82,
+      "units_used": 49,
+      "units_available": 65,
+      "utilization_pct": 75.38,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 1 feasible candidate": 2,
+       "All 24 feasible candidate": 3
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 12,
+     "algorithm": "cbj",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 765.773,
+      "total_ms": 771.596
+     },
+     "solver_stats": {
+      "nodes": 200006,
+      "backtracks": 7991,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 5489,
+      "budget_prunes": 0,
+      "solutions": 8,
+      "max_depth": 58,
+      "constraint_checks": 396815,
+      "time_ms": 765.773,
+      "first_solution_ms": 3.0,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 1137,
+      "best_travel": 1290.119,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 18,
+      "incidents_partial": 4,
+      "incidents_unserved": 3,
+      "incidents_fully_served_pct": 72.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 20
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 13,
+        "slots": 26,
+        "slots_filled": 26
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 3,
+        "slots": 6,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 1137,
+      "total_travel_minutes": 1290.12,
+      "avg_travel_minutes": 26.33,
+      "total_route_km": 414.01,
+      "avg_route_km": 8.449,
+      "total_cost": 1266.26,
+      "units_used": 49,
+      "units_available": 65,
+      "utilization_pct": 75.38,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 1 feasible candidate": 2,
+       "All 24 feasible candidate": 3
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 13,
+     "algorithm": "min_conflicts",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 450.768,
+      "total_ms": 456.555
+     },
+     "solver_stats": {
+      "iterations": 10031,
+      "restarts": 5,
+      "repair_steps": 6146,
+      "improve_steps": 3879,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 4.5,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 162852,
+      "time_ms": 450.768,
+      "first_solution_ms": 4.5,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 1143,
+      "best_travel": 1169.737,
+      "nodes": 10031,
+      "seed": 1,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 18,
+      "incidents_partial": 4,
+      "incidents_unserved": 3,
+      "incidents_fully_served_pct": 72.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 20
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 12,
+        "slots": 26,
+        "slots_filled": 25
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 4,
+        "slots": 6,
+        "slots_filled": 4
+       }
+      },
+      "unmet_weight": 1143,
+      "total_travel_minutes": 1169.74,
+      "avg_travel_minutes": 23.87,
+      "total_route_km": 371.34,
+      "avg_route_km": 7.578,
+      "total_cost": 1200.3,
+      "units_used": 50,
+      "units_available": 65,
+      "utilization_pct": 76.92,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 1 feasible candidate": 2,
+       "All 4 feasible candidate": 1,
+       "All 24 feasible candidate": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 14,
+     "algorithm": "backtracking",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 2808.022,
+      "total_ms": 2813.798
+     },
+     "solver_stats": {
+      "nodes": 200002,
+      "backtracks": 85668,
+      "fc_wipeouts": 0,
+      "bound_prunes": 114272,
+      "budget_prunes": 0,
+      "solutions": 9,
+      "max_depth": 58,
+      "constraint_checks": 887721,
+      "time_ms": 2808.022,
+      "first_solution_ms": 5.88,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 1137,
+      "best_travel": 1265.141,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 18,
+      "incidents_partial": 4,
+      "incidents_unserved": 3,
+      "incidents_fully_served_pct": 72.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 20
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 13,
+        "slots": 26,
+        "slots_filled": 26
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 3,
+        "slots": 6,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 1137,
+      "total_travel_minutes": 1265.14,
+      "avg_travel_minutes": 25.82,
+      "total_route_km": 403.74,
+      "avg_route_km": 8.24,
+      "total_cost": 1239.82,
+      "units_used": 49,
+      "units_available": 65,
+      "utilization_pct": 75.38,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 1 feasible candidate": 2,
+       "All 24 feasible candidate": 3
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 15,
+     "algorithm": "cbj",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 726.558,
+      "total_ms": 732.353
+     },
+     "solver_stats": {
+      "nodes": 200006,
+      "backtracks": 7991,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 5489,
+      "budget_prunes": 0,
+      "solutions": 8,
+      "max_depth": 58,
+      "constraint_checks": 396815,
+      "time_ms": 726.558,
+      "first_solution_ms": 1.84,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 1137,
+      "best_travel": 1290.119,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 18,
+      "incidents_partial": 4,
+      "incidents_unserved": 3,
+      "incidents_fully_served_pct": 72.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 20
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 13,
+        "slots": 26,
+        "slots_filled": 26
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 3,
+        "slots": 6,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 1137,
+      "total_travel_minutes": 1290.12,
+      "avg_travel_minutes": 26.33,
+      "total_route_km": 414.01,
+      "avg_route_km": 8.449,
+      "total_cost": 1266.26,
+      "units_used": 49,
+      "units_available": 65,
+      "utilization_pct": 75.38,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 1 feasible candidate": 2,
+       "All 24 feasible candidate": 3
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 16,
+     "algorithm": "min_conflicts",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 464.596,
+      "total_ms": 470.329
+     },
+     "solver_stats": {
+      "iterations": 10122,
+      "restarts": 5,
+      "repair_steps": 5707,
+      "improve_steps": 4409,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 2.66,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 174558,
+      "time_ms": 464.596,
+      "first_solution_ms": 2.66,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 1331,
+      "best_travel": 1148.114,
+      "nodes": 10122,
+      "seed": 2,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 19,
+      "incidents_partial": 4,
+      "incidents_unserved": 2,
+      "incidents_fully_served_pct": 76.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 19
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 12,
+        "slots": 26,
+        "slots_filled": 25
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 5,
+        "slots": 6,
+        "slots_filled": 5
+       }
+      },
+      "unmet_weight": 1331,
+      "total_travel_minutes": 1148.11,
+      "avg_travel_minutes": 23.43,
+      "total_route_km": 364.21,
+      "avg_route_km": 7.433,
+      "total_cost": 1208.38,
+      "units_used": 51,
+      "units_available": 65,
+      "utilization_pct": 78.46,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 2 feasible candidate": 1,
+       "All 1 feasible candidate": 2,
+       "All 4 feasible candidate": 1,
+       "All 24 feasible candidate": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 17,
+     "algorithm": "backtracking",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 2843.722,
+      "total_ms": 2849.469
+     },
+     "solver_stats": {
+      "nodes": 200002,
+      "backtracks": 85668,
+      "fc_wipeouts": 0,
+      "bound_prunes": 114272,
+      "budget_prunes": 0,
+      "solutions": 9,
+      "max_depth": 58,
+      "constraint_checks": 887721,
+      "time_ms": 2843.722,
+      "first_solution_ms": 4.28,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 1137,
+      "best_travel": 1265.141,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 18,
+      "incidents_partial": 4,
+      "incidents_unserved": 3,
+      "incidents_fully_served_pct": 72.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 20
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 13,
+        "slots": 26,
+        "slots_filled": 26
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 3,
+        "slots": 6,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 1137,
+      "total_travel_minutes": 1265.14,
+      "avg_travel_minutes": 25.82,
+      "total_route_km": 403.74,
+      "avg_route_km": 8.24,
+      "total_cost": 1239.82,
+      "units_used": 49,
+      "units_available": 65,
+      "utilization_pct": 75.38,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 1 feasible candidate": 2,
+       "All 24 feasible candidate": 3
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 18,
+     "algorithm": "cbj",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 792.853,
+      "total_ms": 798.638
+     },
+     "solver_stats": {
+      "nodes": 200006,
+      "backtracks": 7991,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 5489,
+      "budget_prunes": 0,
+      "solutions": 8,
+      "max_depth": 58,
+      "constraint_checks": 396815,
+      "time_ms": 792.853,
+      "first_solution_ms": 2.12,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 1137,
+      "best_travel": 1290.119,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 18,
+      "incidents_partial": 4,
+      "incidents_unserved": 3,
+      "incidents_fully_served_pct": 72.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 20
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 13,
+        "slots": 26,
+        "slots_filled": 26
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 3,
+        "slots": 6,
+        "slots_filled": 3
+       }
+      },
+      "unmet_weight": 1137,
+      "total_travel_minutes": 1290.12,
+      "avg_travel_minutes": 26.33,
+      "total_route_km": 414.01,
+      "avg_route_km": 8.449,
+      "total_cost": 1266.26,
+      "units_used": 49,
+      "units_available": 65,
+      "utilization_pct": 75.38,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 1 feasible candidate": 2,
+       "All 24 feasible candidate": 3
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 19,
+     "algorithm": "min_conflicts",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 0.939,
+      "build_ms": 3.592,
+      "ac3_ms": 1.541,
+      "solver_ms": 552.525,
+      "total_ms": 558.712
+     },
+     "solver_stats": {
+      "iterations": 10073,
+      "restarts": 5,
+      "repair_steps": 5980,
+      "improve_steps": 4087,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 3.61,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 147263,
+      "time_ms": 552.525,
+      "first_solution_ms": 3.61,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 1143,
+      "best_travel": 1176.735,
+      "nodes": 10073,
+      "seed": 3,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 25,
+      "incidents_fully_served": 18,
+      "incidents_partial": 4,
+      "incidents_unserved": 3,
+      "incidents_fully_served_pct": 72.0,
+      "slots_total": 58,
+      "slots_filled": 49,
+      "slots_unmet": 9,
+      "slots_filled_pct": 84.48,
+      "priority": {
+       "super_emergency": {
+        "incidents": 6,
+        "fully_served_within_window": 2,
+        "slots": 26,
+        "slots_filled": 20
+       },
+       "emergency": {
+        "incidents": 13,
+        "fully_served_within_window": 12,
+        "slots": 26,
+        "slots_filled": 25
+       },
+       "less_urgent": {
+        "incidents": 6,
+        "fully_served_within_window": 4,
+        "slots": 6,
+        "slots_filled": 4
+       }
+      },
+      "unmet_weight": 1143,
+      "total_travel_minutes": 1176.74,
+      "avg_travel_minutes": 24.02,
+      "total_route_km": 371.73,
+      "avg_route_km": 7.586,
+      "total_cost": 1211.92,
+      "units_used": 51,
+      "units_available": 65,
+      "utilization_pct": 78.46,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 4,
+       "All 1 feasible candidate": 2,
+       "All 4 feasible candidate": 1,
+       "All 24 feasible candidate": 2
+      }
+     },
+     "violations": []
+    }
+   ]
+  },
+  {
+   "label": "medium-ample",
+   "scenario_id": 4,
+   "params": {
+    "scale": "medium",
+    "seed": 201,
+    "incident_count": null,
+    "supply_level": "ample",
+    "road_level": "light",
+    "arrival_span_minutes": null,
+    "budget": null,
+    "name": "EXP medium-ample seed 201"
+   },
+   "incidents": 100,
+   "units": 205,
+   "units_available": 196,
+   "variables": 196,
+   "routing_ms": 11771.0,
+   "ac3": {
+    "consistent": true,
+    "variables": 196,
+    "arcs_initial": 10578,
+    "arcs_processed": 10578,
+    "revisions": 0,
+    "values_removed": 0,
+    "constraint_checks": 0,
+    "time_ms": 123.056,
+    "domain_total_before": 4273,
+    "domain_total_after": 4273,
+    "domain_mean_before": 21.801,
+    "domain_mean_after": 21.801,
+    "unary_wipeouts": 2,
+    "ac3_wipeouts": 0
+   },
+   "ac3_wipeouts": 0,
+   "unary_wipeouts": 2,
+   "batch_id": "4edb3b61e0fb",
+   "aggregate": {
+    "backtracking": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 572.0097,
+      "std": 29.5716,
+      "min": 530.575,
+      "max": 597.636
+     },
+     "ac3_ms": {
+      "mean": 6.522,
+      "std": 0.0,
+      "min": 6.522,
+      "max": 6.522
+     },
+     "total_ms": {
+      "mean": 625.0613,
+      "std": 29.4512,
+      "min": 583.78,
+      "max": 650.492
+     },
+     "nodes": {
+      "mean": 200017.0,
+      "std": 0.0,
+      "min": 200017,
+      "max": 200017
+     },
+     "constraint_checks": {
+      "mean": 272477.0,
+      "std": 0.0,
+      "min": 272477,
+      "max": 272477
+     },
+     "backtracks": {
+      "mean": 13651.0,
+      "std": 0.0,
+      "min": 13651,
+      "max": 13651
+     },
+     "incidents_fully_served": {
+      "mean": 99.0,
+      "std": 0.0,
+      "min": 99,
+      "max": 99
+     },
+     "incidents_fully_served_pct": {
+      "mean": 99.0,
+      "std": 0.0,
+      "min": 99.0,
+      "max": 99.0
+     },
+     "slots_filled": {
+      "mean": 194.0,
+      "std": 0.0,
+      "min": 194,
+      "max": 194
+     },
+     "slots_filled_pct": {
+      "mean": 98.98,
+      "std": 0.0,
+      "min": 98.98,
+      "max": 98.98
+     },
+     "slots_unmet": {
+      "mean": 2.0,
+      "std": 0.0,
+      "min": 2,
+      "max": 2
+     },
+     "unmet_weight": {
+      "mean": 8112.0,
+      "std": 0.0,
+      "min": 8112,
+      "max": 8112
+     },
+     "avg_travel_minutes": {
+      "mean": 18.77,
+      "std": 0.0,
+      "min": 18.77,
+      "max": 18.77
+     },
+     "total_route_km": {
+      "mean": 1200.51,
+      "std": 0.0,
+      "min": 1200.51,
+      "max": 1200.51
+     },
+     "total_cost": {
+      "mean": 4403.7,
+      "std": 0.0,
+      "min": 4403.7,
+      "max": 4403.7
+     },
+     "utilization_pct": {
+      "mean": 80.1,
+      "std": 0.0,
+      "min": 80.1,
+      "max": 80.1
+     },
+     "served_super_emergency": {
+      "mean": 14.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 47.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 38.0,
+      "std": 0.0
+     }
+    },
+    "cbj": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 1275.5377,
+      "std": 40.7812,
+      "min": 1231.759,
+      "max": 1329.942
+     },
+     "ac3_ms": {
+      "mean": 6.522,
+      "std": 0.0,
+      "min": 6.522,
+      "max": 6.522
+     },
+     "total_ms": {
+      "mean": 1329.4123,
+      "std": 40.1366,
+      "min": 1286.909,
+      "max": 1383.245
+     },
+     "nodes": {
+      "mean": 200017.0,
+      "std": 0.0,
+      "min": 200017,
+      "max": 200017
+     },
+     "constraint_checks": {
+      "mean": 343503.0,
+      "std": 0.0,
+      "min": 343503,
+      "max": 343503
+     },
+     "backtracks": {
+      "mean": 7961.0,
+      "std": 0.0,
+      "min": 7961,
+      "max": 7961
+     },
+     "backjumps": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "incidents_fully_served": {
+      "mean": 99.0,
+      "std": 0.0,
+      "min": 99,
+      "max": 99
+     },
+     "incidents_fully_served_pct": {
+      "mean": 99.0,
+      "std": 0.0,
+      "min": 99.0,
+      "max": 99.0
+     },
+     "slots_filled": {
+      "mean": 194.0,
+      "std": 0.0,
+      "min": 194,
+      "max": 194
+     },
+     "slots_filled_pct": {
+      "mean": 98.98,
+      "std": 0.0,
+      "min": 98.98,
+      "max": 98.98
+     },
+     "slots_unmet": {
+      "mean": 2.0,
+      "std": 0.0,
+      "min": 2,
+      "max": 2
+     },
+     "unmet_weight": {
+      "mean": 8112.0,
+      "std": 0.0,
+      "min": 8112,
+      "max": 8112
+     },
+     "avg_travel_minutes": {
+      "mean": 18.99,
+      "std": 0.0,
+      "min": 18.99,
+      "max": 18.99
+     },
+     "total_route_km": {
+      "mean": 1222.64,
+      "std": 0.0,
+      "min": 1222.64,
+      "max": 1222.64
+     },
+     "total_cost": {
+      "mean": 4425.09,
+      "std": 0.0,
+      "min": 4425.09,
+      "max": 4425.09
+     },
+     "utilization_pct": {
+      "mean": 80.61,
+      "std": 0.0,
+      "min": 80.61,
+      "max": 80.61
+     },
+     "served_super_emergency": {
+      "mean": 14.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 47.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 38.0,
+      "std": 0.0
+     }
+    },
+    "min_conflicts": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 1026.2983,
+      "std": 164.9303,
+      "min": 793.309,
+      "max": 1152.278
+     },
+     "ac3_ms": {
+      "mean": 6.522,
+      "std": 0.0,
+      "min": 6.522,
+      "max": 6.522
+     },
+     "total_ms": {
+      "mean": 1080.7923,
+      "std": 164.3247,
+      "min": 848.683,
+      "max": 1206.74
+     },
+     "nodes": {
+      "mean": 10111.0,
+      "std": 70.0619,
+      "min": 10045,
+      "max": 10208
+     },
+     "constraint_checks": {
+      "mean": 565331.3333,
+      "std": 135453.5584,
+      "min": 389269,
+      "max": 718731
+     },
+     "iterations": {
+      "mean": 10111.0,
+      "std": 70.0619,
+      "min": 10045,
+      "max": 10208
+     },
+     "restarts": {
+      "mean": 5.0,
+      "std": 0.0,
+      "min": 5,
+      "max": 5
+     },
+     "best_conflict_score": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "feasibility_rate": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "incidents_fully_served": {
+      "mean": 88.3333,
+      "std": 2.0548,
+      "min": 86,
+      "max": 91
+     },
+     "incidents_fully_served_pct": {
+      "mean": 88.3333,
+      "std": 2.0548,
+      "min": 86.0,
+      "max": 91.0
+     },
+     "slots_filled": {
+      "mean": 183.3333,
+      "std": 2.0548,
+      "min": 181,
+      "max": 186
+     },
+     "slots_filled_pct": {
+      "mean": 93.54,
+      "std": 1.048,
+      "min": 92.35,
+      "max": 94.9
+     },
+     "slots_unmet": {
+      "mean": 12.6667,
+      "std": 2.0548,
+      "min": 10,
+      "max": 15
+     },
+     "unmet_weight": {
+      "mean": 9512.3333,
+      "std": 1940.1375,
+      "min": 8120,
+      "max": 12256
+     },
+     "avg_travel_minutes": {
+      "mean": 13.5767,
+      "std": 0.2685,
+      "min": 13.33,
+      "max": 13.95
+     },
+     "total_route_km": {
+      "mean": 724.95,
+      "std": 23.9537,
+      "min": 703.26,
+      "max": 758.33
+     },
+     "total_cost": {
+      "mean": 3684.3233,
+      "std": 64.6883,
+      "min": 3631.59,
+      "max": 3775.43
+     },
+     "utilization_pct": {
+      "mean": 79.08,
+      "std": 0.4164,
+      "min": 78.57,
+      "max": 79.59
+     },
+     "served_super_emergency": {
+      "mean": 13.667,
+      "std": 0.471
+     },
+     "served_emergency": {
+      "mean": 46.0,
+      "std": 0.816
+     },
+     "served_less_urgent": {
+      "mean": 28.667,
+      "std": 0.943
+     }
+    }
+   },
+   "runs": [
+    {
+     "id": 20,
+     "algorithm": "backtracking",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 530.575,
+      "total_ms": 583.78
+     },
+     "solver_stats": {
+      "nodes": 200017,
+      "backtracks": 13651,
+      "fc_wipeouts": 0,
+      "bound_prunes": 186145,
+      "budget_prunes": 0,
+      "solutions": 28,
+      "max_depth": 196,
+      "constraint_checks": 272477,
+      "time_ms": 530.575,
+      "first_solution_ms": 20.6,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 8112,
+      "best_travel": 3640.579,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 99,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 99.0,
+      "slots_total": 196,
+      "slots_filled": 194,
+      "slots_unmet": 2,
+      "slots_filled_pct": 98.98,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 14,
+        "slots": 55,
+        "slots_filled": 53
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 47,
+        "slots": 103,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 38,
+        "slots": 38,
+        "slots_filled": 38
+       }
+      },
+      "unmet_weight": 8112,
+      "total_travel_minutes": 3640.58,
+      "avg_travel_minutes": 18.77,
+      "total_route_km": 1200.51,
+      "avg_route_km": 6.188,
+      "total_cost": 4403.7,
+      "units_used": 157,
+      "units_available": 196,
+      "utilization_pct": 80.1,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 21,
+     "algorithm": "cbj",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 1329.942,
+      "total_ms": 1383.245
+     },
+     "solver_stats": {
+      "nodes": 200017,
+      "backtracks": 7961,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 58902,
+      "budget_prunes": 0,
+      "solutions": 11,
+      "max_depth": 196,
+      "constraint_checks": 343503,
+      "time_ms": 1329.942,
+      "first_solution_ms": 14.17,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 8112,
+      "best_travel": 3684.083,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 99,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 99.0,
+      "slots_total": 196,
+      "slots_filled": 194,
+      "slots_unmet": 2,
+      "slots_filled_pct": 98.98,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 14,
+        "slots": 55,
+        "slots_filled": 53
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 47,
+        "slots": 103,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 38,
+        "slots": 38,
+        "slots_filled": 38
+       }
+      },
+      "unmet_weight": 8112,
+      "total_travel_minutes": 3684.08,
+      "avg_travel_minutes": 18.99,
+      "total_route_km": 1222.64,
+      "avg_route_km": 6.302,
+      "total_cost": 4425.09,
+      "units_used": 158,
+      "units_available": 196,
+      "utilization_pct": 80.61,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 22,
+     "algorithm": "min_conflicts",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 793.309,
+      "total_ms": 848.683
+     },
+     "solver_stats": {
+      "iterations": 10045,
+      "restarts": 5,
+      "repair_steps": 5700,
+      "improve_steps": 4339,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 26.72,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 389269,
+      "time_ms": 793.309,
+      "first_solution_ms": 26.72,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 12256,
+      "best_travel": 2435.045,
+      "nodes": 10045,
+      "seed": 1,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 86,
+      "incidents_partial": 4,
+      "incidents_unserved": 10,
+      "incidents_fully_served_pct": 86.0,
+      "slots_total": 196,
+      "slots_filled": 181,
+      "slots_unmet": 15,
+      "slots_filled_pct": 92.35,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 13,
+        "slots": 55,
+        "slots_filled": 52
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 45,
+        "slots": 103,
+        "slots_filled": 101
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 28,
+        "slots": 38,
+        "slots_filled": 28
+       }
+      },
+      "unmet_weight": 12256,
+      "total_travel_minutes": 2435.05,
+      "avg_travel_minutes": 13.45,
+      "total_route_km": 713.26,
+      "avg_route_km": 3.941,
+      "total_cost": 3645.95,
+      "units_used": 154,
+      "units_available": 196,
+      "utilization_pct": 78.57,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2,
+       "All 4 feasible candidate": 1,
+       "All 24 feasible candidate": 9,
+       "Feasible candidates remained but the solver's limit was reac": 3
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 23,
+     "algorithm": "backtracking",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 597.636,
+      "total_ms": 650.492
+     },
+     "solver_stats": {
+      "nodes": 200017,
+      "backtracks": 13651,
+      "fc_wipeouts": 0,
+      "bound_prunes": 186145,
+      "budget_prunes": 0,
+      "solutions": 28,
+      "max_depth": 196,
+      "constraint_checks": 272477,
+      "time_ms": 597.636,
+      "first_solution_ms": 29.91,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 8112,
+      "best_travel": 3640.579,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 99,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 99.0,
+      "slots_total": 196,
+      "slots_filled": 194,
+      "slots_unmet": 2,
+      "slots_filled_pct": 98.98,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 14,
+        "slots": 55,
+        "slots_filled": 53
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 47,
+        "slots": 103,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 38,
+        "slots": 38,
+        "slots_filled": 38
+       }
+      },
+      "unmet_weight": 8112,
+      "total_travel_minutes": 3640.58,
+      "avg_travel_minutes": 18.77,
+      "total_route_km": 1200.51,
+      "avg_route_km": 6.188,
+      "total_cost": 4403.7,
+      "units_used": 157,
+      "units_available": 196,
+      "utilization_pct": 80.1,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 24,
+     "algorithm": "cbj",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 1231.759,
+      "total_ms": 1286.909
+     },
+     "solver_stats": {
+      "nodes": 200017,
+      "backtracks": 7961,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 58902,
+      "budget_prunes": 0,
+      "solutions": 11,
+      "max_depth": 196,
+      "constraint_checks": 343503,
+      "time_ms": 1231.759,
+      "first_solution_ms": 4.53,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 8112,
+      "best_travel": 3684.083,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 99,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 99.0,
+      "slots_total": 196,
+      "slots_filled": 194,
+      "slots_unmet": 2,
+      "slots_filled_pct": 98.98,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 14,
+        "slots": 55,
+        "slots_filled": 53
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 47,
+        "slots": 103,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 38,
+        "slots": 38,
+        "slots_filled": 38
+       }
+      },
+      "unmet_weight": 8112,
+      "total_travel_minutes": 3684.08,
+      "avg_travel_minutes": 18.99,
+      "total_route_km": 1222.64,
+      "avg_route_km": 6.302,
+      "total_cost": 4425.09,
+      "units_used": 158,
+      "units_available": 196,
+      "utilization_pct": 80.61,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 25,
+     "algorithm": "min_conflicts",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 1152.278,
+      "total_ms": 1206.74
+     },
+     "solver_stats": {
+      "iterations": 10080,
+      "restarts": 5,
+      "repair_steps": 5876,
+      "improve_steps": 4198,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 30.41,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 718731,
+      "time_ms": 1152.278,
+      "first_solution_ms": 30.41,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 8161,
+      "best_travel": 2439.23,
+      "nodes": 10080,
+      "seed": 2,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 88,
+      "incidents_partial": 2,
+      "incidents_unserved": 10,
+      "incidents_fully_served_pct": 88.0,
+      "slots_total": 196,
+      "slots_filled": 183,
+      "slots_unmet": 13,
+      "slots_filled_pct": 93.37,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 14,
+        "slots": 55,
+        "slots_filled": 53
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 46,
+        "slots": 103,
+        "slots_filled": 102
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 28,
+        "slots": 38,
+        "slots_filled": 28
+       }
+      },
+      "unmet_weight": 8161,
+      "total_travel_minutes": 2439.23,
+      "avg_travel_minutes": 13.33,
+      "total_route_km": 703.26,
+      "avg_route_km": 3.843,
+      "total_cost": 3631.59,
+      "units_used": 155,
+      "units_available": 196,
+      "utilization_pct": 79.08,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2,
+       "All 24 feasible candidate": 9,
+       "Feasible candidates remained but the solver's limit was reac": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 26,
+     "algorithm": "backtracking",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 587.818,
+      "total_ms": 640.912
+     },
+     "solver_stats": {
+      "nodes": 200017,
+      "backtracks": 13651,
+      "fc_wipeouts": 0,
+      "bound_prunes": 186145,
+      "budget_prunes": 0,
+      "solutions": 28,
+      "max_depth": 196,
+      "constraint_checks": 272477,
+      "time_ms": 587.818,
+      "first_solution_ms": 13.02,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 8112,
+      "best_travel": 3640.579,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 99,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 99.0,
+      "slots_total": 196,
+      "slots_filled": 194,
+      "slots_unmet": 2,
+      "slots_filled_pct": 98.98,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 14,
+        "slots": 55,
+        "slots_filled": 53
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 47,
+        "slots": 103,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 38,
+        "slots": 38,
+        "slots_filled": 38
+       }
+      },
+      "unmet_weight": 8112,
+      "total_travel_minutes": 3640.58,
+      "avg_travel_minutes": 18.77,
+      "total_route_km": 1200.51,
+      "avg_route_km": 6.188,
+      "total_cost": 4403.7,
+      "units_used": 157,
+      "units_available": 196,
+      "utilization_pct": 80.1,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 27,
+     "algorithm": "cbj",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 1264.912,
+      "total_ms": 1318.083
+     },
+     "solver_stats": {
+      "nodes": 200017,
+      "backtracks": 7961,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 58902,
+      "budget_prunes": 0,
+      "solutions": 11,
+      "max_depth": 196,
+      "constraint_checks": 343503,
+      "time_ms": 1264.912,
+      "first_solution_ms": 9.86,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 8112,
+      "best_travel": 3684.083,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 99,
+      "incidents_partial": 1,
+      "incidents_unserved": 0,
+      "incidents_fully_served_pct": 99.0,
+      "slots_total": 196,
+      "slots_filled": 194,
+      "slots_unmet": 2,
+      "slots_filled_pct": 98.98,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 14,
+        "slots": 55,
+        "slots_filled": 53
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 47,
+        "slots": 103,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 38,
+        "slots": 38,
+        "slots_filled": 38
+       }
+      },
+      "unmet_weight": 8112,
+      "total_travel_minutes": 3684.08,
+      "avg_travel_minutes": 18.99,
+      "total_route_km": 1222.64,
+      "avg_route_km": 6.302,
+      "total_cost": 4425.09,
+      "units_used": 158,
+      "units_available": 196,
+      "utilization_pct": 80.61,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 28,
+     "algorithm": "min_conflicts",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 2.538,
+      "build_ms": 47.401,
+      "ac3_ms": 6.522,
+      "solver_ms": 1133.308,
+      "total_ms": 1186.954
+     },
+     "solver_stats": {
+      "iterations": 10208,
+      "restarts": 5,
+      "repair_steps": 6412,
+      "improve_steps": 3790,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 26.23,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 587994,
+      "time_ms": 1133.308,
+      "first_solution_ms": 26.23,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 8120,
+      "best_travel": 2594.612,
+      "nodes": 10208,
+      "seed": 3,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 91,
+      "incidents_partial": 1,
+      "incidents_unserved": 8,
+      "incidents_fully_served_pct": 91.0,
+      "slots_total": 196,
+      "slots_filled": 186,
+      "slots_unmet": 10,
+      "slots_filled_pct": 94.9,
+      "priority": {
+       "super_emergency": {
+        "incidents": 15,
+        "fully_served_within_window": 14,
+        "slots": 55,
+        "slots_filled": 53
+       },
+       "emergency": {
+        "incidents": 47,
+        "fully_served_within_window": 47,
+        "slots": 103,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 38,
+        "fully_served_within_window": 30,
+        "slots": 38,
+        "slots_filled": 30
+       }
+      },
+      "unmet_weight": 8120,
+      "total_travel_minutes": 2594.61,
+      "avg_travel_minutes": 13.95,
+      "total_route_km": 758.33,
+      "avg_route_km": 4.077,
+      "total_cost": 3775.43,
+      "units_used": 156,
+      "units_available": 196,
+      "utilization_pct": 79.59,
+      "unmet_reason_counts": {
+       "No eligible rescue [collapse_search]": 2,
+       "All 24 feasible candidate": 6,
+       "Feasible candidates remained but the solver's limit was reac": 2
+      }
+     },
+     "violations": []
+    }
+   ]
+  },
+  {
+   "label": "medium-scarce",
+   "scenario_id": 5,
+   "params": {
+    "scale": "medium",
+    "seed": 202,
+    "incident_count": null,
+    "supply_level": "scarce",
+    "road_level": "heavy",
+    "arrival_span_minutes": null,
+    "budget": null,
+    "name": "EXP medium-scarce seed 202"
+   },
+   "incidents": 100,
+   "units": 80,
+   "units_available": 69,
+   "variables": 201,
+   "routing_ms": 12206.4,
+   "ac3": {
+    "consistent": true,
+    "variables": 201,
+    "arcs_initial": 15202,
+    "arcs_processed": 21923,
+    "revisions": 217,
+    "values_removed": 217,
+    "constraint_checks": 10086,
+    "time_ms": 22.34,
+    "domain_total_before": 2966,
+    "domain_total_after": 2749,
+    "domain_mean_before": 14.756,
+    "domain_mean_after": 13.677,
+    "unary_wipeouts": 2,
+    "ac3_wipeouts": 0
+   },
+   "ac3_wipeouts": 0,
+   "unary_wipeouts": 2,
+   "batch_id": "42692d822686",
+   "aggregate": {
+    "backtracking": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 2844.041,
+      "std": 43.2424,
+      "min": 2802.556,
+      "max": 2903.695
+     },
+     "ac3_ms": {
+      "mean": 41.32,
+      "std": 0.0,
+      "min": 41.32,
+      "max": 41.32
+     },
+     "total_ms": {
+      "mean": 2896.3483,
+      "std": 41.8367,
+      "min": 2852.938,
+      "max": 2952.869
+     },
+     "nodes": {
+      "mean": 200000.0,
+      "std": 0.0,
+      "min": 200000,
+      "max": 200000
+     },
+     "constraint_checks": {
+      "mean": 734869.0,
+      "std": 0.0,
+      "min": 734869,
+      "max": 734869
+     },
+     "backtracks": {
+      "mean": 87786.0,
+      "std": 0.0,
+      "min": 87786,
+      "max": 87786
+     },
+     "incidents_fully_served": {
+      "mean": 13.0,
+      "std": 0.0,
+      "min": 13,
+      "max": 13
+     },
+     "incidents_fully_served_pct": {
+      "mean": 13.0,
+      "std": 0.0,
+      "min": 13.0,
+      "max": 13.0
+     },
+     "slots_filled": {
+      "mean": 83.0,
+      "std": 0.0,
+      "min": 83,
+      "max": 83
+     },
+     "slots_filled_pct": {
+      "mean": 41.29,
+      "std": 0.0,
+      "min": 41.29,
+      "max": 41.29
+     },
+     "slots_unmet": {
+      "mean": 118.0,
+      "std": 0.0,
+      "min": 118,
+      "max": 118
+     },
+     "unmet_weight": {
+      "mean": 40399.0,
+      "std": 0.0,
+      "min": 40399,
+      "max": 40399
+     },
+     "avg_travel_minutes": {
+      "mean": 25.49,
+      "std": 0.0,
+      "min": 25.49,
+      "max": 25.49
+     },
+     "total_route_km": {
+      "mean": 660.46,
+      "std": 0.0,
+      "min": 660.46,
+      "max": 660.46
+     },
+     "total_cost": {
+      "mean": 2346.28,
+      "std": 0.0,
+      "min": 2346.28,
+      "max": 2346.28
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 10.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 3.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 0.0,
+      "std": 0.0
+     }
+    },
+    "cbj": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 1638.107,
+      "std": 25.5388,
+      "min": 1602.029,
+      "max": 1657.605
+     },
+     "ac3_ms": {
+      "mean": 41.32,
+      "std": 0.0,
+      "min": 41.32,
+      "max": 41.32
+     },
+     "total_ms": {
+      "mean": 1690.2107,
+      "std": 27.8227,
+      "min": 1650.917,
+      "max": 1711.634
+     },
+     "nodes": {
+      "mean": 200012.0,
+      "std": 0.0,
+      "min": 200012,
+      "max": 200012
+     },
+     "constraint_checks": {
+      "mean": 491868.0,
+      "std": 0.0,
+      "min": 491868,
+      "max": 491868
+     },
+     "backtracks": {
+      "mean": 9705.0,
+      "std": 0.0,
+      "min": 9705,
+      "max": 9705
+     },
+     "backjumps": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "incidents_fully_served": {
+      "mean": 13.0,
+      "std": 0.0,
+      "min": 13,
+      "max": 13
+     },
+     "incidents_fully_served_pct": {
+      "mean": 13.0,
+      "std": 0.0,
+      "min": 13.0,
+      "max": 13.0
+     },
+     "slots_filled": {
+      "mean": 85.0,
+      "std": 0.0,
+      "min": 85,
+      "max": 85
+     },
+     "slots_filled_pct": {
+      "mean": 42.29,
+      "std": 0.0,
+      "min": 42.29,
+      "max": 42.29
+     },
+     "slots_unmet": {
+      "mean": 116.0,
+      "std": 0.0,
+      "min": 116,
+      "max": 116
+     },
+     "unmet_weight": {
+      "mean": 37424.0,
+      "std": 0.0,
+      "min": 37424,
+      "max": 37424
+     },
+     "avg_travel_minutes": {
+      "mean": 24.39,
+      "std": 0.0,
+      "min": 24.39,
+      "max": 24.39
+     },
+     "total_route_km": {
+      "mean": 649.7,
+      "std": 0.0,
+      "min": 649.7,
+      "max": 649.7
+     },
+     "total_cost": {
+      "mean": 2359.74,
+      "std": 0.0,
+      "min": 2359.74,
+      "max": 2359.74
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 9.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 4.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 0.0,
+      "std": 0.0
+     }
+    },
+    "min_conflicts": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 2450.488,
+      "std": 248.3043,
+      "min": 2172.247,
+      "max": 2775.132
+     },
+     "ac3_ms": {
+      "mean": 41.32,
+      "std": 0.0,
+      "min": 41.32,
+      "max": 41.32
+     },
+     "total_ms": {
+      "mean": 2500.4563,
+      "std": 247.1038,
+      "min": 2224.43,
+      "max": 2824.07
+     },
+     "nodes": {
+      "mean": 13397.6667,
+      "std": 1448.9399,
+      "min": 11857,
+      "max": 15338
+     },
+     "constraint_checks": {
+      "mean": 4219873.6667,
+      "std": 549674.2182,
+      "min": 3606724,
+      "max": 4940270
+     },
+     "iterations": {
+      "mean": 13397.6667,
+      "std": 1448.9399,
+      "min": 11857,
+      "max": 15338
+     },
+     "restarts": {
+      "mean": 5.0,
+      "std": 0.0,
+      "min": 5,
+      "max": 5
+     },
+     "best_conflict_score": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "feasibility_rate": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "incidents_fully_served": {
+      "mean": 13.3333,
+      "std": 0.9428,
+      "min": 12,
+      "max": 14
+     },
+     "incidents_fully_served_pct": {
+      "mean": 13.3333,
+      "std": 0.9428,
+      "min": 12.0,
+      "max": 14.0
+     },
+     "slots_filled": {
+      "mean": 87.0,
+      "std": 0.8165,
+      "min": 86,
+      "max": 88
+     },
+     "slots_filled_pct": {
+      "mean": 43.2833,
+      "std": 0.4042,
+      "min": 42.79,
+      "max": 43.78
+     },
+     "slots_unmet": {
+      "mean": 114.0,
+      "std": 0.8165,
+      "min": 113,
+      "max": 115
+     },
+     "unmet_weight": {
+      "mean": 36399.0,
+      "std": 1361.2188,
+      "min": 34474,
+      "max": 37374
+     },
+     "avg_travel_minutes": {
+      "mean": 21.3533,
+      "std": 0.617,
+      "min": 20.58,
+      "max": 22.09
+     },
+     "total_route_km": {
+      "mean": 541.5033,
+      "std": 17.6055,
+      "min": 516.75,
+      "max": 556.2
+     },
+     "total_cost": {
+      "mean": 2266.9533,
+      "std": 31.475,
+      "min": 2229.51,
+      "max": 2306.52
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 11.0,
+      "std": 0.816
+     },
+     "served_emergency": {
+      "mean": 2.333,
+      "std": 0.471
+     },
+     "served_less_urgent": {
+      "mean": 0.0,
+      "std": 0.0
+     }
+    }
+   },
+   "runs": [
+    {
+     "id": 29,
+     "algorithm": "backtracking",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 2903.695,
+      "total_ms": 2952.869
+     },
+     "solver_stats": {
+      "nodes": 200000,
+      "backtracks": 87786,
+      "fc_wipeouts": 0,
+      "bound_prunes": 112025,
+      "budget_prunes": 0,
+      "solutions": 14,
+      "max_depth": 201,
+      "constraint_checks": 734869,
+      "time_ms": 2903.695,
+      "first_solution_ms": 33.97,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 40399,
+      "best_travel": 2115.746,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 13,
+      "incidents_partial": 30,
+      "incidents_unserved": 57,
+      "incidents_fully_served_pct": 13.0,
+      "slots_total": 201,
+      "slots_filled": 83,
+      "slots_unmet": 118,
+      "slots_filled_pct": 41.29,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 10,
+        "slots": 60,
+        "slots_filled": 47
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 3,
+        "slots": 117,
+        "slots_filled": 36
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 40399,
+      "total_travel_minutes": 2115.75,
+      "avg_travel_minutes": 25.49,
+      "total_route_km": 660.46,
+      "avg_route_km": 7.957,
+      "total_cost": 2346.28,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 5,
+       "All 1 feasible candidate": 1,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 6 feasible candidate": 8,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 5 feasible candidate": 2,
+       "All 24 feasible candidate": 41,
+       "Feasible candidates remained but the solver's limit was reac": 8,
+       "All 4 feasible candidate": 6,
+       "All 8 feasible candidate": 18,
+       "All 18 feasible candidate": 13,
+       "All 21 feasible candidate": 1,
+       "All 23 feasible candidate": 7,
+       "All 10 feasible candidate": 6
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 30,
+     "algorithm": "cbj",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 1657.605,
+      "total_ms": 1708.081
+     },
+     "solver_stats": {
+      "nodes": 200012,
+      "backtracks": 9705,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 718,
+      "budget_prunes": 0,
+      "solutions": 8,
+      "max_depth": 201,
+      "constraint_checks": 491868,
+      "time_ms": 1657.605,
+      "first_solution_ms": 16.94,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 37424,
+      "best_travel": 2072.98,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 13,
+      "incidents_partial": 32,
+      "incidents_unserved": 55,
+      "incidents_fully_served_pct": 13.0,
+      "slots_total": 201,
+      "slots_filled": 85,
+      "slots_unmet": 116,
+      "slots_filled_pct": 42.29,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 9,
+        "slots": 60,
+        "slots_filled": 48
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 4,
+        "slots": 117,
+        "slots_filled": 37
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 37424,
+      "total_travel_minutes": 2072.98,
+      "avg_travel_minutes": 24.39,
+      "total_route_km": 649.7,
+      "avg_route_km": 7.644,
+      "total_cost": 2359.74,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 2,
+       "All 1 feasible candidate": 1,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 4 feasible candidate": 8,
+       "All 6 feasible candidate": 8,
+       "All 5 feasible candidate": 2,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 24 feasible candidate": 42,
+       "Feasible candidates remained but the solver's limit was reac": 8,
+       "All 8 feasible candidate": 18,
+       "All 18 feasible candidate": 12,
+       "All 7 feasible candidate": 1,
+       "All 23 feasible candidate": 7,
+       "All 10 feasible candidate": 5
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 31,
+     "algorithm": "min_conflicts",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 2404.085,
+      "total_ms": 2452.869
+     },
+     "solver_stats": {
+      "iterations": 15338,
+      "restarts": 5,
+      "repair_steps": 8910,
+      "improve_steps": 6422,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 41.82,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 4112627,
+      "time_ms": 2404.085,
+      "first_solution_ms": 41.82,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 37374,
+      "best_travel": 1790.558,
+      "nodes": 15338,
+      "seed": 1,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 14,
+      "incidents_partial": 29,
+      "incidents_unserved": 57,
+      "incidents_fully_served_pct": 14.0,
+      "slots_total": 201,
+      "slots_filled": 87,
+      "slots_unmet": 114,
+      "slots_filled_pct": 43.28,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 12,
+        "slots": 60,
+        "slots_filled": 48
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 2,
+        "slots": 117,
+        "slots_filled": 39
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 37374,
+      "total_travel_minutes": 1790.56,
+      "avg_travel_minutes": 20.58,
+      "total_route_km": 516.75,
+      "avg_route_km": 5.94,
+      "total_cost": 2229.51,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 4,
+       "All 1 feasible candidate": 4,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 4 feasible candidate": 7,
+       "All 2 feasible candidate": 1,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 6 feasible candidate": 4,
+       "All 24 feasible candidate": 22,
+       "All 8 feasible candidate": 16,
+       "Feasible candidates remained but the solver's limit was reac": 27,
+       "All 7 feasible candidate": 2,
+       "All 18 feasible candidate": 12,
+       "All 23 feasible candidate": 5,
+       "All 21 feasible candidate": 1,
+       "All 10 feasible candidate": 5,
+       "All 19 feasible candidate": 1,
+       "All 5 feasible candidate": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 32,
+     "algorithm": "backtracking",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 2802.556,
+      "total_ms": 2852.938
+     },
+     "solver_stats": {
+      "nodes": 200000,
+      "backtracks": 87786,
+      "fc_wipeouts": 0,
+      "bound_prunes": 112025,
+      "budget_prunes": 0,
+      "solutions": 14,
+      "max_depth": 201,
+      "constraint_checks": 734869,
+      "time_ms": 2802.556,
+      "first_solution_ms": 39.62,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 40399,
+      "best_travel": 2115.746,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 13,
+      "incidents_partial": 30,
+      "incidents_unserved": 57,
+      "incidents_fully_served_pct": 13.0,
+      "slots_total": 201,
+      "slots_filled": 83,
+      "slots_unmet": 118,
+      "slots_filled_pct": 41.29,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 10,
+        "slots": 60,
+        "slots_filled": 47
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 3,
+        "slots": 117,
+        "slots_filled": 36
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 40399,
+      "total_travel_minutes": 2115.75,
+      "avg_travel_minutes": 25.49,
+      "total_route_km": 660.46,
+      "avg_route_km": 7.957,
+      "total_cost": 2346.28,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 5,
+       "All 1 feasible candidate": 1,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 6 feasible candidate": 8,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 5 feasible candidate": 2,
+       "All 24 feasible candidate": 41,
+       "Feasible candidates remained but the solver's limit was reac": 8,
+       "All 4 feasible candidate": 6,
+       "All 8 feasible candidate": 18,
+       "All 18 feasible candidate": 13,
+       "All 21 feasible candidate": 1,
+       "All 23 feasible candidate": 7,
+       "All 10 feasible candidate": 6
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 33,
+     "algorithm": "cbj",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 1602.029,
+      "total_ms": 1650.917
+     },
+     "solver_stats": {
+      "nodes": 200012,
+      "backtracks": 9705,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 718,
+      "budget_prunes": 0,
+      "solutions": 8,
+      "max_depth": 201,
+      "constraint_checks": 491868,
+      "time_ms": 1602.029,
+      "first_solution_ms": 14.82,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 37424,
+      "best_travel": 2072.98,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 13,
+      "incidents_partial": 32,
+      "incidents_unserved": 55,
+      "incidents_fully_served_pct": 13.0,
+      "slots_total": 201,
+      "slots_filled": 85,
+      "slots_unmet": 116,
+      "slots_filled_pct": 42.29,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 9,
+        "slots": 60,
+        "slots_filled": 48
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 4,
+        "slots": 117,
+        "slots_filled": 37
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 37424,
+      "total_travel_minutes": 2072.98,
+      "avg_travel_minutes": 24.39,
+      "total_route_km": 649.7,
+      "avg_route_km": 7.644,
+      "total_cost": 2359.74,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 2,
+       "All 1 feasible candidate": 1,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 4 feasible candidate": 8,
+       "All 6 feasible candidate": 8,
+       "All 5 feasible candidate": 2,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 24 feasible candidate": 42,
+       "Feasible candidates remained but the solver's limit was reac": 8,
+       "All 8 feasible candidate": 18,
+       "All 18 feasible candidate": 12,
+       "All 7 feasible candidate": 1,
+       "All 23 feasible candidate": 7,
+       "All 10 feasible candidate": 5
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 34,
+     "algorithm": "min_conflicts",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 2775.132,
+      "total_ms": 2824.07
+     },
+     "solver_stats": {
+      "iterations": 11857,
+      "restarts": 5,
+      "repair_steps": 7875,
+      "improve_steps": 3976,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 44.45,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 4940270,
+      "time_ms": 2775.132,
+      "first_solution_ms": 44.45,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 37349,
+      "best_travel": 1882.62,
+      "nodes": 11857,
+      "seed": 2,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 14,
+      "incidents_partial": 32,
+      "incidents_unserved": 54,
+      "incidents_fully_served_pct": 14.0,
+      "slots_total": 201,
+      "slots_filled": 88,
+      "slots_unmet": 113,
+      "slots_filled_pct": 43.78,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 11,
+        "slots": 60,
+        "slots_filled": 48
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 3,
+        "slots": 117,
+        "slots_filled": 40
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 37349,
+      "total_travel_minutes": 1882.62,
+      "avg_travel_minutes": 21.39,
+      "total_route_km": 556.2,
+      "avg_route_km": 6.32,
+      "total_cost": 2306.52,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 4 feasible candidate": 7,
+       "All 6 feasible candidate": 6,
+       "All 3 feasible candidate": 4,
+       "All 2 feasible candidate": 1,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 8 feasible candidate": 17,
+       "Feasible candidates remained but the solver's limit was reac": 16,
+       "All 7 feasible candidate": 2,
+       "All 18 feasible candidate": 10,
+       "All 24 feasible candidate": 34,
+       "All 23 feasible candidate": 5,
+       "All 21 feasible candidate": 1,
+       "All 16 feasible candidate": 1,
+       "All 10 feasible candidate": 4
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 35,
+     "algorithm": "backtracking",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 2825.872,
+      "total_ms": 2883.238
+     },
+     "solver_stats": {
+      "nodes": 200000,
+      "backtracks": 87786,
+      "fc_wipeouts": 0,
+      "bound_prunes": 112025,
+      "budget_prunes": 0,
+      "solutions": 14,
+      "max_depth": 201,
+      "constraint_checks": 734869,
+      "time_ms": 2825.872,
+      "first_solution_ms": 36.73,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 40399,
+      "best_travel": 2115.746,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 13,
+      "incidents_partial": 30,
+      "incidents_unserved": 57,
+      "incidents_fully_served_pct": 13.0,
+      "slots_total": 201,
+      "slots_filled": 83,
+      "slots_unmet": 118,
+      "slots_filled_pct": 41.29,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 10,
+        "slots": 60,
+        "slots_filled": 47
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 3,
+        "slots": 117,
+        "slots_filled": 36
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 40399,
+      "total_travel_minutes": 2115.75,
+      "avg_travel_minutes": 25.49,
+      "total_route_km": 660.46,
+      "avg_route_km": 7.957,
+      "total_cost": 2346.28,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 5,
+       "All 1 feasible candidate": 1,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 6 feasible candidate": 8,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 5 feasible candidate": 2,
+       "All 24 feasible candidate": 41,
+       "Feasible candidates remained but the solver's limit was reac": 8,
+       "All 4 feasible candidate": 6,
+       "All 8 feasible candidate": 18,
+       "All 18 feasible candidate": 13,
+       "All 21 feasible candidate": 1,
+       "All 23 feasible candidate": 7,
+       "All 10 feasible candidate": 6
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 36,
+     "algorithm": "cbj",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 1654.687,
+      "total_ms": 1711.634
+     },
+     "solver_stats": {
+      "nodes": 200012,
+      "backtracks": 9705,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 718,
+      "budget_prunes": 0,
+      "solutions": 8,
+      "max_depth": 201,
+      "constraint_checks": 491868,
+      "time_ms": 1654.687,
+      "first_solution_ms": 11.6,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 37424,
+      "best_travel": 2072.98,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 13,
+      "incidents_partial": 32,
+      "incidents_unserved": 55,
+      "incidents_fully_served_pct": 13.0,
+      "slots_total": 201,
+      "slots_filled": 85,
+      "slots_unmet": 116,
+      "slots_filled_pct": 42.29,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 9,
+        "slots": 60,
+        "slots_filled": 48
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 4,
+        "slots": 117,
+        "slots_filled": 37
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 37424,
+      "total_travel_minutes": 2072.98,
+      "avg_travel_minutes": 24.39,
+      "total_route_km": 649.7,
+      "avg_route_km": 7.644,
+      "total_cost": 2359.74,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 2,
+       "All 1 feasible candidate": 1,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 4 feasible candidate": 8,
+       "All 6 feasible candidate": 8,
+       "All 5 feasible candidate": 2,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 24 feasible candidate": 42,
+       "Feasible candidates remained but the solver's limit was reac": 8,
+       "All 8 feasible candidate": 18,
+       "All 18 feasible candidate": 12,
+       "All 7 feasible candidate": 1,
+       "All 23 feasible candidate": 7,
+       "All 10 feasible candidate": 5
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 37,
+     "algorithm": "min_conflicts",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.253,
+      "build_ms": 35.762,
+      "ac3_ms": 41.32,
+      "solver_ms": 2172.247,
+      "total_ms": 2224.43
+     },
+     "solver_stats": {
+      "iterations": 12998,
+      "restarts": 5,
+      "repair_steps": 6886,
+      "improve_steps": 6106,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 39.51,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 3606724,
+      "time_ms": 2172.247,
+      "first_solution_ms": 39.51,
+      "proved_optimal": false,
+      "limit_reached": false,
+      "best_unmet_weight": 34474,
+      "best_travel": 1899.416,
+      "nodes": 12998,
+      "seed": 3,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 100,
+      "incidents_fully_served": 12,
+      "incidents_partial": 37,
+      "incidents_unserved": 51,
+      "incidents_fully_served_pct": 12.0,
+      "slots_total": 201,
+      "slots_filled": 86,
+      "slots_unmet": 115,
+      "slots_filled_pct": 42.79,
+      "priority": {
+       "super_emergency": {
+        "incidents": 19,
+        "fully_served_within_window": 10,
+        "slots": 60,
+        "slots_filled": 49
+       },
+       "emergency": {
+        "incidents": 57,
+        "fully_served_within_window": 2,
+        "slots": 117,
+        "slots_filled": 37
+       },
+       "less_urgent": {
+        "incidents": 24,
+        "fully_served_within_window": 0,
+        "slots": 24,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 34474,
+      "total_travel_minutes": 1899.42,
+      "avg_travel_minutes": 22.09,
+      "total_route_km": 551.56,
+      "avg_route_km": 6.414,
+      "total_cost": 2264.83,
+      "units_used": 69,
+      "units_available": 69,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 3,
+       "All 1 feasible candidate": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 1,
+       "All 4 feasible candidate": 7,
+       "All 5 feasible candidate": 2,
+       "All 2 feasible candidate": 1,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 1,
+       "All 6 feasible candidate": 5,
+       "All 24 feasible candidate": 39,
+       "All 8 feasible candidate": 19,
+       "All 23 feasible candidate": 5,
+       "All 18 feasible candidate": 11,
+       "Feasible candidates remained but the solver's limit was reac": 8,
+       "All 7 feasible candidate": 2,
+       "All 21 feasible candidate": 1,
+       "All 16 feasible candidate": 1,
+       "All 10 feasible candidate": 5,
+       "All 19 feasible candidate": 1
+      }
+     },
+     "violations": []
+    }
+   ]
+  },
+  {
+   "label": "large-normal",
+   "scenario_id": 6,
+   "params": {
+    "scale": "large",
+    "seed": 301,
+    "incident_count": null,
+    "supply_level": "normal",
+    "road_level": "light",
+    "arrival_span_minutes": null,
+    "budget": null,
+    "name": "EXP large-normal seed 301"
+   },
+   "incidents": 280,
+   "units": 134,
+   "units_available": 119,
+   "variables": 574,
+   "routing_ms": 12261.9,
+   "ac3": {
+    "consistent": true,
+    "variables": 574,
+    "arcs_initial": 87448,
+    "arcs_processed": 89839,
+    "revisions": 34,
+    "values_removed": 40,
+    "constraint_checks": 36384,
+    "time_ms": 89.405,
+    "domain_total_before": 11629,
+    "domain_total_after": 11589,
+    "domain_mean_before": 20.26,
+    "domain_mean_after": 20.19,
+    "unary_wipeouts": 5,
+    "ac3_wipeouts": 0
+   },
+   "ac3_wipeouts": 0,
+   "unary_wipeouts": 5,
+   "batch_id": "274343df2ab2",
+   "aggregate": {
+    "backtracking": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 2737.8307,
+      "std": 95.6356,
+      "min": 2624.052,
+      "max": 2858.045
+     },
+     "ac3_ms": {
+      "mean": 82.542,
+      "std": 0.0,
+      "min": 82.542,
+      "max": 82.542
+     },
+     "total_ms": {
+      "mean": 2988.222,
+      "std": 107.4134,
+      "min": 2863.841,
+      "max": 3125.934
+     },
+     "nodes": {
+      "mean": 200004.0,
+      "std": 0.0,
+      "min": 200004,
+      "max": 200004
+     },
+     "constraint_checks": {
+      "mean": 589345.0,
+      "std": 0.0,
+      "min": 589345,
+      "max": 589345
+     },
+     "backtracks": {
+      "mean": 50159.0,
+      "std": 0.0,
+      "min": 50159,
+      "max": 50159
+     },
+     "incidents_fully_served": {
+      "mean": 58.0,
+      "std": 0.0,
+      "min": 58,
+      "max": 58
+     },
+     "incidents_fully_served_pct": {
+      "mean": 20.71,
+      "std": 0.0,
+      "min": 20.71,
+      "max": 20.71
+     },
+     "slots_filled": {
+      "mean": 248.0,
+      "std": 0.0,
+      "min": 248,
+      "max": 248
+     },
+     "slots_filled_pct": {
+      "mean": 43.21,
+      "std": 0.0,
+      "min": 43.21,
+      "max": 43.21
+     },
+     "slots_unmet": {
+      "mean": 326.0,
+      "std": 0.0,
+      "min": 326,
+      "max": 326
+     },
+     "unmet_weight": {
+      "mean": 802451.0,
+      "std": 0.0,
+      "min": 802451,
+      "max": 802451
+     },
+     "avg_travel_minutes": {
+      "mean": 19.57,
+      "std": 0.0,
+      "min": 19.57,
+      "max": 19.57
+     },
+     "total_route_km": {
+      "mean": 1688.64,
+      "std": 0.0,
+      "min": 1688.64,
+      "max": 1688.64
+     },
+     "total_cost": {
+      "mean": 6191.46,
+      "std": 0.0,
+      "min": 6191.46,
+      "max": 6191.46
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 34.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 24.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 0.0,
+      "std": 0.0
+     }
+    },
+    "cbj": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 3052.9453,
+      "std": 52.0025,
+      "min": 2979.495,
+      "max": 3092.861
+     },
+     "ac3_ms": {
+      "mean": 82.542,
+      "std": 0.0,
+      "min": 82.542,
+      "max": 82.542
+     },
+     "total_ms": {
+      "mean": 3291.6087,
+      "std": 51.2919,
+      "min": 3219.181,
+      "max": 3331.282
+     },
+     "nodes": {
+      "mean": 200009.0,
+      "std": 0.0,
+      "min": 200009,
+      "max": 200009
+     },
+     "constraint_checks": {
+      "mean": 817648.0,
+      "std": 0.0,
+      "min": 817648,
+      "max": 817648
+     },
+     "backtracks": {
+      "mean": 8414.0,
+      "std": 0.0,
+      "min": 8414,
+      "max": 8414
+     },
+     "backjumps": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "incidents_fully_served": {
+      "mean": 56.0,
+      "std": 0.0,
+      "min": 56,
+      "max": 56
+     },
+     "incidents_fully_served_pct": {
+      "mean": 20.0,
+      "std": 0.0,
+      "min": 20.0,
+      "max": 20.0
+     },
+     "slots_filled": {
+      "mean": 238.0,
+      "std": 0.0,
+      "min": 238,
+      "max": 238
+     },
+     "slots_filled_pct": {
+      "mean": 41.46,
+      "std": 0.0,
+      "min": 41.46,
+      "max": 41.46
+     },
+     "slots_unmet": {
+      "mean": 336.0,
+      "std": 0.0,
+      "min": 336,
+      "max": 336
+     },
+     "unmet_weight": {
+      "mean": 881580.0,
+      "std": 0.0,
+      "min": 881580,
+      "max": 881580
+     },
+     "avg_travel_minutes": {
+      "mean": 20.21,
+      "std": 0.0,
+      "min": 20.21,
+      "max": 20.21
+     },
+     "total_route_km": {
+      "mean": 1681.65,
+      "std": 0.0,
+      "min": 1681.65,
+      "max": 1681.65
+     },
+     "total_cost": {
+      "mean": 6076.61,
+      "std": 0.0,
+      "min": 6076.61,
+      "max": 6076.61
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 34.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 21.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 1.0,
+      "std": 0.0
+     }
+    },
+    "min_conflicts": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 10000.4163,
+      "std": 0.3747,
+      "min": 10000.121,
+      "max": 10000.945
+     },
+     "ac3_ms": {
+      "mean": 82.542,
+      "std": 0.0,
+      "min": 82.542,
+      "max": 82.542
+     },
+     "total_ms": {
+      "mean": 10238.541,
+      "std": 2.4917,
+      "min": 10235.28,
+      "max": 10241.328
+     },
+     "nodes": {
+      "mean": 13265.0,
+      "std": 1390.1676,
+      "min": 11700,
+      "max": 15078
+     },
+     "constraint_checks": {
+      "mean": 18987952.3333,
+      "std": 276118.7589,
+      "min": 18633841,
+      "max": 19307543
+     },
+     "iterations": {
+      "mean": 13265.0,
+      "std": 1390.1676,
+      "min": 11700,
+      "max": 15078
+     },
+     "restarts": {
+      "mean": 4.3333,
+      "std": 0.4714,
+      "min": 4,
+      "max": 5
+     },
+     "best_conflict_score": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "feasibility_rate": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "incidents_fully_served": {
+      "mean": 56.0,
+      "std": 0.8165,
+      "min": 55,
+      "max": 57
+     },
+     "incidents_fully_served_pct": {
+      "mean": 20.0,
+      "std": 0.2939,
+      "min": 19.64,
+      "max": 20.36
+     },
+     "slots_filled": {
+      "mean": 249.6667,
+      "std": 1.2472,
+      "min": 248,
+      "max": 251
+     },
+     "slots_filled_pct": {
+      "mean": 43.4967,
+      "std": 0.2156,
+      "min": 43.21,
+      "max": 43.73
+     },
+     "slots_unmet": {
+      "mean": 324.3333,
+      "std": 1.2472,
+      "min": 323,
+      "max": 326
+     },
+     "unmet_weight": {
+      "mean": 967516.3333,
+      "std": 49227.8427,
+      "min": 932666,
+      "max": 1037135
+     },
+     "avg_travel_minutes": {
+      "mean": 15.7333,
+      "std": 0.2389,
+      "min": 15.54,
+      "max": 16.07
+     },
+     "total_route_km": {
+      "mean": 1281.1733,
+      "std": 26.0287,
+      "min": 1249.94,
+      "max": 1313.66
+     },
+     "total_cost": {
+      "mean": 5775.49,
+      "std": 58.2442,
+      "min": 5699.31,
+      "max": 5840.71
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 29.0,
+      "std": 1.633
+     },
+     "served_emergency": {
+      "mean": 26.333,
+      "std": 2.625
+     },
+     "served_less_urgent": {
+      "mean": 0.667,
+      "std": 0.471
+     }
+    }
+   },
+   "runs": [
+    {
+     "id": 38,
+     "algorithm": "backtracking",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 2624.052,
+      "total_ms": 2863.841
+     },
+     "solver_stats": {
+      "nodes": 200004,
+      "backtracks": 50159,
+      "fc_wipeouts": 0,
+      "bound_prunes": 149312,
+      "budget_prunes": 0,
+      "solutions": 43,
+      "max_depth": 574,
+      "constraint_checks": 589345,
+      "time_ms": 2624.052,
+      "first_solution_ms": 168.99,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 802451,
+      "best_travel": 4852.649,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 58,
+      "incidents_partial": 70,
+      "incidents_unserved": 152,
+      "incidents_fully_served_pct": 20.71,
+      "slots_total": 574,
+      "slots_filled": 248,
+      "slots_unmet": 326,
+      "slots_filled_pct": 43.21,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 34,
+        "slots": 175,
+        "slots_filled": 145
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 24,
+        "slots": 318,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 0,
+        "slots": 81,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 802451,
+      "total_travel_minutes": 4852.65,
+      "avg_travel_minutes": 19.57,
+      "total_route_km": 1688.64,
+      "avg_route_km": 6.809,
+      "total_cost": 6191.46,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 2 feasible candidate": 4,
+       "All 3 feasible candidate": 4,
+       "All 20 feasible candidate": 26,
+       "No eligible rescue [collapse_search]": 5,
+       "All 21 feasible candidate": 2,
+       "All 4 feasible candidate": 2,
+       "All 19 feasible candidate": 2,
+       "All 24 feasible candidate": 191,
+       "All 17 feasible candidate": 2,
+       "All 15 feasible candidate": 1,
+       "All 13 feasible candidate": 1,
+       "Feasible candidates remained but the solver's limit was reac": 48,
+       "All 23 feasible candidate": 23,
+       "All 8 feasible candidate": 6,
+       "All 11 feasible candidate": 9
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 39,
+     "algorithm": "cbj",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 3086.48,
+      "total_ms": 3324.363
+     },
+     "solver_stats": {
+      "nodes": 200009,
+      "backtracks": 8414,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 267,
+      "budget_prunes": 0,
+      "solutions": 1,
+      "max_depth": 574,
+      "constraint_checks": 817648,
+      "time_ms": 3086.48,
+      "first_solution_ms": 72.73,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 881580,
+      "best_travel": 4809.312,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 56,
+      "incidents_partial": 62,
+      "incidents_unserved": 162,
+      "incidents_fully_served_pct": 20.0,
+      "slots_total": 574,
+      "slots_filled": 238,
+      "slots_unmet": 336,
+      "slots_filled_pct": 41.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 34,
+        "slots": 175,
+        "slots_filled": 142
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 21,
+        "slots": 318,
+        "slots_filled": 95
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 1,
+        "slots": 81,
+        "slots_filled": 1
+       }
+      },
+      "unmet_weight": 881580,
+      "total_travel_minutes": 4809.31,
+      "avg_travel_minutes": 20.21,
+      "total_route_km": 1681.65,
+      "avg_route_km": 7.066,
+      "total_cost": 6076.61,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 5,
+       "All 21 feasible candidate": 5,
+       "No eligible rescue [collapse_search]": 5,
+       "All 2 feasible candidate": 3,
+       "All 19 feasible candidate": 5,
+       "All 20 feasible candidate": 26,
+       "All 5 feasible candidate": 1,
+       "All 24 feasible candidate": 128,
+       "All 4 feasible candidate": 1,
+       "Feasible candidates remained but the solver's limit was reac": 137,
+       "All 8 feasible candidate": 3,
+       "All 23 feasible candidate": 10,
+       "All 11 feasible candidate": 7
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 40,
+     "algorithm": "min_conflicts",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 10000.945,
+      "total_ms": 10241.328
+     },
+     "solver_stats": {
+      "iterations": 13017,
+      "restarts": 4,
+      "repair_steps": 9129,
+      "improve_steps": 3884,
+      "best_conflict_score": 0,
+      "feasible_restarts": 5,
+      "runs": 5,
+      "first_feasible_ms": 300.83,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 19307543,
+      "time_ms": 10000.945,
+      "first_solution_ms": 300.83,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 932748,
+      "best_travel": 4017.725,
+      "nodes": 13017,
+      "seed": 1,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 55,
+      "incidents_partial": 67,
+      "incidents_unserved": 158,
+      "incidents_fully_served_pct": 19.64,
+      "slots_total": 574,
+      "slots_filled": 250,
+      "slots_unmet": 324,
+      "slots_filled_pct": 43.55,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 29,
+        "slots": 175,
+        "slots_filled": 140
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 25,
+        "slots": 318,
+        "slots_filled": 109
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 1,
+        "slots": 81,
+        "slots_filled": 1
+       }
+      },
+      "unmet_weight": 932748,
+      "total_travel_minutes": 4017.72,
+      "avg_travel_minutes": 16.07,
+      "total_route_km": 1313.66,
+      "avg_route_km": 5.255,
+      "total_cost": 5840.71,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 7,
+       "All 21 feasible candidate": 3,
+       "All 20 feasible candidate": 24,
+       "All 2 feasible candidate": 5,
+       "No eligible rescue [collapse_search]": 5,
+       "All 19 feasible candidate": 2,
+       "All 4 feasible candidate": 2,
+       "All 6 feasible candidate": 2,
+       "All 24 feasible candidate": 115,
+       "All 7 feasible candidate": 2,
+       "All 15 feasible candidate": 1,
+       "All 23 feasible candidate": 16,
+       "All 8 feasible candidate": 4,
+       "Feasible candidates remained but the solver's limit was reac": 121,
+       "All 18 feasible candidate": 1,
+       "All 11 feasible candidate": 14
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 41,
+     "algorithm": "backtracking",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 2858.045,
+      "total_ms": 3125.934
+     },
+     "solver_stats": {
+      "nodes": 200004,
+      "backtracks": 50159,
+      "fc_wipeouts": 0,
+      "bound_prunes": 149312,
+      "budget_prunes": 0,
+      "solutions": 43,
+      "max_depth": 574,
+      "constraint_checks": 589345,
+      "time_ms": 2858.045,
+      "first_solution_ms": 177.35,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 802451,
+      "best_travel": 4852.649,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 58,
+      "incidents_partial": 70,
+      "incidents_unserved": 152,
+      "incidents_fully_served_pct": 20.71,
+      "slots_total": 574,
+      "slots_filled": 248,
+      "slots_unmet": 326,
+      "slots_filled_pct": 43.21,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 34,
+        "slots": 175,
+        "slots_filled": 145
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 24,
+        "slots": 318,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 0,
+        "slots": 81,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 802451,
+      "total_travel_minutes": 4852.65,
+      "avg_travel_minutes": 19.57,
+      "total_route_km": 1688.64,
+      "avg_route_km": 6.809,
+      "total_cost": 6191.46,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 2 feasible candidate": 4,
+       "All 3 feasible candidate": 4,
+       "All 20 feasible candidate": 26,
+       "No eligible rescue [collapse_search]": 5,
+       "All 21 feasible candidate": 2,
+       "All 4 feasible candidate": 2,
+       "All 19 feasible candidate": 2,
+       "All 24 feasible candidate": 191,
+       "All 17 feasible candidate": 2,
+       "All 15 feasible candidate": 1,
+       "All 13 feasible candidate": 1,
+       "Feasible candidates remained but the solver's limit was reac": 48,
+       "All 23 feasible candidate": 23,
+       "All 8 feasible candidate": 6,
+       "All 11 feasible candidate": 9
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 42,
+     "algorithm": "cbj",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 2979.495,
+      "total_ms": 3219.181
+     },
+     "solver_stats": {
+      "nodes": 200009,
+      "backtracks": 8414,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 267,
+      "budget_prunes": 0,
+      "solutions": 1,
+      "max_depth": 574,
+      "constraint_checks": 817648,
+      "time_ms": 2979.495,
+      "first_solution_ms": 112.78,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 881580,
+      "best_travel": 4809.312,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 56,
+      "incidents_partial": 62,
+      "incidents_unserved": 162,
+      "incidents_fully_served_pct": 20.0,
+      "slots_total": 574,
+      "slots_filled": 238,
+      "slots_unmet": 336,
+      "slots_filled_pct": 41.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 34,
+        "slots": 175,
+        "slots_filled": 142
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 21,
+        "slots": 318,
+        "slots_filled": 95
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 1,
+        "slots": 81,
+        "slots_filled": 1
+       }
+      },
+      "unmet_weight": 881580,
+      "total_travel_minutes": 4809.31,
+      "avg_travel_minutes": 20.21,
+      "total_route_km": 1681.65,
+      "avg_route_km": 7.066,
+      "total_cost": 6076.61,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 5,
+       "All 21 feasible candidate": 5,
+       "No eligible rescue [collapse_search]": 5,
+       "All 2 feasible candidate": 3,
+       "All 19 feasible candidate": 5,
+       "All 20 feasible candidate": 26,
+       "All 5 feasible candidate": 1,
+       "All 24 feasible candidate": 128,
+       "All 4 feasible candidate": 1,
+       "Feasible candidates remained but the solver's limit was reac": 137,
+       "All 8 feasible candidate": 3,
+       "All 23 feasible candidate": 10,
+       "All 11 feasible candidate": 7
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 43,
+     "algorithm": "min_conflicts",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 10000.121,
+      "total_ms": 10239.015
+     },
+     "solver_stats": {
+      "iterations": 15078,
+      "restarts": 4,
+      "repair_steps": 8780,
+      "improve_steps": 6294,
+      "best_conflict_score": 0,
+      "feasible_restarts": 5,
+      "runs": 5,
+      "first_feasible_ms": 263.61,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 18633841,
+      "time_ms": 10000.121,
+      "first_solution_ms": 263.61,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 932666,
+      "best_travel": 3899.529,
+      "nodes": 15078,
+      "seed": 2,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 56,
+      "incidents_partial": 69,
+      "incidents_unserved": 155,
+      "incidents_fully_served_pct": 20.0,
+      "slots_total": 574,
+      "slots_filled": 251,
+      "slots_unmet": 323,
+      "slots_filled_pct": 43.73,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 31,
+        "slots": 175,
+        "slots_filled": 140
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 24,
+        "slots": 318,
+        "slots_filled": 110
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 1,
+        "slots": 81,
+        "slots_filled": 1
+       }
+      },
+      "unmet_weight": 932666,
+      "total_travel_minutes": 3899.53,
+      "avg_travel_minutes": 15.54,
+      "total_route_km": 1279.92,
+      "avg_route_km": 5.099,
+      "total_cost": 5786.45,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 7,
+       "All 1 feasible candidate": 1,
+       "All 21 feasible candidate": 4,
+       "All 18 feasible candidate": 3,
+       "All 20 feasible candidate": 25,
+       "All 2 feasible candidate": 5,
+       "No eligible rescue [collapse_search]": 5,
+       "All 19 feasible candidate": 1,
+       "All 5 feasible candidate": 1,
+       "All 24 feasible candidate": 106,
+       "All 7 feasible candidate": 1,
+       "All 4 feasible candidate": 2,
+       "All 11 feasible candidate": 15,
+       "All 15 feasible candidate": 1,
+       "Feasible candidates remained but the solver's limit was reac": 130,
+       "All 8 feasible candidate": 7,
+       "All 23 feasible candidate": 9
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 44,
+     "algorithm": "backtracking",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 2731.395,
+      "total_ms": 2974.891
+     },
+     "solver_stats": {
+      "nodes": 200004,
+      "backtracks": 50159,
+      "fc_wipeouts": 0,
+      "bound_prunes": 149312,
+      "budget_prunes": 0,
+      "solutions": 43,
+      "max_depth": 574,
+      "constraint_checks": 589345,
+      "time_ms": 2731.395,
+      "first_solution_ms": 157.15,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 802451,
+      "best_travel": 4852.649,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 58,
+      "incidents_partial": 70,
+      "incidents_unserved": 152,
+      "incidents_fully_served_pct": 20.71,
+      "slots_total": 574,
+      "slots_filled": 248,
+      "slots_unmet": 326,
+      "slots_filled_pct": 43.21,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 34,
+        "slots": 175,
+        "slots_filled": 145
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 24,
+        "slots": 318,
+        "slots_filled": 103
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 0,
+        "slots": 81,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 802451,
+      "total_travel_minutes": 4852.65,
+      "avg_travel_minutes": 19.57,
+      "total_route_km": 1688.64,
+      "avg_route_km": 6.809,
+      "total_cost": 6191.46,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 2 feasible candidate": 4,
+       "All 3 feasible candidate": 4,
+       "All 20 feasible candidate": 26,
+       "No eligible rescue [collapse_search]": 5,
+       "All 21 feasible candidate": 2,
+       "All 4 feasible candidate": 2,
+       "All 19 feasible candidate": 2,
+       "All 24 feasible candidate": 191,
+       "All 17 feasible candidate": 2,
+       "All 15 feasible candidate": 1,
+       "All 13 feasible candidate": 1,
+       "Feasible candidates remained but the solver's limit was reac": 48,
+       "All 23 feasible candidate": 23,
+       "All 8 feasible candidate": 6,
+       "All 11 feasible candidate": 9
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 45,
+     "algorithm": "cbj",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 3092.861,
+      "total_ms": 3331.282
+     },
+     "solver_stats": {
+      "nodes": 200009,
+      "backtracks": 8414,
+      "backjumps": 0,
+      "vars_skipped_by_jumps": 0,
+      "max_jump_distance": 1,
+      "bound_prunes": 267,
+      "budget_prunes": 0,
+      "solutions": 1,
+      "max_depth": 574,
+      "constraint_checks": 817648,
+      "time_ms": 3092.861,
+      "first_solution_ms": 113.62,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 881580,
+      "best_travel": 4809.312,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 56,
+      "incidents_partial": 62,
+      "incidents_unserved": 162,
+      "incidents_fully_served_pct": 20.0,
+      "slots_total": 574,
+      "slots_filled": 238,
+      "slots_unmet": 336,
+      "slots_filled_pct": 41.46,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 34,
+        "slots": 175,
+        "slots_filled": 142
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 21,
+        "slots": 318,
+        "slots_filled": 95
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 1,
+        "slots": 81,
+        "slots_filled": 1
+       }
+      },
+      "unmet_weight": 881580,
+      "total_travel_minutes": 4809.31,
+      "avg_travel_minutes": 20.21,
+      "total_route_km": 1681.65,
+      "avg_route_km": 7.066,
+      "total_cost": 6076.61,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 5,
+       "All 21 feasible candidate": 5,
+       "No eligible rescue [collapse_search]": 5,
+       "All 2 feasible candidate": 3,
+       "All 19 feasible candidate": 5,
+       "All 20 feasible candidate": 26,
+       "All 5 feasible candidate": 1,
+       "All 24 feasible candidate": 128,
+       "All 4 feasible candidate": 1,
+       "Feasible candidates remained but the solver's limit was reac": 137,
+       "All 8 feasible candidate": 3,
+       "All 23 feasible candidate": 10,
+       "All 11 feasible candidate": 7
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 46,
+     "algorithm": "min_conflicts",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 6.949,
+      "build_ms": 184.026,
+      "ac3_ms": 82.542,
+      "solver_ms": 10000.183,
+      "total_ms": 10235.28
+     },
+     "solver_stats": {
+      "iterations": 11700,
+      "restarts": 5,
+      "repair_steps": 8981,
+      "improve_steps": 2714,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 297.09,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 19022473,
+      "time_ms": 10000.183,
+      "first_solution_ms": 297.09,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 1037135,
+      "best_travel": 3865.835,
+      "nodes": 11700,
+      "seed": 3,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 57,
+      "incidents_partial": 67,
+      "incidents_unserved": 156,
+      "incidents_fully_served_pct": 20.36,
+      "slots_total": 574,
+      "slots_filled": 248,
+      "slots_unmet": 326,
+      "slots_filled_pct": 43.21,
+      "priority": {
+       "super_emergency": {
+        "incidents": 48,
+        "fully_served_within_window": 27,
+        "slots": 175,
+        "slots_filled": 136
+       },
+       "emergency": {
+        "incidents": 151,
+        "fully_served_within_window": 30,
+        "slots": 318,
+        "slots_filled": 112
+       },
+       "less_urgent": {
+        "incidents": 81,
+        "fully_served_within_window": 0,
+        "slots": 81,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 1037135,
+      "total_travel_minutes": 3865.84,
+      "avg_travel_minutes": 15.59,
+      "total_route_km": 1249.94,
+      "avg_route_km": 5.04,
+      "total_cost": 5699.31,
+      "units_used": 119,
+      "units_available": 119,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 3 feasible candidate": 6,
+       "All 21 feasible candidate": 4,
+       "All 18 feasible candidate": 3,
+       "All 20 feasible candidate": 25,
+       "All 4 feasible candidate": 4,
+       "All 2 feasible candidate": 6,
+       "No eligible rescue [collapse_search]": 5,
+       "All 19 feasible candidate": 3,
+       "All 5 feasible candidate": 1,
+       "All 24 feasible candidate": 115,
+       "All 7 feasible candidate": 1,
+       "All 17 feasible candidate": 1,
+       "All 12 feasible candidate": 1,
+       "Feasible candidates remained but the solver's limit was reac": 122,
+       "All 8 feasible candidate": 7,
+       "All 23 feasible candidate": 8,
+       "All 11 feasible candidate": 14
+      }
+     },
+     "violations": []
+    }
+   ]
+  },
+  {
+   "label": "large-scarce",
+   "scenario_id": 7,
+   "params": {
+    "scale": "large",
+    "seed": 302,
+    "incident_count": null,
+    "supply_level": "scarce",
+    "road_level": "heavy",
+    "arrival_span_minutes": null,
+    "budget": null,
+    "name": "EXP large-scarce seed 302"
+   },
+   "incidents": 280,
+   "units": 81,
+   "units_available": 64,
+   "variables": 598,
+   "routing_ms": 12011.5,
+   "ac3": {
+    "consistent": true,
+    "variables": 598,
+    "arcs_initial": 90694,
+    "arcs_processed": 127789,
+    "revisions": 645,
+    "values_removed": 677,
+    "constraint_checks": 91686,
+    "time_ms": 167.262,
+    "domain_total_before": 7930,
+    "domain_total_after": 7253,
+    "domain_mean_before": 13.261,
+    "domain_mean_after": 12.129,
+    "unary_wipeouts": 47,
+    "ac3_wipeouts": 0
+   },
+   "ac3_wipeouts": 0,
+   "unary_wipeouts": 47,
+   "batch_id": "6fa7f5bc6ea1",
+   "aggregate": {
+    "backtracking": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 8631.2463,
+      "std": 212.899,
+      "min": 8417.466,
+      "max": 8921.746
+     },
+     "ac3_ms": {
+      "mean": 309.529,
+      "std": 0.0,
+      "min": 309.529,
+      "max": 309.529
+     },
+     "total_ms": {
+      "mean": 8860.015,
+      "std": 208.7882,
+      "min": 8654.112,
+      "max": 9146.247
+     },
+     "nodes": {
+      "mean": 200000.0,
+      "std": 0.0,
+      "min": 200000,
+      "max": 200000
+     },
+     "constraint_checks": {
+      "mean": 1312260.0,
+      "std": 0.0,
+      "min": 1312260,
+      "max": 1312260
+     },
+     "backtracks": {
+      "mean": 114944.0,
+      "std": 0.0,
+      "min": 114944,
+      "max": 114944
+     },
+     "incidents_fully_served": {
+      "mean": 13.0,
+      "std": 0.0,
+      "min": 13,
+      "max": 13
+     },
+     "incidents_fully_served_pct": {
+      "mean": 4.64,
+      "std": 0.0,
+      "min": 4.64,
+      "max": 4.64
+     },
+     "slots_filled": {
+      "mean": 119.0,
+      "std": 0.0,
+      "min": 119,
+      "max": 119
+     },
+     "slots_filled_pct": {
+      "mean": 19.9,
+      "std": 0.0,
+      "min": 19.9,
+      "max": 19.9
+     },
+     "slots_unmet": {
+      "mean": 479.0,
+      "std": 0.0,
+      "min": 479,
+      "max": 479
+     },
+     "unmet_weight": {
+      "mean": 2951313.0,
+      "std": 0.0,
+      "min": 2951313,
+      "max": 2951313
+     },
+     "avg_travel_minutes": {
+      "mean": 22.46,
+      "std": 0.0,
+      "min": 22.46,
+      "max": 22.46
+     },
+     "total_route_km": {
+      "mean": 778.0,
+      "std": 0.0,
+      "min": 778.0,
+      "max": 778.0
+     },
+     "total_cost": {
+      "mean": 3081.33,
+      "std": 0.0,
+      "min": 3081.33,
+      "max": 3081.33
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 13.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 0.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 0.0,
+      "std": 0.0
+     }
+    },
+    "cbj": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 3394.7053,
+      "std": 98.6269,
+      "min": 3267.045,
+      "max": 3507.198
+     },
+     "ac3_ms": {
+      "mean": 309.529,
+      "std": 0.0,
+      "min": 309.529,
+      "max": 309.529
+     },
+     "total_ms": {
+      "mean": 3621.207,
+      "std": 100.9304,
+      "min": 3491.959,
+      "max": 3738.287
+     },
+     "nodes": {
+      "mean": 200022.0,
+      "std": 0.0,
+      "min": 200022,
+      "max": 200022
+     },
+     "constraint_checks": {
+      "mean": 1130719.0,
+      "std": 0.0,
+      "min": 1130719,
+      "max": 1130719
+     },
+     "backtracks": {
+      "mean": 8952.0,
+      "std": 0.0,
+      "min": 8952,
+      "max": 8952
+     },
+     "backjumps": {
+      "mean": 190.0,
+      "std": 0.0,
+      "min": 190,
+      "max": 190
+     },
+     "incidents_fully_served": {
+      "mean": 14.0,
+      "std": 0.0,
+      "min": 14,
+      "max": 14
+     },
+     "incidents_fully_served_pct": {
+      "mean": 5.0,
+      "std": 0.0,
+      "min": 5.0,
+      "max": 5.0
+     },
+     "slots_filled": {
+      "mean": 128.0,
+      "std": 0.0,
+      "min": 128,
+      "max": 128
+     },
+     "slots_filled_pct": {
+      "mean": 21.4,
+      "std": 0.0,
+      "min": 21.4,
+      "max": 21.4
+     },
+     "slots_unmet": {
+      "mean": 470.0,
+      "std": 0.0,
+      "min": 470,
+      "max": 470
+     },
+     "unmet_weight": {
+      "mean": 2999204.0,
+      "std": 0.0,
+      "min": 2999204,
+      "max": 2999204
+     },
+     "avg_travel_minutes": {
+      "mean": 22.14,
+      "std": 0.0,
+      "min": 22.14,
+      "max": 22.14
+     },
+     "total_route_km": {
+      "mean": 785.7,
+      "std": 0.0,
+      "min": 785.7,
+      "max": 785.7
+     },
+     "total_cost": {
+      "mean": 3127.85,
+      "std": 0.0,
+      "min": 3127.85,
+      "max": 3127.85
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 13.0,
+      "std": 0.0
+     },
+     "served_emergency": {
+      "mean": 1.0,
+      "std": 0.0
+     },
+     "served_less_urgent": {
+      "mean": 0.0,
+      "std": 0.0
+     }
+    },
+    "min_conflicts": {
+     "runs": 3,
+     "feasible_runs": 3,
+     "violations_total": 0,
+     "solver_ms": {
+      "mean": 10046.0263,
+      "std": 64.0902,
+      "min": 10000.429,
+      "max": 10136.663
+     },
+     "ac3_ms": {
+      "mean": 309.529,
+      "std": 0.0,
+      "min": 309.529,
+      "max": 309.529
+     },
+     "total_ms": {
+      "mean": 10270.4363,
+      "std": 64.6077,
+      "min": 10222.791,
+      "max": 10361.777
+     },
+     "nodes": {
+      "mean": 11690.3333,
+      "std": 1480.7197,
+      "min": 10003,
+      "max": 13608
+     },
+     "constraint_checks": {
+      "mean": 22627915.0,
+      "std": 335924.1769,
+      "min": 22161467,
+      "max": 22939160
+     },
+     "iterations": {
+      "mean": 11690.3333,
+      "std": 1480.7197,
+      "min": 10003,
+      "max": 13608
+     },
+     "restarts": {
+      "mean": 4.6667,
+      "std": 0.4714,
+      "min": 4,
+      "max": 5
+     },
+     "best_conflict_score": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0,
+      "max": 0
+     },
+     "feasibility_rate": {
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "incidents_fully_served": {
+      "mean": 15.3333,
+      "std": 1.2472,
+      "min": 14,
+      "max": 17
+     },
+     "incidents_fully_served_pct": {
+      "mean": 5.4767,
+      "std": 0.4445,
+      "min": 5.0,
+      "max": 6.07
+     },
+     "slots_filled": {
+      "mean": 133.6667,
+      "std": 1.2472,
+      "min": 132,
+      "max": 135
+     },
+     "slots_filled_pct": {
+      "mean": 22.3533,
+      "std": 0.212,
+      "min": 22.07,
+      "max": 22.58
+     },
+     "slots_unmet": {
+      "mean": 464.3333,
+      "std": 1.2472,
+      "min": 463,
+      "max": 466
+     },
+     "unmet_weight": {
+      "mean": 2958202.0,
+      "std": 23006.526,
+      "min": 2925666,
+      "max": 2974553
+     },
+     "avg_travel_minutes": {
+      "mean": 19.5833,
+      "std": 0.4277,
+      "min": 19.1,
+      "max": 20.14
+     },
+     "total_route_km": {
+      "mean": 727.3767,
+      "std": 26.8887,
+      "min": 704.43,
+      "max": 765.11
+     },
+     "total_cost": {
+      "mean": 3186.3467,
+      "std": 22.7897,
+      "min": 3156.63,
+      "max": 3212.01
+     },
+     "utilization_pct": {
+      "mean": 100.0,
+      "std": 0.0,
+      "min": 100.0,
+      "max": 100.0
+     },
+     "served_super_emergency": {
+      "mean": 13.667,
+      "std": 0.471
+     },
+     "served_emergency": {
+      "mean": 1.667,
+      "std": 0.943
+     },
+     "served_less_urgent": {
+      "mean": 0.0,
+      "std": 0.0
+     }
+    }
+   },
+   "runs": [
+    {
+     "id": 47,
+     "algorithm": "backtracking",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 8921.746,
+      "total_ms": 9146.247
+     },
+     "solver_stats": {
+      "nodes": 200000,
+      "backtracks": 114944,
+      "fc_wipeouts": 0,
+      "bound_prunes": 84540,
+      "budget_prunes": 0,
+      "solutions": 12,
+      "max_depth": 598,
+      "constraint_checks": 1312260,
+      "time_ms": 8921.746,
+      "first_solution_ms": 182.23,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2951313,
+      "best_travel": 2673.142,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 13,
+      "incidents_partial": 52,
+      "incidents_unserved": 215,
+      "incidents_fully_served_pct": 4.64,
+      "slots_total": 598,
+      "slots_filled": 119,
+      "slots_unmet": 479,
+      "slots_filled_pct": 19.9,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 13,
+        "slots": 223,
+        "slots_filled": 103
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 0,
+        "slots": 293,
+        "slots_filled": 16
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2951313,
+      "total_travel_minutes": 2673.14,
+      "avg_travel_minutes": 22.46,
+      "total_route_km": 778.0,
+      "avg_route_km": 6.538,
+      "total_cost": 3081.33,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 7,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 2 feasible candidate": 14,
+       "All 5 feasible candidate": 10,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "All 7 feasible candidate": 16,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 41,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "All 3 feasible candidate": 6,
+       "All 13 feasible candidate": 4,
+       "All 14 feasible candidate": 2,
+       "All 23 feasible candidate": 2,
+       "All 12 feasible candidate": 4,
+       "All 9 feasible candidate": 19,
+       "All 4 feasible candidate": 20,
+       "All 17 feasible candidate": 27,
+       "All 15 feasible candidate": 6,
+       "All 10 feasible candidate": 9,
+       "All 18 feasible candidate": 3,
+       "All 8 feasible candidate": 7,
+       "Feasible candidates remained but the solver's limit was reac": 116,
+       "All 21 feasible candidate": 32,
+       "All 19 feasible candidate": 6,
+       "All 24 feasible candidate": 75,
+       "All 16 feasible candidate": 1,
+       "All 20 feasible candidate": 4,
+       "All 22 feasible candidate": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 48,
+     "algorithm": "cbj",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 3409.873,
+      "total_ms": 3633.375
+     },
+     "solver_stats": {
+      "nodes": 200022,
+      "backtracks": 8952,
+      "backjumps": 190,
+      "vars_skipped_by_jumps": 302,
+      "max_jump_distance": 4,
+      "bound_prunes": 368,
+      "budget_prunes": 0,
+      "solutions": 5,
+      "max_depth": 598,
+      "constraint_checks": 1130719,
+      "time_ms": 3409.873,
+      "first_solution_ms": 81.11,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2999204,
+      "best_travel": 2833.971,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 14,
+      "incidents_partial": 60,
+      "incidents_unserved": 206,
+      "incidents_fully_served_pct": 5.0,
+      "slots_total": 598,
+      "slots_filled": 128,
+      "slots_unmet": 470,
+      "slots_filled_pct": 21.4,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 13,
+        "slots": 223,
+        "slots_filled": 101
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 1,
+        "slots": 293,
+        "slots_filled": 27
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2999204,
+      "total_travel_minutes": 2833.97,
+      "avg_travel_minutes": 22.14,
+      "total_route_km": 785.7,
+      "avg_route_km": 6.138,
+      "total_cost": 3127.85,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 7,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 2 feasible candidate": 12,
+       "All 5 feasible candidate": 12,
+       "All 4 feasible candidate": 22,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 38,
+       "All 11 feasible candidate": 1,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "All 7 feasible candidate": 12,
+       "All 12 feasible candidate": 1,
+       "All 9 feasible candidate": 19,
+       "All 17 feasible candidate": 13,
+       "All 23 feasible candidate": 2,
+       "All 14 feasible candidate": 1,
+       "All 3 feasible candidate": 2,
+       "All 13 feasible candidate": 3,
+       "All 16 feasible candidate": 2,
+       "All 10 feasible candidate": 7,
+       "All 8 feasible candidate": 6,
+       "All 24 feasible candidate": 137,
+       "Feasible candidates remained but the solver's limit was reac": 86,
+       "All 21 feasible candidate": 27,
+       "All 19 feasible candidate": 6,
+       "All 15 feasible candidate": 2,
+       "All 20 feasible candidate": 4,
+       "All 22 feasible candidate": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 49,
+     "algorithm": "min_conflicts",
+     "seed": 1,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 10000.987,
+      "total_ms": 10226.741
+     },
+     "solver_stats": {
+      "iterations": 11460,
+      "restarts": 5,
+      "repair_steps": 10553,
+      "improve_steps": 902,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 268.65,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 22783118,
+      "time_ms": 10000.987,
+      "first_solution_ms": 268.65,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2974387,
+      "best_travel": 2614.381,
+      "nodes": 11460,
+      "seed": 1,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 15,
+      "incidents_partial": 62,
+      "incidents_unserved": 203,
+      "incidents_fully_served_pct": 5.36,
+      "slots_total": 598,
+      "slots_filled": 134,
+      "slots_unmet": 464,
+      "slots_filled_pct": 22.41,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 14,
+        "slots": 223,
+        "slots_filled": 102
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 1,
+        "slots": 293,
+        "slots_filled": 32
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2974387,
+      "total_travel_minutes": 2614.38,
+      "avg_travel_minutes": 19.51,
+      "total_route_km": 712.59,
+      "avg_route_km": 5.318,
+      "total_cost": 3156.63,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 10,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 2 feasible candidate": 20,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "All 4 feasible candidate": 19,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 41,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "All 5 feasible candidate": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "Feasible candidates remained but the solver's limit was reac": 105,
+       "All 7 feasible candidate": 11,
+       "All 9 feasible candidate": 16,
+       "All 17 feasible candidate": 22,
+       "All 3 feasible candidate": 5,
+       "All 16 feasible candidate": 1,
+       "All 10 feasible candidate": 7,
+       "All 8 feasible candidate": 7,
+       "All 24 feasible candidate": 93,
+       "All 13 feasible candidate": 2,
+       "All 21 feasible candidate": 32,
+       "All 19 feasible candidate": 5,
+       "All 12 feasible candidate": 2,
+       "All 20 feasible candidate": 4,
+       "All 15 feasible candidate": 5,
+       "All 22 feasible candidate": 1,
+       "All 18 feasible candidate": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 50,
+     "algorithm": "backtracking",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 8417.466,
+      "total_ms": 8654.112
+     },
+     "solver_stats": {
+      "nodes": 200000,
+      "backtracks": 114944,
+      "fc_wipeouts": 0,
+      "bound_prunes": 84540,
+      "budget_prunes": 0,
+      "solutions": 12,
+      "max_depth": 598,
+      "constraint_checks": 1312260,
+      "time_ms": 8417.466,
+      "first_solution_ms": 179.68,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2951313,
+      "best_travel": 2673.142,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 13,
+      "incidents_partial": 52,
+      "incidents_unserved": 215,
+      "incidents_fully_served_pct": 4.64,
+      "slots_total": 598,
+      "slots_filled": 119,
+      "slots_unmet": 479,
+      "slots_filled_pct": 19.9,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 13,
+        "slots": 223,
+        "slots_filled": 103
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 0,
+        "slots": 293,
+        "slots_filled": 16
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2951313,
+      "total_travel_minutes": 2673.14,
+      "avg_travel_minutes": 22.46,
+      "total_route_km": 778.0,
+      "avg_route_km": 6.538,
+      "total_cost": 3081.33,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 7,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 2 feasible candidate": 14,
+       "All 5 feasible candidate": 10,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "All 7 feasible candidate": 16,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 41,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "All 3 feasible candidate": 6,
+       "All 13 feasible candidate": 4,
+       "All 14 feasible candidate": 2,
+       "All 23 feasible candidate": 2,
+       "All 12 feasible candidate": 4,
+       "All 9 feasible candidate": 19,
+       "All 4 feasible candidate": 20,
+       "All 17 feasible candidate": 27,
+       "All 15 feasible candidate": 6,
+       "All 10 feasible candidate": 9,
+       "All 18 feasible candidate": 3,
+       "All 8 feasible candidate": 7,
+       "Feasible candidates remained but the solver's limit was reac": 116,
+       "All 21 feasible candidate": 32,
+       "All 19 feasible candidate": 6,
+       "All 24 feasible candidate": 75,
+       "All 16 feasible candidate": 1,
+       "All 20 feasible candidate": 4,
+       "All 22 feasible candidate": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 51,
+     "algorithm": "cbj",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 3507.198,
+      "total_ms": 3738.287
+     },
+     "solver_stats": {
+      "nodes": 200022,
+      "backtracks": 8952,
+      "backjumps": 190,
+      "vars_skipped_by_jumps": 302,
+      "max_jump_distance": 4,
+      "bound_prunes": 368,
+      "budget_prunes": 0,
+      "solutions": 5,
+      "max_depth": 598,
+      "constraint_checks": 1130719,
+      "time_ms": 3507.198,
+      "first_solution_ms": 77.49,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2999204,
+      "best_travel": 2833.971,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 14,
+      "incidents_partial": 60,
+      "incidents_unserved": 206,
+      "incidents_fully_served_pct": 5.0,
+      "slots_total": 598,
+      "slots_filled": 128,
+      "slots_unmet": 470,
+      "slots_filled_pct": 21.4,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 13,
+        "slots": 223,
+        "slots_filled": 101
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 1,
+        "slots": 293,
+        "slots_filled": 27
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2999204,
+      "total_travel_minutes": 2833.97,
+      "avg_travel_minutes": 22.14,
+      "total_route_km": 785.7,
+      "avg_route_km": 6.138,
+      "total_cost": 3127.85,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 7,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 2 feasible candidate": 12,
+       "All 5 feasible candidate": 12,
+       "All 4 feasible candidate": 22,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 38,
+       "All 11 feasible candidate": 1,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "All 7 feasible candidate": 12,
+       "All 12 feasible candidate": 1,
+       "All 9 feasible candidate": 19,
+       "All 17 feasible candidate": 13,
+       "All 23 feasible candidate": 2,
+       "All 14 feasible candidate": 1,
+       "All 3 feasible candidate": 2,
+       "All 13 feasible candidate": 3,
+       "All 16 feasible candidate": 2,
+       "All 10 feasible candidate": 7,
+       "All 8 feasible candidate": 6,
+       "All 24 feasible candidate": 137,
+       "Feasible candidates remained but the solver's limit was reac": 86,
+       "All 21 feasible candidate": 27,
+       "All 19 feasible candidate": 6,
+       "All 15 feasible candidate": 2,
+       "All 20 feasible candidate": 4,
+       "All 22 feasible candidate": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 52,
+     "algorithm": "min_conflicts",
+     "seed": 2,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 10000.429,
+      "total_ms": 10222.791
+     },
+     "solver_stats": {
+      "iterations": 10003,
+      "restarts": 4,
+      "repair_steps": 8842,
+      "improve_steps": 1157,
+      "best_conflict_score": 0,
+      "feasible_restarts": 5,
+      "runs": 5,
+      "first_feasible_ms": 299.3,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 22939160,
+      "time_ms": 10000.429,
+      "first_solution_ms": 299.3,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2974553,
+      "best_travel": 2659.052,
+      "nodes": 10003,
+      "seed": 2,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 17,
+      "incidents_partial": 58,
+      "incidents_unserved": 205,
+      "incidents_fully_served_pct": 6.07,
+      "slots_total": 598,
+      "slots_filled": 132,
+      "slots_unmet": 466,
+      "slots_filled_pct": 22.07,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 14,
+        "slots": 223,
+        "slots_filled": 102
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 3,
+        "slots": 293,
+        "slots_filled": 30
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2974553,
+      "total_travel_minutes": 2659.05,
+      "avg_travel_minutes": 20.14,
+      "total_route_km": 765.11,
+      "avg_route_km": 5.796,
+      "total_cost": 3190.4,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 11,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 2 feasible candidate": 17,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "All 4 feasible candidate": 21,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 43,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "All 3 feasible candidate": 6,
+       "All 23 feasible candidate": 2,
+       "All 7 feasible candidate": 12,
+       "All 5 feasible candidate": 8,
+       "All 9 feasible candidate": 16,
+       "All 10 feasible candidate": 7,
+       "All 8 feasible candidate": 8,
+       "Feasible candidates remained but the solver's limit was reac": 69,
+       "All 21 feasible candidate": 37,
+       "All 24 feasible candidate": 109,
+       "All 17 feasible candidate": 30,
+       "All 13 feasible candidate": 2,
+       "All 19 feasible candidate": 6,
+       "All 12 feasible candidate": 3,
+       "All 20 feasible candidate": 4,
+       "All 15 feasible candidate": 5,
+       "All 22 feasible candidate": 1,
+       "All 18 feasible candidate": 2
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 53,
+     "algorithm": "backtracking",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 8554.527,
+      "total_ms": 8779.686
+     },
+     "solver_stats": {
+      "nodes": 200000,
+      "backtracks": 114944,
+      "fc_wipeouts": 0,
+      "bound_prunes": 84540,
+      "budget_prunes": 0,
+      "solutions": 12,
+      "max_depth": 598,
+      "constraint_checks": 1312260,
+      "time_ms": 8554.527,
+      "first_solution_ms": 164.78,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2951313,
+      "best_travel": 2673.142,
+      "variant": "chronological BT + forward checking + tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 13,
+      "incidents_partial": 52,
+      "incidents_unserved": 215,
+      "incidents_fully_served_pct": 4.64,
+      "slots_total": 598,
+      "slots_filled": 119,
+      "slots_unmet": 479,
+      "slots_filled_pct": 19.9,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 13,
+        "slots": 223,
+        "slots_filled": 103
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 0,
+        "slots": 293,
+        "slots_filled": 16
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2951313,
+      "total_travel_minutes": 2673.14,
+      "avg_travel_minutes": 22.46,
+      "total_route_km": 778.0,
+      "avg_route_km": 6.538,
+      "total_cost": 3081.33,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 7,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 2 feasible candidate": 14,
+       "All 5 feasible candidate": 10,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "All 7 feasible candidate": 16,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 41,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "All 3 feasible candidate": 6,
+       "All 13 feasible candidate": 4,
+       "All 14 feasible candidate": 2,
+       "All 23 feasible candidate": 2,
+       "All 12 feasible candidate": 4,
+       "All 9 feasible candidate": 19,
+       "All 4 feasible candidate": 20,
+       "All 17 feasible candidate": 27,
+       "All 15 feasible candidate": 6,
+       "All 10 feasible candidate": 9,
+       "All 18 feasible candidate": 3,
+       "All 8 feasible candidate": 7,
+       "Feasible candidates remained but the solver's limit was reac": 116,
+       "All 21 feasible candidate": 32,
+       "All 19 feasible candidate": 6,
+       "All 24 feasible candidate": 75,
+       "All 16 feasible candidate": 1,
+       "All 20 feasible candidate": 4,
+       "All 22 feasible candidate": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 54,
+     "algorithm": "cbj",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 3267.045,
+      "total_ms": 3491.959
+     },
+     "solver_stats": {
+      "nodes": 200022,
+      "backtracks": 8952,
+      "backjumps": 190,
+      "vars_skipped_by_jumps": 302,
+      "max_jump_distance": 4,
+      "bound_prunes": 368,
+      "budget_prunes": 0,
+      "solutions": 5,
+      "max_depth": 598,
+      "constraint_checks": 1130719,
+      "time_ms": 3267.045,
+      "first_solution_ms": 64.18,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2999204,
+      "best_travel": 2833.971,
+      "variant": "Prosser CBJ (backward checking) + static tiered MRV/degree + LCV + B&B"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 14,
+      "incidents_partial": 60,
+      "incidents_unserved": 206,
+      "incidents_fully_served_pct": 5.0,
+      "slots_total": 598,
+      "slots_filled": 128,
+      "slots_unmet": 470,
+      "slots_filled_pct": 21.4,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 13,
+        "slots": 223,
+        "slots_filled": 101
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 1,
+        "slots": 293,
+        "slots_filled": 27
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2999204,
+      "total_travel_minutes": 2833.97,
+      "avg_travel_minutes": 22.14,
+      "total_route_km": 785.7,
+      "avg_route_km": 6.138,
+      "total_cost": 3127.85,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 7,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 2 feasible candidate": 12,
+       "All 5 feasible candidate": 12,
+       "All 4 feasible candidate": 22,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 38,
+       "All 11 feasible candidate": 1,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "All 7 feasible candidate": 12,
+       "All 12 feasible candidate": 1,
+       "All 9 feasible candidate": 19,
+       "All 17 feasible candidate": 13,
+       "All 23 feasible candidate": 2,
+       "All 14 feasible candidate": 1,
+       "All 3 feasible candidate": 2,
+       "All 13 feasible candidate": 3,
+       "All 16 feasible candidate": 2,
+       "All 10 feasible candidate": 7,
+       "All 8 feasible candidate": 6,
+       "All 24 feasible candidate": 137,
+       "Feasible candidates remained but the solver's limit was reac": 86,
+       "All 21 feasible candidate": 27,
+       "All 19 feasible candidate": 6,
+       "All 15 feasible candidate": 2,
+       "All 20 feasible candidate": 4,
+       "All 22 feasible candidate": 1
+      }
+     },
+     "violations": []
+    },
+    {
+     "id": 55,
+     "algorithm": "min_conflicts",
+     "seed": 3,
+     "feasible": true,
+     "timings": {
+      "routing_ms": 3.278,
+      "build_ms": 177.606,
+      "ac3_ms": 309.529,
+      "solver_ms": 10136.663,
+      "total_ms": 10361.777
+     },
+     "solver_stats": {
+      "iterations": 13608,
+      "restarts": 5,
+      "repair_steps": 10277,
+      "improve_steps": 3326,
+      "best_conflict_score": 0,
+      "feasible_restarts": 6,
+      "runs": 6,
+      "first_feasible_ms": 294.43,
+      "repaired_slots": 0,
+      "feasibility_rate": 1.0,
+      "constraint_checks": 22161467,
+      "time_ms": 10136.663,
+      "first_solution_ms": 294.43,
+      "proved_optimal": false,
+      "limit_reached": true,
+      "best_unmet_weight": 2925666,
+      "best_travel": 2577.925,
+      "nodes": 13608,
+      "seed": 3,
+      "patience": 1666,
+      "variant": "Min-Conflicts (random conflicted var, min-conflict value) + restarts + objective perturbation"
+     },
+     "metrics": {
+      "solution_found": true,
+      "incidents_total": 280,
+      "incidents_fully_served": 14,
+      "incidents_partial": 64,
+      "incidents_unserved": 202,
+      "incidents_fully_served_pct": 5.0,
+      "slots_total": 598,
+      "slots_filled": 135,
+      "slots_unmet": 463,
+      "slots_filled_pct": 22.58,
+      "priority": {
+       "super_emergency": {
+        "incidents": 59,
+        "fully_served_within_window": 13,
+        "slots": 223,
+        "slots_filled": 104
+       },
+       "emergency": {
+        "incidents": 139,
+        "fully_served_within_window": 1,
+        "slots": 293,
+        "slots_filled": 31
+       },
+       "less_urgent": {
+        "incidents": 82,
+        "fully_served_within_window": 0,
+        "slots": 82,
+        "slots_filled": 0
+       }
+      },
+      "unmet_weight": 2925666,
+      "total_travel_minutes": 2577.92,
+      "avg_travel_minutes": 19.1,
+      "total_route_km": 704.43,
+      "avg_route_km": 5.218,
+      "total_cost": 3212.01,
+      "units_used": 64,
+      "units_available": 64,
+      "utilization_pct": 100.0,
+      "unmet_reason_counts": {
+       "All 1 feasible candidate": 10,
+       "No eligible rescue": 3,
+       "No eligible fire [hazmat] can reach within the 30-min window": 5,
+       "All 4 feasible candidate": 25,
+       "No eligible fire [ladder] can reach within the 30-min window": 2,
+       "No eligible rescue [confined_space]": 2,
+       "All 6 feasible candidate": 38,
+       "No eligible ambulance [ALS] can reach within the 30-min wind": 7,
+       "No eligible rescue [collapse_search]": 13,
+       "No eligible ambulance can reach within the 30-min window": 15,
+       "All 2 feasible candidate": 16,
+       "All 3 feasible candidate": 3,
+       "All 17 feasible candidate": 13,
+       "All 7 feasible candidate": 9,
+       "All 12 feasible candidate": 3,
+       "All 9 feasible candidate": 17,
+       "All 5 feasible candidate": 7,
+       "All 23 feasible candidate": 1,
+       "All 10 feasible candidate": 6,
+       "Feasible candidates remained but the solver's limit was reac": 123,
+       "All 24 feasible candidate": 93,
+       "All 13 feasible candidate": 2,
+       "All 8 feasible candidate": 6,
+       "All 19 feasible candidate": 6,
+       "All 21 feasible candidate": 29,
+       "All 20 feasible candidate": 6,
+       "All 15 feasible candidate": 1,
+       "All 22 feasible candidate": 1,
+       "All 18 feasible candidate": 1
+      }
+     },
+     "violations": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3975 @@
+{
+ "name": "Small \u00b7 normal supply \u00b7 heavy roads \u00b7 seed 42",
+ "scale": "small",
+ "seed": 42,
+ "config": {
+  "supply_level": "normal",
+  "road_level": "heavy",
+  "arrival_span_minutes": 45,
+  "budget": null,
+  "incident_count": 25,
+  "response_windows_minutes": {
+   "super_emergency": 30,
+   "emergency": 60,
+   "less_urgent": 120
+  },
+  "turnout_minutes": 2.0,
+  "max_domain": 24,
+  "joint_rescue": true,
+  "simulated": true
+ },
+ "resources": [
+  {
+   "code": "AMB-HSP-01-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-01",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-01-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-01",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-02-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-02",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-02-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-02",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-03-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-03",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-03-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-03",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-03-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-03",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "unavailable",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-04-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-04",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-04-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-04",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-05-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-05",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-05-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-05",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-06-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-06",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-06-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-06",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-06-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-06",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "unavailable",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-07-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-07",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-07-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-07",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-07-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-07",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-08-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-08",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-08-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-08",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-09-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-09",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-09-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-09",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-10-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-10",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-10-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-10",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-11-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-11",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-11-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-11",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-11-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-11",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-12-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-12",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-12-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-12",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-13-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-13",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-13-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-13",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-13-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-13",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-14-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-14",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-14-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-14",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-15-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-15",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-15-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-15",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-16-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-16",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-16-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-16",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-17-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-17",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-17-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-17",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-17-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-17",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-18-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-18",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-18-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-18",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-19-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-19",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-19-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-19",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-19-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-19",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-20-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-20",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-20-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-20",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-20-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-20",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "unavailable",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-21-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-21",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-21-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-21",
+   "capabilities": [
+    "BLS",
+    "ALS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-21-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-21",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-22-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-22",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-22-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-22",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-23-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-23",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-23-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-23",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-24-1",
+   "rtype": "ambulance",
+   "base_id": "HSP-24",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-24-2",
+   "rtype": "ambulance",
+   "base_id": "HSP-24",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "AMB-HSP-24-3",
+   "rtype": "ambulance",
+   "base_id": "HSP-24",
+   "capabilities": [
+    "BLS"
+   ],
+   "capacity": 2,
+   "team_size": 0,
+   "state": "unavailable",
+   "cost_base": 10.0,
+   "cost_per_km": 1.0
+  },
+  {
+   "code": "FIRE-FST-01-1",
+   "rtype": "fire",
+   "base_id": "FST-01",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-01-2",
+   "rtype": "fire",
+   "base_id": "FST-01",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-02-1",
+   "rtype": "fire",
+   "base_id": "FST-02",
+   "capabilities": [
+    "pump",
+    "hazmat"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "unavailable",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-02-2",
+   "rtype": "fire",
+   "base_id": "FST-02",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-03-1",
+   "rtype": "fire",
+   "base_id": "FST-03",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-03-2",
+   "rtype": "fire",
+   "base_id": "FST-03",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-03-3",
+   "rtype": "fire",
+   "base_id": "FST-03",
+   "capabilities": [
+    "pump",
+    "hazmat"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-04-1",
+   "rtype": "fire",
+   "base_id": "FST-04",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-04-2",
+   "rtype": "fire",
+   "base_id": "FST-04",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "unavailable",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-04-3",
+   "rtype": "fire",
+   "base_id": "FST-04",
+   "capabilities": [
+    "pump",
+    "hazmat"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-05-1",
+   "rtype": "fire",
+   "base_id": "FST-05",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-05-2",
+   "rtype": "fire",
+   "base_id": "FST-05",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-06-1",
+   "rtype": "fire",
+   "base_id": "FST-06",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-06-2",
+   "rtype": "fire",
+   "base_id": "FST-06",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-07-1",
+   "rtype": "fire",
+   "base_id": "FST-07",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-07-2",
+   "rtype": "fire",
+   "base_id": "FST-07",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-07-3",
+   "rtype": "fire",
+   "base_id": "FST-07",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-08-1",
+   "rtype": "fire",
+   "base_id": "FST-08",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-08-2",
+   "rtype": "fire",
+   "base_id": "FST-08",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-09-1",
+   "rtype": "fire",
+   "base_id": "FST-09",
+   "capabilities": [
+    "pump",
+    "ladder",
+    "hazmat"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-09-2",
+   "rtype": "fire",
+   "base_id": "FST-09",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-10-1",
+   "rtype": "fire",
+   "base_id": "FST-10",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-10-2",
+   "rtype": "fire",
+   "base_id": "FST-10",
+   "capabilities": [
+    "pump",
+    "hazmat"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-10-3",
+   "rtype": "fire",
+   "base_id": "FST-10",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-11-1",
+   "rtype": "fire",
+   "base_id": "FST-11",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-11-2",
+   "rtype": "fire",
+   "base_id": "FST-11",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "unavailable",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-11-3",
+   "rtype": "fire",
+   "base_id": "FST-11",
+   "capabilities": [
+    "pump",
+    "ladder",
+    "hazmat"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-12-1",
+   "rtype": "fire",
+   "base_id": "FST-12",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-12-2",
+   "rtype": "fire",
+   "base_id": "FST-12",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-12-3",
+   "rtype": "fire",
+   "base_id": "FST-12",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-13-1",
+   "rtype": "fire",
+   "base_id": "FST-13",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-13-2",
+   "rtype": "fire",
+   "base_id": "FST-13",
+   "capabilities": [
+    "pump",
+    "ladder",
+    "hazmat"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-13-3",
+   "rtype": "fire",
+   "base_id": "FST-13",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-14-1",
+   "rtype": "fire",
+   "base_id": "FST-14",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-14-2",
+   "rtype": "fire",
+   "base_id": "FST-14",
+   "capabilities": [
+    "pump",
+    "hazmat"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-15-1",
+   "rtype": "fire",
+   "base_id": "FST-15",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-15-2",
+   "rtype": "fire",
+   "base_id": "FST-15",
+   "capabilities": [
+    "pump"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-16-1",
+   "rtype": "fire",
+   "base_id": "FST-16",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "available",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "FIRE-FST-16-2",
+   "rtype": "fire",
+   "base_id": "FST-16",
+   "capabilities": [
+    "pump",
+    "ladder"
+   ],
+   "capacity": 1,
+   "team_size": 0,
+   "state": "unavailable",
+   "cost_base": 25.0,
+   "cost_per_km": 2.0
+  },
+  {
+   "code": "RT-RSC-01-1",
+   "rtype": "rescue",
+   "base_id": "RSC-01",
+   "capabilities": [
+    "general",
+    "confined_space"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-01-2",
+   "rtype": "rescue",
+   "base_id": "RSC-01",
+   "capabilities": [
+    "general",
+    "confined_space",
+    "water_rescue",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-01-3",
+   "rtype": "rescue",
+   "base_id": "RSC-01",
+   "capabilities": [
+    "general",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-01-4",
+   "rtype": "rescue",
+   "base_id": "RSC-01",
+   "capabilities": [
+    "general",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-02-1",
+   "rtype": "rescue",
+   "base_id": "RSC-02",
+   "capabilities": [
+    "general",
+    "confined_space",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-02-2",
+   "rtype": "rescue",
+   "base_id": "RSC-02",
+   "capabilities": [
+    "general",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "unavailable",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-02-3",
+   "rtype": "rescue",
+   "base_id": "RSC-02",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-02-4",
+   "rtype": "rescue",
+   "base_id": "RSC-02",
+   "capabilities": [
+    "general",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-03-1",
+   "rtype": "rescue",
+   "base_id": "RSC-03",
+   "capabilities": [
+    "general",
+    "confined_space"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-03-2",
+   "rtype": "rescue",
+   "base_id": "RSC-03",
+   "capabilities": [
+    "general",
+    "water_rescue",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-03-3",
+   "rtype": "rescue",
+   "base_id": "RSC-03",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-03-4",
+   "rtype": "rescue",
+   "base_id": "RSC-03",
+   "capabilities": [
+    "general",
+    "water_rescue",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-03-5",
+   "rtype": "rescue",
+   "base_id": "RSC-03",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-04-1",
+   "rtype": "rescue",
+   "base_id": "RSC-04",
+   "capabilities": [
+    "general",
+    "confined_space",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-04-2",
+   "rtype": "rescue",
+   "base_id": "RSC-04",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-04-3",
+   "rtype": "rescue",
+   "base_id": "RSC-04",
+   "capabilities": [
+    "general",
+    "confined_space",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "unavailable",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-04-4",
+   "rtype": "rescue",
+   "base_id": "RSC-04",
+   "capabilities": [
+    "general",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-04-5",
+   "rtype": "rescue",
+   "base_id": "RSC-04",
+   "capabilities": [
+    "general",
+    "confined_space",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-05-1",
+   "rtype": "rescue",
+   "base_id": "RSC-05",
+   "capabilities": [
+    "general",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-05-2",
+   "rtype": "rescue",
+   "base_id": "RSC-05",
+   "capabilities": [
+    "general",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-05-3",
+   "rtype": "rescue",
+   "base_id": "RSC-05",
+   "capabilities": [
+    "general",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-06-1",
+   "rtype": "rescue",
+   "base_id": "RSC-06",
+   "capabilities": [
+    "general",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-06-2",
+   "rtype": "rescue",
+   "base_id": "RSC-06",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-06-3",
+   "rtype": "rescue",
+   "base_id": "RSC-06",
+   "capabilities": [
+    "general",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-06-4",
+   "rtype": "rescue",
+   "base_id": "RSC-06",
+   "capabilities": [
+    "general",
+    "confined_space",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-06-5",
+   "rtype": "rescue",
+   "base_id": "RSC-06",
+   "capabilities": [
+    "general",
+    "water_rescue",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-07-1",
+   "rtype": "rescue",
+   "base_id": "RSC-07",
+   "capabilities": [
+    "general",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-07-2",
+   "rtype": "rescue",
+   "base_id": "RSC-07",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "unavailable",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-07-3",
+   "rtype": "rescue",
+   "base_id": "RSC-07",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-07-4",
+   "rtype": "rescue",
+   "base_id": "RSC-07",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-08-1",
+   "rtype": "rescue",
+   "base_id": "RSC-08",
+   "capabilities": [
+    "general",
+    "water_rescue"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-08-2",
+   "rtype": "rescue",
+   "base_id": "RSC-08",
+   "capabilities": [
+    "general"
+   ],
+   "capacity": 1,
+   "team_size": 5,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-08-3",
+   "rtype": "rescue",
+   "base_id": "RSC-08",
+   "capabilities": [
+    "general",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  },
+  {
+   "code": "RT-RSC-08-4",
+   "rtype": "rescue",
+   "base_id": "RSC-08",
+   "capabilities": [
+    "general",
+    "confined_space",
+    "water_rescue",
+    "collapse_search"
+   ],
+   "capacity": 1,
+   "team_size": 10,
+   "state": "available",
+   "cost_base": 15.0,
+   "cost_per_km": 1.5
+  }
+ ],
+ "incidents": [
+  {
+   "code": "INC-0001",
+   "category": "manhole",
+   "severity": 2,
+   "priority": "super_emergency",
+   "lat": 23.833796,
+   "lon": 90.380722,
+   "node_id": 27117,
+   "location_label": "road node 4959351808",
+   "reported_minute": 0.6,
+   "requirements": [
+    {
+     "type": "rescue",
+     "count": 1,
+     "persons": 5,
+     "capabilities": [
+      "confined_space"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    }
+   ],
+   "service_minutes": 60.0,
+   "notes": "Simulated person fallen into an open manhole (severity 2)."
+  },
+  {
+   "code": "INC-0002",
+   "category": "medical",
+   "severity": 2,
+   "priority": "emergency",
+   "lat": 23.777089,
+   "lon": 90.434422,
+   "node_id": 26782,
+   "location_label": "near Koborostan Road",
+   "reported_minute": 1.3,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 2)."
+  },
+  {
+   "code": "INC-0003",
+   "category": "fire",
+   "severity": 1,
+   "priority": "emergency",
+   "lat": 23.807499,
+   "lon": 90.356118,
+   "node_id": 46127,
+   "location_label": "near Commerce College Road",
+   "reported_minute": 2.3,
+   "requirements": [
+    {
+     "type": "fire",
+     "count": 1,
+     "capabilities": [
+      "pump"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 60.0,
+   "notes": "Simulated fire incident (severity 1)."
+  },
+  {
+   "code": "INC-0004",
+   "category": "medical",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.780148,
+   "lon": 90.364544,
+   "node_id": 18141,
+   "location_label": "road node 4595976554",
+   "reported_minute": 4.6,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 1)."
+  },
+  {
+   "code": "INC-0005",
+   "category": "medical",
+   "severity": 2,
+   "priority": "emergency",
+   "lat": 23.803199,
+   "lon": 90.372619,
+   "node_id": 18436,
+   "location_label": "road node 4601103110",
+   "reported_minute": 9.0,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 2)."
+  },
+  {
+   "code": "INC-0006",
+   "category": "road_accident",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.751186,
+   "lon": 90.386618,
+   "node_id": 34710,
+   "location_label": "near Panthapath",
+   "reported_minute": 11.4,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 40.0,
+   "notes": "Simulated road accident (severity 1)."
+  },
+  {
+   "code": "INC-0007",
+   "category": "medical",
+   "severity": 2,
+   "priority": "emergency",
+   "lat": 23.718549,
+   "lon": 90.399888,
+   "node_id": 6510,
+   "location_label": "near Abul Hasnat Road",
+   "reported_minute": 13.2,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 2)."
+  },
+  {
+   "code": "INC-0008",
+   "category": "road_accident",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.82088,
+   "lon": 90.358214,
+   "node_id": 15773,
+   "location_label": "road node 4359927116",
+   "reported_minute": 16.0,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 40.0,
+   "notes": "Simulated road accident (severity 1)."
+  },
+  {
+   "code": "INC-0009",
+   "category": "medical",
+   "severity": 3,
+   "priority": "super_emergency",
+   "lat": 23.756124,
+   "lon": 90.363025,
+   "node_id": 31092,
+   "location_label": "near Kazi Nazrul Islam Road",
+   "reported_minute": 17.8,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 3)."
+  },
+  {
+   "code": "INC-0010",
+   "category": "medical",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.787817,
+   "lon": 90.364526,
+   "node_id": 45499,
+   "location_label": "road node 12045391495",
+   "reported_minute": 19.3,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 1)."
+  },
+  {
+   "code": "INC-0011",
+   "category": "medical",
+   "severity": 2,
+   "priority": "emergency",
+   "lat": 23.745877,
+   "lon": 90.387048,
+   "node_id": 11074,
+   "location_label": "road node 3431033165",
+   "reported_minute": 19.6,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 2)."
+  },
+  {
+   "code": "INC-0012",
+   "category": "road_accident",
+   "severity": 2,
+   "priority": "emergency",
+   "lat": 23.749074,
+   "lon": 90.40473,
+   "node_id": 39308,
+   "location_label": "near Malibagh Mouchak Flyover",
+   "reported_minute": 19.6,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    },
+    {
+     "type": "rescue",
+     "count": 1,
+     "persons": 5
+    }
+   ],
+   "service_minutes": 40.0,
+   "notes": "Simulated road accident (severity 2)."
+  },
+  {
+   "code": "INC-0013",
+   "category": "earthquake",
+   "severity": 1,
+   "priority": "emergency",
+   "lat": 23.733899,
+   "lon": 90.364219,
+   "node_id": 9165,
+   "location_label": "near Gozmohol Bazaar Goli",
+   "reported_minute": 21.3,
+   "requirements": [
+    {
+     "type": "rescue",
+     "count": 1,
+     "persons": 10,
+     "capabilities": [
+      "collapse_search"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 1
+    },
+    {
+     "type": "fire",
+     "count": 1,
+     "capabilities": [
+      "pump"
+     ]
+    }
+   ],
+   "service_minutes": 180.0,
+   "notes": "Simulated earthquake (building collapse) (severity 1)."
+  },
+  {
+   "code": "INC-0014",
+   "category": "flood",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.734006,
+   "lon": 90.424444,
+   "node_id": 21744,
+   "location_label": "road node 4889356693",
+   "reported_minute": 25.0,
+   "requirements": [
+    {
+     "type": "rescue",
+     "count": 1,
+     "persons": 5,
+     "capabilities": [
+      "water_rescue"
+     ]
+    }
+   ],
+   "service_minutes": 90.0,
+   "notes": "Simulated flooding / waterlogging / road blockage (severity 1)."
+  },
+  {
+   "code": "INC-0015",
+   "category": "medical",
+   "severity": 3,
+   "priority": "super_emergency",
+   "lat": 23.715575,
+   "lon": 90.449324,
+   "node_id": 21029,
+   "location_label": "road node 4881329401",
+   "reported_minute": 27.7,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 3)."
+  },
+  {
+   "code": "INC-0016",
+   "category": "medical",
+   "severity": 2,
+   "priority": "emergency",
+   "lat": 23.725269,
+   "lon": 90.386571,
+   "node_id": 40391,
+   "location_label": "road node 10680276793",
+   "reported_minute": 29.1,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 2)."
+  },
+  {
+   "code": "INC-0017",
+   "category": "fire",
+   "severity": 3,
+   "priority": "super_emergency",
+   "lat": 23.763647,
+   "lon": 90.399971,
+   "node_id": 39329,
+   "location_label": "near Shaheed Tazuddin Avenue",
+   "reported_minute": 31.5,
+   "requirements": [
+    {
+     "type": "fire",
+     "count": 2,
+     "capabilities": [
+      "pump"
+     ]
+    },
+    {
+     "type": "fire",
+     "count": 1,
+     "capabilities": [
+      "ladder"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 2
+    },
+    {
+     "type": "rescue",
+     "count": 1,
+     "persons": 10
+    }
+   ],
+   "service_minutes": 60.0,
+   "notes": "Simulated fire incident (severity 3)."
+  },
+  {
+   "code": "INC-0018",
+   "category": "medical",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.789091,
+   "lon": 90.355445,
+   "node_id": 18043,
+   "location_label": "road node 4595587923",
+   "reported_minute": 32.4,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 1)."
+  },
+  {
+   "code": "INC-0019",
+   "category": "fire",
+   "severity": 3,
+   "priority": "super_emergency",
+   "lat": 23.783752,
+   "lon": 90.371563,
+   "node_id": 18207,
+   "location_label": "road node 4597745825",
+   "reported_minute": 33.8,
+   "requirements": [
+    {
+     "type": "fire",
+     "count": 2,
+     "capabilities": [
+      "pump"
+     ]
+    },
+    {
+     "type": "fire",
+     "count": 1,
+     "capabilities": [
+      "ladder"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 2
+    },
+    {
+     "type": "rescue",
+     "count": 1,
+     "persons": 10
+    }
+   ],
+   "service_minutes": 60.0,
+   "notes": "Simulated fire incident (severity 3)."
+  },
+  {
+   "code": "INC-0020",
+   "category": "road_accident",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.864929,
+   "lon": 90.418802,
+   "node_id": 8109,
+   "location_label": "road node 3108627496",
+   "reported_minute": 35.0,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 40.0,
+   "notes": "Simulated road accident (severity 1)."
+  },
+  {
+   "code": "INC-0021",
+   "category": "road_accident",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.790445,
+   "lon": 90.375636,
+   "node_id": 4758,
+   "location_label": "near Shwerapara to Pirerbag Road",
+   "reported_minute": 35.2,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 40.0,
+   "notes": "Simulated road accident (severity 1)."
+  },
+  {
+   "code": "INC-0022",
+   "category": "road_accident",
+   "severity": 3,
+   "priority": "super_emergency",
+   "lat": 23.744008,
+   "lon": 90.355116,
+   "node_id": 8570,
+   "location_label": "road node 3269750056",
+   "reported_minute": 35.8,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 2,
+     "capabilities": [
+      "ALS"
+     ]
+    },
+    {
+     "type": "rescue",
+     "count": 1,
+     "persons": 10
+    },
+    {
+     "type": "fire",
+     "count": 1,
+     "capabilities": [
+      "hazmat"
+     ]
+    }
+   ],
+   "service_minutes": 40.0,
+   "notes": "Simulated road accident (severity 3)."
+  },
+  {
+   "code": "INC-0023",
+   "category": "medical",
+   "severity": 1,
+   "priority": "less_urgent",
+   "lat": 23.799605,
+   "lon": 90.381071,
+   "node_id": 18319,
+   "location_label": "road node 4600940639",
+   "reported_minute": 37.4,
+   "requirements": [
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 25.0,
+   "notes": "Simulated medical emergency (severity 1)."
+  },
+  {
+   "code": "INC-0024",
+   "category": "fire",
+   "severity": 1,
+   "priority": "emergency",
+   "lat": 23.797676,
+   "lon": 90.364533,
+   "node_id": 1784,
+   "location_label": "road node 386049501",
+   "reported_minute": 41.8,
+   "requirements": [
+    {
+     "type": "fire",
+     "count": 1,
+     "capabilities": [
+      "pump"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 1
+    }
+   ],
+   "service_minutes": 60.0,
+   "notes": "Simulated fire incident (severity 1)."
+  },
+  {
+   "code": "INC-0025",
+   "category": "manhole",
+   "severity": 2,
+   "priority": "super_emergency",
+   "lat": 23.756133,
+   "lon": 90.39457,
+   "node_id": 36255,
+   "location_label": "road node 9562206206",
+   "reported_minute": 43.2,
+   "requirements": [
+    {
+     "type": "rescue",
+     "count": 1,
+     "persons": 5,
+     "capabilities": [
+      "confined_space"
+     ]
+    },
+    {
+     "type": "ambulance",
+     "count": 1,
+     "capabilities": [
+      "ALS"
+     ]
+    }
+   ],
+   "service_minutes": 60.0,
+   "notes": "Simulated person fallen into an open manhole (severity 2)."
+  }
+ ],
+ "road_conditions": [
+  {
+   "kind": "closure",
+   "edge_ids": [
+    36102
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: unnamed road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    53485
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Tejgaon Link Road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    13556
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Hatirjheel Link Road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    21634
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Zoo Road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    52474
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Dhaka-Mymensingh Highway",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    47096
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: unnamed road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    27772
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Shadheenata Shoroni",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    42179
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Begum Rokeya Sharani",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    44998
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Mirpur Road No.14",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    44191
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Mirpur Road -13",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    24962
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Mirpur Beribadh Road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    38475
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Dhanmondi 2",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    57080
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: unnamed road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    44688
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: English Road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    23855
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Mirpur DOHS Link",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    25191
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Hatir Jheel Link Road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    54284
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: K. B. Road",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    40604
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated closure: Purbachal Link Road",
+   "active": true
+  },
+  {
+   "kind": "waterlogging",
+   "edge_ids": [
+    6084,
+    6085,
+    6086,
+    6087,
+    6088,
+    6089,
+    6090,
+    6091,
+    6092,
+    13451,
+    29582,
+    30216,
+    30217,
+    30218,
+    30219,
+    30222,
+    30223,
+    30224,
+    30236,
+    30241,
+    30242,
+    30243,
+    30244,
+    30245,
+    33268,
+    33561,
+    33562,
+    33563,
+    33564,
+    33565,
+    33566,
+    36927,
+    36929,
+    36930,
+    37048,
+    37049,
+    37358,
+    37359,
+    37361,
+    37362,
+    37363,
+    52553,
+    52554,
+    54388,
+    54389,
+    55192,
+    55193,
+    55194,
+    55195,
+    55196,
+    55798,
+    55799,
+    55800,
+    55801,
+    55802,
+    55803,
+    55804,
+    55805,
+    55807,
+    55808,
+    55809,
+    55810,
+    55811,
+    56893,
+    56894,
+    56895,
+    56896,
+    56897,
+    56898,
+    56899,
+    56900,
+    56902,
+    56906,
+    56907,
+    59034,
+    59191,
+    59192,
+    59193,
+    61368,
+    64027
+   ],
+   "factor": 3.0,
+   "center_lat": 23.751412,
+   "center_lon": 90.453603,
+   "radius_m": 456.0,
+   "label": "Simulated waterlogging zone",
+   "active": true
+  },
+  {
+   "kind": "waterlogging",
+   "edge_ids": [
+    1973,
+    1974,
+    1975,
+    1976,
+    1977,
+    1978,
+    1979,
+    1980,
+    1981,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    2004,
+    3292,
+    3293,
+    3294,
+    3295,
+    3296,
+    3297,
+    3298,
+    3299,
+    3300,
+    3313,
+    3314,
+    3315,
+    3316,
+    3317,
+    3318,
+    3319,
+    3320,
+    3321,
+    3322,
+    3323,
+    3324,
+    3325,
+    3326,
+    3327,
+    3328,
+    3329,
+    3330,
+    3380,
+    3381,
+    3382,
+    3383,
+    3384,
+    3385,
+    3386,
+    3387,
+    3388,
+    3397,
+    3398,
+    3399,
+    3400,
+    3401,
+    3402,
+    3403,
+    3404,
+    3405,
+    3406,
+    3407,
+    3408,
+    3409,
+    3429,
+    3430,
+    3431,
+    3432,
+    3433,
+    3434,
+    18992,
+    18993,
+    18994,
+    18995,
+    19287,
+    20869,
+    20870,
+    20871,
+    20872,
+    20873,
+    20874,
+    20906,
+    20907,
+    20908,
+    20909,
+    20910,
+    21048,
+    21049,
+    21050,
+    21051,
+    21052,
+    21053,
+    21092,
+    21093,
+    21094,
+    21095,
+    21096,
+    21097,
+    21098,
+    21099,
+    21100,
+    21101,
+    21102,
+    21103,
+    21104,
+    21105,
+    21106,
+    21333,
+    25185,
+    25186,
+    25187,
+    25189,
+    26137,
+    26158,
+    26160,
+    26161,
+    26175,
+    26176,
+    26177,
+    26178,
+    26179,
+    26180,
+    26186,
+    26187,
+    26239,
+    26240,
+    26255,
+    26256,
+    26257,
+    26258,
+    26259,
+    26322,
+    26858,
+    26859,
+    26864,
+    26865,
+    26885,
+    26886,
+    26887,
+    26888,
+    27249,
+    27364,
+    27365,
+    27366,
+    27367,
+    27368,
+    27369,
+    27370,
+    27374,
+    27375,
+    27376,
+    27377,
+    27378,
+    27379,
+    27380,
+    27381,
+    27382,
+    27383,
+    27385,
+    27399,
+    27400,
+    27401,
+    27402,
+    27403,
+    27404,
+    27406,
+    27407,
+    27408,
+    27460,
+    27461,
+    27462,
+    27474,
+    27476,
+    27477,
+    27478,
+    27479,
+    27480,
+    27481,
+    27482,
+    27487,
+    41304,
+    41305,
+    41306,
+    41307,
+    41308,
+    41309,
+    41310,
+    41311,
+    41312,
+    41317,
+    41320,
+    41321,
+    41322,
+    41323,
+    42548,
+    42756,
+    44228,
+    44229,
+    44242,
+    45036,
+    45037,
+    45766,
+    45986,
+    46074,
+    47930,
+    47931,
+    47933,
+    47934,
+    47935,
+    47936,
+    47937,
+    47938,
+    50352,
+    50353,
+    52860,
+    52861,
+    53958,
+    54220,
+    55520,
+    55847,
+    55848,
+    57168,
+    57169,
+    57170,
+    57171,
+    57172,
+    57173,
+    57174,
+    57175,
+    57176,
+    57177,
+    57178,
+    57179,
+    57189,
+    57222,
+    57223,
+    57224,
+    57225,
+    57226,
+    57227,
+    57230,
+    57231,
+    57232,
+    57233,
+    57234,
+    57235,
+    57236,
+    57320,
+    57324,
+    57325,
+    57326,
+    58097,
+    58098,
+    58102,
+    58103,
+    58104,
+    58105,
+    58106,
+    59149,
+    59220,
+    59221,
+    59222,
+    59223,
+    59224,
+    59225,
+    59226,
+    59514,
+    59515,
+    59516,
+    59517,
+    59518,
+    59519,
+    59520,
+    59524,
+    59525,
+    59526,
+    59539,
+    59540,
+    59866,
+    59867,
+    59870
+   ],
+   "factor": 3.0,
+   "center_lat": 23.793508,
+   "center_lon": 90.36142,
+   "radius_m": 418.0,
+   "label": "Simulated waterlogging zone",
+   "active": true
+  },
+  {
+   "kind": "waterlogging",
+   "edge_ids": [
+    4896,
+    4897,
+    4898,
+    4899,
+    4900,
+    4901,
+    4902,
+    4907,
+    4908,
+    5133,
+    5139,
+    5145,
+    9937,
+    9938,
+    9939,
+    9940,
+    9941,
+    13620,
+    13621,
+    13854,
+    13855,
+    13856,
+    13857,
+    13858,
+    13859,
+    13860,
+    13861,
+    13862,
+    13863,
+    13864,
+    13865,
+    13866,
+    13867,
+    13868,
+    13869,
+    13870,
+    13871,
+    13872,
+    13873,
+    13874,
+    13875,
+    13876,
+    13877,
+    13878,
+    13879,
+    13881,
+    13882,
+    13883,
+    14012,
+    14013,
+    14014,
+    14015,
+    14016,
+    14017,
+    14018,
+    14019,
+    14021,
+    14023,
+    14025,
+    14026,
+    14027,
+    14028,
+    14029,
+    14030,
+    14031,
+    14032,
+    14033,
+    14036,
+    14038,
+    14042,
+    14043,
+    14053,
+    14054,
+    14055,
+    14056,
+    14057,
+    14058,
+    14059,
+    14060,
+    14061,
+    14062,
+    14063,
+    14064,
+    14068,
+    14069,
+    14070,
+    14071,
+    14072,
+    14074,
+    14075,
+    14079,
+    14081,
+    14082,
+    14083,
+    14084,
+    14086,
+    14087,
+    14088,
+    14089,
+    14090,
+    14091,
+    14092,
+    14093,
+    14094,
+    14095,
+    14096,
+    14097,
+    14098,
+    14099,
+    14100,
+    14101,
+    14102,
+    14103,
+    14104,
+    14105,
+    14106,
+    14107,
+    14108,
+    14109,
+    14110,
+    14111,
+    14112,
+    14113,
+    14114,
+    14115,
+    14116,
+    14117,
+    14118,
+    14119,
+    14120,
+    14823,
+    14825,
+    14942,
+    14976,
+    14977,
+    14978,
+    14979,
+    14980,
+    15006,
+    15007,
+    15008,
+    15100,
+    15101,
+    15102,
+    15103,
+    15104,
+    15105,
+    15113,
+    15114,
+    15118,
+    15119,
+    15120,
+    15126,
+    15127,
+    15293,
+    15324,
+    15325,
+    15326,
+    15327,
+    15328,
+    15329,
+    15349,
+    15454,
+    15456,
+    15593,
+    15971,
+    15972,
+    15973,
+    15974,
+    15975,
+    15976,
+    15977,
+    15978,
+    15997,
+    16061,
+    16067,
+    16068,
+    16069,
+    16070,
+    16180,
+    16181,
+    16835,
+    16836,
+    16837,
+    16838,
+    16839,
+    16840,
+    16841,
+    16842,
+    16843,
+    16844,
+    16982,
+    17049,
+    17050,
+    17051,
+    17308,
+    17309,
+    17310,
+    17311,
+    28255,
+    28256,
+    36545,
+    36549,
+    36550,
+    36551,
+    36552,
+    36553,
+    36554,
+    36555,
+    36556,
+    36557,
+    36558,
+    36559,
+    36560,
+    36561,
+    36597,
+    36599,
+    36754,
+    36942,
+    36943,
+    36944,
+    36945,
+    36946,
+    36947,
+    36948,
+    36949,
+    36950,
+    36951,
+    37217,
+    37220,
+    37221,
+    37225,
+    37226,
+    37227,
+    37228,
+    37229,
+    37230,
+    37231,
+    37236,
+    37237,
+    37238,
+    37239,
+    37240,
+    37241,
+    37242,
+    37243,
+    37244,
+    37245,
+    37246,
+    37247,
+    37248,
+    37249,
+    37250,
+    37389,
+    37390,
+    37423,
+    37424,
+    37425,
+    40137,
+    40138,
+    46222,
+    46223,
+    46467,
+    46468,
+    46469,
+    50466,
+    50472,
+    50473,
+    50474,
+    50477,
+    50478,
+    50479,
+    50480,
+    50481,
+    50482,
+    52598,
+    52599,
+    52600,
+    52601,
+    52602,
+    52603,
+    52604,
+    52605,
+    52606,
+    52607,
+    52608,
+    52609,
+    53358,
+    53359,
+    53360,
+    53361,
+    53362,
+    53366,
+    53367,
+    53368,
+    53369,
+    55949,
+    55950,
+    55956,
+    58531,
+    58532,
+    58533,
+    58536,
+    58537,
+    58538,
+    58551,
+    58552,
+    58553,
+    58557,
+    58559,
+    58633,
+    58670,
+    58671,
+    62532,
+    63405,
+    63406
+   ],
+   "factor": 3.0,
+   "center_lat": 23.743557,
+   "center_lon": 90.355924,
+   "radius_m": 669.0,
+   "label": "Simulated waterlogging zone",
+   "active": true
+  },
+  {
+   "kind": "waterlogging",
+   "edge_ids": [
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    574,
+    575,
+    576,
+    1750,
+    1751,
+    1752,
+    1753,
+    1754,
+    1755,
+    1761,
+    1762,
+    1763,
+    1764,
+    1765,
+    1766,
+    1767,
+    2039,
+    2114,
+    2115,
+    2116,
+    2126,
+    2127,
+    2130,
+    2133,
+    2134,
+    2135,
+    2136,
+    4416,
+    4417,
+    4418,
+    4478,
+    4480,
+    4481,
+    4482,
+    4483,
+    4484,
+    4485,
+    4486,
+    7475,
+    7476,
+    19697,
+    19698,
+    19699,
+    19700,
+    19701,
+    19702,
+    19703,
+    19704,
+    19707,
+    19708,
+    19716,
+    19717,
+    19719,
+    19720,
+    19721,
+    19722,
+    19723,
+    19724,
+    19725,
+    19726,
+    19727,
+    19744,
+    19747,
+    21872,
+    24889,
+    24890,
+    24891,
+    24892,
+    25816,
+    25817,
+    25822,
+    30879,
+    36395,
+    36396,
+    36397,
+    36401,
+    36402,
+    36403,
+    36468,
+    36469,
+    38438,
+    38439,
+    38440,
+    38441,
+    38442,
+    38443,
+    41825,
+    41826,
+    41827,
+    41828,
+    41829,
+    43615,
+    43616,
+    43617,
+    43626,
+    43627,
+    43628,
+    43629,
+    43630,
+    43632,
+    43633,
+    43634,
+    43635,
+    43636,
+    43637,
+    44495,
+    44496,
+    44497,
+    44498,
+    44499,
+    44500,
+    44501,
+    44502,
+    44503,
+    44504,
+    44505,
+    44506,
+    44507,
+    44749,
+    44750,
+    44751,
+    45467,
+    45614,
+    45615,
+    45686,
+    46658,
+    46659,
+    46660,
+    46661,
+    46662,
+    48356,
+    48357,
+    50408,
+    52393,
+    52394,
+    52640,
+    52641,
+    53961,
+    53962,
+    54503,
+    54504,
+    54505,
+    54506,
+    54507,
+    54508,
+    54512,
+    55854,
+    55855,
+    55856,
+    57106,
+    57107,
+    57108,
+    57109,
+    57110,
+    57111,
+    57112,
+    57113,
+    57114,
+    57115,
+    57116,
+    57117,
+    57118,
+    57119,
+    57120,
+    57121,
+    57122,
+    58836,
+    58998,
+    60681
+   ],
+   "factor": 3.0,
+   "center_lat": 23.77101,
+   "center_lon": 90.403346,
+   "radius_m": 461.0,
+   "label": "Simulated waterlogging zone",
+   "active": true
+  },
+  {
+   "kind": "waterlogging",
+   "edge_ids": [
+    9934,
+    9935,
+    9936,
+    9937,
+    9938,
+    9939,
+    9940,
+    9941,
+    13888,
+    13889,
+    13890,
+    13891,
+    13892,
+    13893,
+    13894,
+    13902,
+    13903,
+    13904,
+    13905,
+    13906,
+    13907,
+    13908,
+    13909,
+    13910,
+    13911,
+    13912,
+    13913,
+    13914,
+    13915,
+    13916,
+    13917,
+    13918,
+    13919,
+    13920,
+    13921,
+    13922,
+    13923,
+    13924,
+    13925,
+    13926,
+    13927,
+    13928,
+    13929,
+    13930,
+    13931,
+    13933,
+    13934,
+    13935,
+    13936,
+    13937,
+    13938,
+    13939,
+    13940,
+    13941,
+    13942,
+    13943,
+    13944,
+    13945,
+    13946,
+    13947,
+    13948,
+    13949,
+    13950,
+    13951,
+    13952,
+    13953,
+    13954,
+    13955,
+    13956,
+    13957,
+    13958,
+    13959,
+    13960,
+    13961,
+    13962,
+    13963,
+    13964,
+    13965,
+    13966,
+    13967,
+    13968,
+    13969,
+    13970,
+    13971,
+    13972,
+    13973,
+    13974,
+    13975,
+    13976,
+    13977,
+    13978,
+    13979,
+    13980,
+    13981,
+    13982,
+    13983,
+    13984,
+    13985,
+    13986,
+    13987,
+    13988,
+    13989,
+    13990,
+    13991,
+    13992,
+    13993,
+    13994,
+    13995,
+    13996,
+    13997,
+    13998,
+    13999,
+    14000,
+    14001,
+    14002,
+    14003,
+    14004,
+    14005,
+    14006,
+    14007,
+    14008,
+    14009,
+    14010,
+    14030,
+    14031,
+    14032,
+    14033,
+    14034,
+    14035,
+    14036,
+    14037,
+    14047,
+    14048,
+    14049,
+    14050,
+    14051,
+    14052,
+    14065,
+    14066,
+    14067,
+    14068,
+    14071,
+    14072,
+    14073,
+    14074,
+    14076,
+    14077,
+    14078,
+    14079,
+    14080,
+    14086,
+    14087,
+    14088,
+    14094,
+    14095,
+    14096,
+    14097,
+    14098,
+    14122,
+    14123,
+    14395,
+    14396,
+    14411,
+    14412,
+    14413,
+    14414,
+    14415,
+    14416,
+    14417,
+    14418,
+    14420,
+    14443,
+    14444,
+    14445,
+    14446,
+    14447,
+    14448,
+    14449,
+    14450,
+    14452,
+    14453,
+    14454,
+    14455,
+    14456,
+    14457,
+    14458,
+    14459,
+    14460,
+    14462,
+    14463,
+    14466,
+    14468,
+    14469,
+    14471,
+    14472,
+    14473,
+    14477,
+    14478,
+    14479,
+    14480,
+    14481,
+    14495,
+    14496,
+    14497,
+    14501,
+    14502,
+    14509,
+    14510,
+    14514,
+    14515,
+    14516,
+    14519,
+    14520,
+    14521,
+    14525,
+    14529,
+    14530,
+    14531,
+    14535,
+    14536,
+    14537,
+    14538,
+    14539,
+    14540,
+    14541,
+    14542,
+    14543,
+    14544,
+    14545,
+    14546,
+    14547,
+    14548,
+    14552,
+    14553,
+    14554,
+    14555,
+    14556,
+    14557,
+    14562,
+    14563,
+    14564,
+    14565,
+    14566,
+    14567,
+    14568,
+    14569,
+    14570,
+    14574,
+    14575,
+    14576,
+    14588,
+    14589,
+    14590,
+    14591,
+    14592,
+    14593,
+    14594,
+    14599,
+    14600,
+    14601,
+    14602,
+    14603,
+    14604,
+    14605,
+    14606,
+    14607,
+    14608,
+    14609,
+    14610,
+    14611,
+    14612,
+    14613,
+    14668,
+    14669,
+    14670,
+    14671,
+    14672,
+    14673,
+    14674,
+    14675,
+    14796,
+    14798,
+    14826,
+    28253,
+    28255,
+    28256,
+    28312,
+    37217,
+    37218,
+    37219,
+    37220,
+    37221,
+    37242,
+    37246,
+    37247,
+    37248,
+    37250,
+    37251,
+    37252,
+    37258,
+    42880,
+    42881,
+    42882,
+    42893,
+    42894,
+    42895,
+    42896,
+    46442,
+    50466,
+    50467,
+    50468,
+    50469,
+    50470,
+    50481,
+    53209,
+    53358,
+    53359,
+    53360,
+    53361,
+    53362,
+    53363,
+    53364,
+    53365,
+    53366,
+    53367,
+    53368,
+    53369,
+    53370,
+    55941,
+    55942,
+    55943,
+    55944,
+    55945,
+    55946,
+    55947,
+    55948,
+    55949,
+    55950,
+    55951,
+    55952,
+    55953,
+    55956,
+    58419,
+    58420,
+    58948,
+    58949,
+    58950,
+    58951,
+    58952,
+    58953,
+    58954,
+    58955,
+    58956,
+    58957,
+    58958,
+    58959,
+    58960,
+    58961,
+    58962,
+    60911,
+    60912,
+    61478,
+    61479,
+    62799
+   ],
+   "factor": 3.0,
+   "center_lat": 23.749683,
+   "center_lon": 90.348149,
+   "radius_m": 680.0,
+   "label": "Simulated waterlogging zone",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    15558
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Debris closure near INC-0013",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    52581
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Debris closure near INC-0013",
+   "active": true
+  },
+  {
+   "kind": "closure",
+   "edge_ids": [
+    17052
+   ],
+   "factor": 1.0,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Debris closure near INC-0013",
+   "active": true
+  },
+  {
+   "kind": "congestion",
+   "edge_ids": [],
+   "factor": 1.3,
+   "center_lat": null,
+   "center_lon": null,
+   "radius_m": null,
+   "label": "Simulated citywide congestion multiplier",
+   "active": true
+  }
+ ]
+}
