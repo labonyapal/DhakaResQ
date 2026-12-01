@@ -1,0 +1,344 @@
+WORK LOG – Dhaka Emergency Response System
+==========================================
+(Assignment 2: CSP resource allocation  →  Assignment 3: adversarial emergency routing)
+
+This file has two main parts:
+  PART A – what was done previously (Assignment 2, from problem_defination.pdf)
+  PART B – what is being done now (Assignment 3, from assignment3.txt): the plan written BEFORE
+           implementation, followed by the completion report written AFTER it (PART C).
+
+
+=====================================================================================
+PART A – PREVIOUS WORK: ASSIGNMENT 2 (CSP-based emergency resource allocation)
+=====================================================================================
+
+A.1 Goal
+--------
+problem_defination.pdf asked for a full-stack "Dhaka Emergency Response Coordination & Resource
+Allocation System". It allocates ambulances, fire units and rescue teams to many simultaneous
+SIMULATED incidents in Dhaka. The allocation is formulated as a Constraint Satisfaction Problem,
+solved with AC-3 + Backtracking + Conflict-Directed Backjumping + Min-Conflicts, and routed over a
+real OpenStreetMap road network of more than 45,000 nodes.
+
+A.2 Planning
+------------
+docs/PLAN.md was written before any code (architecture, data model, CSP representation, API
+boundaries, milestones), as the PDF required.
+
+A.3 Data (data/)
+----------------
+* The Dhaka road network was downloaded from OpenStreetMap through the Overpass API. The main
+  Overpass server was busy (HTTP 502), so the maps.mail.ru mirror was used.
+  - Bounding box: 23.69,90.33 – 23.90,90.50.
+  - Size: 159,843 raw OSM nodes and 30,157 ways (data/osm/dhaka_raw.json, 21 MB).
+* backend/app/routing/graph_builder.py contracts the network into a routing graph:
+  - 49,721 vertices and 64,951 edges; the largest strongly connected component has 48,620
+    vertices;
+  - edge geometry is kept so routes follow the real road shape;
+  - oneway handling and haversine edge lengths.
+  The result is data/osm/dhaka_graph.json.gz (1.8 MB).
+* Facilities came from OSM: 24 hospitals and 16 fire stations, selected and de-duplicated. There is
+  no open data for rescue bases, so 8 rescue bases are SIMULATED and labelled as such.
+  These are in data/seed_data/bases.json.
+* Editable simulation parameters:
+  - data/seed_data/incident_profiles.json: 6 incident categories with per-severity requirements,
+    priorities, service times and road impacts;
+  - data/seed_data/simulation_config.json: response windows, turnout time, scales, supply levels,
+    capability rates, costs and road-condition levels.
+* Five reproducible saved scenarios are in data/scenarios/.
+
+A.4 Backend (backend/app, FastAPI + Pydantic + SQLAlchemy 2 + PostgreSQL)
+-------------------------------------------------------------------------
+* routing/: in-memory RoadGraph, grid spatial index, Kosaraju SCC, a pure-Python binary-heap
+  Dijkstra, penalty-method alternate routes, a travel-time table with an incident-side
+  optimisation, and an LRU travel cache.
+  SciPy/NumPy were dropped because Windows Application Control blocked their DLLs.
+* csp/: the weighted partial CSP.
+  - Variables are resource slots; values are tuples of unit codes or UNASSIGNED.
+  - Lexicographic priority weights.
+  - Unary constraints: type, capability, capacity, availability, reachability and deadline.
+  - Binary constraints: no-overlap of busy intervals and priority precedence.
+  - Algorithms:
+    - AC-3 with a wipeout and removal log;
+    - Backtracking with forward checking, MRV/degree/LCV ordering and branch-and-bound;
+    - genuine Conflict-Directed Backjumping with conflict sets;
+    - seeded Min-Conflicts with restarts.
+  - An independent validator recomputes every constraint from raw data.
+* database/, models/: 8 tables:
+  - resource_bases, scenarios, resources, incidents, road_conditions, experiment_runs,
+    assignments, event_log.
+* services/ + api/: REST endpoints for:
+  - the scenario lifecycle (generate, load, export, reset, delete);
+  - incident and resource CRUD;
+  - routing, candidate units and road-condition toggles;
+  - AC-3, solve, compare, and commit (row locking plus re-validation; double commits are refused).
+* simulation/: seeded scenario generator at three scales (25, 100 and 280 incidents) plus an
+  experiment suite: 6 scenarios × 3 algorithms × 3 seeds = 54 runs, all validated with 0 hard
+  violations. The results are in docs/results/ (JSON, markdown and SVG charts).
+
+A.5 Frontend (frontend/, React 19 + TypeScript + Vite + Tailwind 4 + React-Leaflet + Recharts)
+------------------------------------------------------------------------------------------------
+* Eight screens:
+  - operations dashboard;
+  - incident map (priorities, bases, road overlay, closures, waterlogging, candidate feasibility);
+  - incidents;
+  - resources;
+  - allocation and CSP (scenario controls, AC-3 report, solver results);
+  - dispatch routes (selected, alternate and blocked routes);
+  - algorithm comparison (mean ± SD charts).
+* Every screen is labelled SIMULATED.
+* Chart colours were checked with the colour-blind palette validator.
+
+A.6 Tests and documentation
+---------------------------
+* 43 pytest tests (constraints, AC-3, BT/CBJ/MC, routing, API). They pass on SQLite and on
+  PostgreSQL.
+* 6 Vitest/React Testing Library tests.
+* README.md, docs/DATA.md and docs/REPORT.md (technical report with measured results).
+
+A.7 Windows issues fixed at the end of Assignment 2
+---------------------------------------------------
+* "python -m venv .venv" failed because a background server I had started was still using
+  backend\.venv\Scripts\python.exe. I stopped it; the venv already contains every package.
+* pip.exe and uvicorn.exe are blocked by the Application Control policy. Running them as
+  "python -m pip ..." and "python -m uvicorn ..." works, and the README now uses those forms.
+
+
+=====================================================================================
+PART B – CURRENT WORK: ASSIGNMENT 3 PLAN (written before implementation)
+=====================================================================================
+
+B.1 What assignment3.txt asks for
+---------------------------------
+* An OPTIONAL "Assignment 3 – Adversarial Emergency Routing" mode, added to the existing project.
+* The application must always start in Assignment 2 mode, and Assignment 2 must keep working
+  exactly as before.
+* Assignment 3 is a two-player alternating game on the Dhaka OSM road network:
+  - MAX = Emergency Coordinator. It picks road segments and routes, reroutes, and avoids blocked
+    and unsafe roads.
+  - MIN = Disruption Agent. It can raise congestion, raise or lower waterlogging, block roads, or
+    send false congestion, waterlogging or safety reports (or do nothing).
+* The system must keep an ACTUAL road state and a REPORTED road state, separately.
+* The three search algorithms must use the same objective and the same game tree:
+  - genuine Minimax;
+  - Alpha-Beta with real pruning statistics;
+  - MCTS with Selection, Expansion, Rollout and Backpropagation, run at 50/100/200 rollouts
+    and over several seeds.
+* Network-size benchmarks (200 / 500 / 1,000 / 3,000 nodes and larger), precomputed and stored.
+  The full graph remains available.
+* Nine scenarios (A–I), a separate dashboard, map visualisation, tests, docs, and README updates.
+
+B.2 Reuse vs separation
+-----------------------
+Reused read-only:
+* the OSM RoadGraph (routing/graph.py);
+* the speed table;
+* the FastAPI app and database connection;
+* the React shell and UI primitives.
+
+Everything else for Assignment 3 is NEW and lives in separate packages:
+* backend/app/graph/        game graphs (full + benchmark subsets), road attributes, objective,
+                            A* path searches
+* backend/app/disruption/   disruption actions, scenario definitions A–I, agent policies
+* backend/app/search/       game model (game.py), minimax.py, alpha_beta.py, mcts.py
+* backend/app/experiments/  episode runner (live game loop) + benchmark generator (precompute)
+* backend/app/services/adversarial_service.py, api/adversarial.py (all under /api/a3),
+  schemas/adversarial.py
+* models/adversarial.py     its own table, a3_runs, in its own metadata, created only when
+                            Assignment 3 is first used
+* frontend/src/features/assignment3/, map/AdversarialMap.tsx, charts/, services/a3api.ts,
+  types/a3.ts, mode/ (the mode switch)
+* data/benchmarks/          benchmark graphs + precomputed measured results
+* docs/ASSIGNMENT3.md       design, objective weights, game definition, results, limitations
+
+Assignment 2 files are not edited, except for three integration points:
+* main.py: include the new router;
+* App.tsx: add the /a3 routes;
+* Layout.tsx: show the mode indicator and the explicit "Activate Assignment 3" button.
+The A2 algorithms, services, endpoints and data are not touched.
+
+B.3 Game design (planned)
+-------------------------
+* Road attributes per edge, all on a 0–100 scale:
+  - congestion (higher is worse);
+  - waterlogging (higher is worse);
+  - damage (higher is worse);
+  - safety (higher is SAFER);
+  - blocked flag.
+  These are generated from seeded spatial fields per scenario. They are SIMULATED, not live data.
+* Objective. Per edge, with km = length:
+    cost = w_d·km + w_c·km·c/100 + w_w·km·w/100 + w_r·km·d/100 + w_s·km·(100−s)/100
+           + w_t·minutes + severe-safety penalty
+  - minutes = free-flow time × delay multipliers from congestion, waterlogging and damage;
+  - a blocked edge has infinite cost (hard constraint);
+  - an edge with safety below 25 gets a strong penalty, or is excluded, depending on the policy;
+  - CoordinatorUtility = −RouteCost.
+* Game state:
+  - vehicle position, fixed source and destination;
+  - path so far;
+  - ACTUAL overrides and REPORTED overrides (copy-on-write);
+  - player to move, ply, history;
+  - remaining disruption budget.
+* MAX actions:
+  - choose one outgoing road segment at the current intersection (ordered by estimated
+    cost-to-go, at most k), then drive one "leg" (~X metres) along the best reported route;
+  - the move is labelled continue / alternative / reroute / reach destination.
+* MIN actions: targeted at edges on the coordinator's current best route (physical disruptions),
+  or on its alternatives (lies that lure it onto a bad road), restricted by the scenario.
+* Information:
+  - the coordinator's search only ever sees the REPORTED state; its tree is built from a
+    "coordinator view" in which nothing actual is known;
+  - the real disruption agent knows the actual state;
+  - driving an edge reveals its true condition.
+* Evaluation: −(reported cost already driven + reported cost-to-go found by A*).
+* Results report both:
+  - the estimated utility (from reported information);
+  - the actual utility (re-evaluated on the actual state).
+* Terminal states: destination reached, no feasible route, or horizon reached.
+
+B.4 Algorithms (planned)
+------------------------
+* Minimax: recursive depth-first search. It records nodes visited, nodes expanded, terminal
+  evaluations, maximum depth, runtime, action and value.
+* Alpha-Beta: the same tree and the same deterministic action order, plus α/β bounds. It also
+  records:
+  - branches pruned;
+  - pruning percentage;
+  - node reduction relative to Minimax.
+  Its value is checked to equal Minimax's value.
+* MCTS (UCT): selection and backpropagation from each player's own perspective, expansion of
+  untried actions, and seeded rollouts in which both agents are simulated. The final action is
+  the most-visited child. Budgets are 50/100/200/400 rollouts over several seeds, measuring
+  stability.
+
+B.5 Experiments, frontend, tests and docs (planned)
+---------------------------------------------------
+* Benchmark generator (python -m app.experiments.benchmark):
+  - extract benchmark graphs from the real Dhaka graph;
+  - run the real algorithms on them;
+  - store JSON with configs, seeds and timings;
+  - leave nothing fabricated. If something is infeasible, record it as such.
+* Frontend:
+  - mode switch: Assignment 2 is the default and the choice is not persisted, so the app always
+    starts in A2; Assignment 3 is entered with an explicit button and its routes are gated;
+  - Game console: map, timeline, actual vs reported inspector, before/after comparison;
+  - Search lab: Minimax vs Alpha-Beta, and MCTS budgets;
+  - Benchmarks page: precomputed results, clearly marked.
+* Tests: every item in §18 of assignment3.txt, including that A2 results do not change after
+  A3 runs.
+* Docs: docs/ASSIGNMENT3.md and a README covering both assignments.
+
+(PART C, the completion report, is appended below once implementation is finished.)
+
+
+=====================================================================================
+PART C – ASSIGNMENT 3 COMPLETION REPORT (written after implementation)
+=====================================================================================
+
+C.1 What was built (following the plan in PART B)
+--------------------------------------------------
+Backend (new packages, Assignment 2 code untouched except one router line in main.py):
+
+* app/graph/game_graph.py
+  - Holds the full Dhaka graph (49,721 vertices / 64,951 segments) and the benchmark subsets
+    bench-200/500/1000/3000/10000, which have 201 / 505 / 1,016 / 3,021 / 10,189 vertices.
+  - Each subset is extracted from the real OSM graph and restricted to its largest strongly
+    connected component.
+  - Source and destination are fixed junctions; the user can also pick them on the map.
+* app/graph/road_state.py
+  - Five simulated attributes on a 0–100 scale (plus the blocked flag).
+  - Seeded profiles: normal, heavy_traffic, heavy_rain, unsafe and combined.
+  - Separate ACTUAL and REPORTED override layers.
+* app/graph/objective.py
+  - The documented weighted route-cost function, with blockage as a hard constraint and a
+    severe-safety penalty (or exclude policy).
+  - CoordinatorUtility = -RouteCost.
+* app/graph/paths.py
+  - Exact A* and reverse A* with an admissible heuristic.
+* app/disruption/
+  - All 8 Disruption Agent action types, including misinformation that understates or
+    overstates conditions over a road stretch.
+  - Scenarios A–I.
+  - Two Disruption Agent policies: truth-aware adversarial ("greedy") and seeded random.
+* app/search/game.py
+  - The two-player alternating game: state, legal MAX/MIN actions, transitions, terminal tests,
+    and the shared evaluation.
+  - The coordinator view hides the ACTUAL state from the search.
+  - Driving a segment reveals its true condition.
+* app/search/minimax.py, alpha_beta.py, mcts.py
+  - Genuine implementations with full statistics.
+  - Alpha-Beta counts the branches it actually pruned.
+  - MCTS has Selection, Expansion, Rollout and Backpropagation, decides by the most-visited
+    child, and is seeded.
+* app/experiments/episode.py
+  - Live game loop with a full turn-by-turn record and a no-disruption baseline.
+* app/experiments/benchmark.py
+  - Precomputes measured benchmarks; the results are stored in
+    data/benchmarks/results/a3_benchmarks.json and docs/results_a3/results.md.
+* app/api/adversarial.py (/api/a3/*), services/adversarial_service.py, schemas/adversarial.py,
+  models/adversarial.py
+  - The a3_runs table uses its own metadata and is created lazily on first use.
+
+Frontend:
+
+* mode/ModeContext + A3Gate
+  - Assignment 2 is the default and the mode is not persisted.
+  - Assignment 3 requires an explicit "Activate Assignment 3" click.
+  - "Return to Assignment 2" switches back.
+  - A header badge shows the current mode.
+* features/assignment3/A3GamePage
+  - Map with Actual/Reported toggle, road inspector, replay slider, per-turn MAX/MIN details,
+    before/after comparison and turn log.
+* features/assignment3/A3SearchLabPage
+  - Minimax vs Alpha-Beta on the same tree.
+  - MCTS rollout budgets × seeds.
+* features/assignment3/A3BenchmarksPage
+  - PRECOMPUTED results: size scaling, depth, MCTS budgets and scenarios.
+  - A separate LIVE run list.
+* map/AdversarialMap, charts/A3Charts, services/a3api, types/a3.
+
+Docs:
+
+* docs/ASSIGNMENT3.md: design, objective weights, game definition, measured results and
+  limitations.
+* README.md now explains both assignments.
+
+C.2 Verification
+----------------
+* Backend: 92 pytest tests pass (the 43 Assignment 2 tests are unchanged; 49 are new for
+  Assignment 3). Together they cover every item of assignment3.txt §18, including:
+  - Assignment 3 is inactive at startup;
+  - Assignment 2 results are identical before and after Assignment 3 runs;
+  - blocked roads are never traversed, and alternatives are found;
+  - ACTUAL and REPORTED states stay separate;
+  - misinformation changes only what the coordinator observes;
+  - safety affects cost;
+  - transitions are valid and players alternate;
+  - Alpha-Beta matches Minimax's value and action, with exact pruning accounting;
+  - MCTS records all four phases and is reproducible;
+  - benchmark numbers equal the numbers from a direct re-execution.
+* Frontend: 12 Vitest tests pass (including default mode, explicit activation and the gate);
+  TypeScript compiles and the production build succeeds.
+* Manual check: headless-browser screenshots of the game console (full graph, combined
+  scenario), a misinformation episode (actual congestion 100 reported as 40, followed by a
+  coordinator reroute), the search lab and the benchmarks page.
+
+C.3 Key measured findings (details in docs/ASSIGNMENT3.md §10)
+-------------------------------------------------------------
+* Alpha-Beta always returned the minimax value. On the full graph it visited 43–81 % fewer
+  nodes than Minimax (depth 2 to 5). At depth 4 its runtime was 1.0 s against Minimax's 3.9 s.
+* Tree size depends on the branching; graph size drives the cost per node.
+* MCTS decision quality (share of minimax-optimal actions) rises with the rollout budget, for
+  example 40 → 100 % on bench-1000 and 40 → 93 % on bench-10000. Cases that are not monotonic
+  are reported as measured.
+* Physical disruptions raise actual cost by up to about 39 % over the no-disruption baseline,
+  with no estimation gap.
+* Misinformation creates a positive gap between actual and estimated cost on bench-3000. On the
+  full graph's dominant main-road route, lies rarely pay off; this is reported honestly.
+
+C.4 Housekeeping
+----------------
+* My smoke tests had written to your PostgreSQL database. I removed scenario #9 (seed 21) and
+  the test rows in a3_runs (the table is recreated automatically on first use).
+* I stopped the dev servers I had started, so ports 8000 and 5173 are free.
+* Nothing was committed to git; all changes are left in the working tree for you to review.
