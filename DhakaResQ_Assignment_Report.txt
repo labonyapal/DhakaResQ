@@ -1,0 +1,176 @@
+DhakaResQ - Dhaka Emergency Response Coordination and Resource Allocation System
+Report: Assignment 2 (CSP Resource Allocation) and Assignment 3 (Adversarial Search)
+
+All incidents, unit counts and road conditions are SIMULATED. Road geometry is from
+OpenStreetMap (OSM). The system is an academic prototype, not a live dispatch service.
+
+======================================================================================
+PART A - ASSIGNMENT 2: CSP RESOURCE ALLOCATION
+======================================================================================
+
+A1. ASSUMPTIONS AND DATA
+- Road network: Dhaka OSM road graph (49,721 vertices, 64,951 road segments).
+- Resource bases: 24 hospitals and 16 fire stations from OSM; 8 rescue bases are simulated.
+- Each base holds units of one type: hospital -> ambulances, fire station -> fire units,
+  rescue base -> rescue teams.
+- Incidents are generated with a seed: random location on the road network, category,
+  severity (1-3) and report time.
+- Every unit starts at its base. Some units are marked unavailable at the start.
+
+A2. VEHICLE SPEED (assumed, per OSM road class, km/h)
+  motorway 50 | trunk 35 | primary 28 | secondary 24 | tertiary 20
+  unclassified 16 | residential 14 | living street 10 | service 10
+  (link roads are slightly slower, e.g. primary_link 22)
+All vehicle types use the same speeds.
+
+A3. TIME CALCULATION
+- Segment time (min)   = length_km / speed_kmh x 60, multiplied by scenario road factors:
+                         waterlogging zone x3.0, citywide congestion x1.1 (light) or x1.3
+                         (heavy); closed roads are removed.
+- Travel time           = shortest-time path (Dijkstra) from the unit's base to the incident.
+- Arrival time          = turnout time (2 min) + travel time. For two teams sent jointly, the
+                          slower team's arrival counts.
+- Deadline check        = arrival time <= response window of the incident's priority.
+- Busy interval of unit = [report time, report time + turnout + travel + service time +
+                          return travel]. Two jobs of one unit must not overlap.
+
+A4. PRIORITIES AND RESPONSE WINDOWS (assumed)
+  super-emergency 30 min | emergency 60 min | less urgent 120 min
+
+A5. SERVICE TIME ON SCENE (fixed per category)
+  medical 25 | road accident 40 | fire 60 | manhole 60 | flood 90 | earthquake 180 (minutes)
+
+A6. RESOURCE TYPES AND CAPABILITIES
+- Ambulance: always BLS; ALS with probability 45%; patient capacity 2 with probability 40%,
+  otherwise 1.
+- Fire unit: always pump; ladder 30%; hazmat 20%.
+- Rescue team: one type ("rescue"), always "general", plus independent specialities:
+  water rescue 45%, collapse search 40%, confined space 35%. Team size is 5 or 10 persons
+  (50% each). A slot needing 10 persons may be served by two smaller teams together
+  ("joint rescue").
+- Cost (used only if a budget is set): ambulance 10 + 1.0/km, fire 25 + 2.0/km,
+  rescue 15 + 1.5/km.
+- Units per base by supply level: scarce / normal / ample = ambulances 1-2 / 2-3 / 3-5 per
+  hospital; fire units 1-2 / 2-3 / 3-4 per station; rescue teams 2-3 / 3-5 / 5-7 per base;
+  unavailable at start 15% / 10% / 5%.
+
+A7. INCIDENT REQUIREMENTS (by category and severity 1 / 2 / 3)
+- Medical:       1 ambulance / 1 ALS ambulance / 1 ALS + 1 ambulance
+- Fire:          1 fire + 1 amb / 2 fire + 1 amb + 1 rescue (5) /
+                 2 fire + 1 ladder fire + 2 amb + 1 rescue (10)
+- Road accident: 1 amb / 1 amb + 1 rescue (5) / 2 ALS amb + 1 rescue (10) + 1 hazmat fire
+- Flood:         1 water-rescue team (5) / 1 water-rescue (10) + 1 amb /
+                 2 water-rescue (10) + 1 amb
+- Manhole:       1 confined-space team (5) + 1 amb / same with ALS amb /
+                 confined-space (10) + ALS amb
+- Earthquake:    1 collapse-search (10) + 1 amb + 1 fire / 2 teams + 2 amb (cap. 2) + 1 fire /
+                 3 teams + 3 amb (cap. 2) + 2 fire
+Priority depends on category and severity (e.g. medical 1/2/3 = less urgent / emergency /
+super-emergency). Severity mix 45% / 38% / 17%.
+Road effects: floods (severity >= 2) add waterlogging (450 m radius); earthquakes close up to
+3 nearby segments.
+
+A8. CSP FORMULATION
+- Variables: one variable per (incident, required slot), e.g. INC-0002/AMB1.
+- Domain: one unit code, a pair of rescue teams (joint), or "unassigned" (allowed, but
+  penalised). Domains are limited to the 24 best candidates.
+- Unary constraints: unit type, availability, capability, capacity / team size, road
+  reachability, response deadline.
+- Binary constraints: (1) no overlap - two values that use the same unit must not have
+  overlapping busy intervals; (2) priority precedence - a lower-priority slot may not take a
+  unit that an unserved higher-priority slot could use.
+- Optional global constraint: total cost <= budget.
+- Objective (lexicographic): first minimise the weighted number of unserved slots
+  (super-emergency > emergency > less urgent, strictly), then minimise total travel time.
+
+A9. ALGORITHMS IMPLEMENTED
+- AC-3: arc consistency before every solver; reports removed values and wipeouts.
+- Backtracking with Forward Checking: variable order = priority tier, then MRV, then degree
+  heuristic; value order = LCV (unassigned tried last); branch-and-bound pruning.
+- Conflict-Directed Backjumping (CBJ): static order (same keys), backward checking, conflict
+  sets and backjumps, branch-and-bound.
+- Min-Conflicts: local search from a greedy start; repairs a random conflicted variable with
+  its least-conflicting value; up to 5 restarts, 20,000 iterations.
+- An independent validator re-checks every solution against all hard constraints.
+- Limits: 10 s and 200,000 nodes per solver run. All solvers receive the same AC-3 domains.
+- A solved run is a "proposal"; committing it dispatches the units.
+
+======================================================================================
+PART B - ASSIGNMENT 3: ADVERSARIAL SEARCH (EMERGENCY ROUTING)
+======================================================================================
+
+B1. ASSUMPTIONS
+- Two players alternate: MAX = Emergency Coordinator (vehicle), MIN = Disruption Agent.
+- Each road segment has simulated attributes (0-100): congestion, waterlogging, damage
+  (higher = worse) and safety (higher = safer), plus a "blocked" flag. Initial values are
+  generated by a seeded profile: normal, heavy traffic, heavy rain, unsafe, or combined.
+- Two separate layers: ACTUAL (true state) and REPORTED (what the coordinator is told).
+  The coordinator searches using REPORTED information only; MIN knows the ACTUAL state.
+  Driving a segment reveals its true condition.
+
+B2. COST AND TIME MODEL
+- Segment time (min) = km / speed x 60 x (1 + congestion/100) x (1 + 1.5 x waterlogging/100)
+                       x (1 + 0.5 x damage/100)  (same speed table as A2)
+- Segment cost = 1.0 x km + 1.0 x km x congestion/100 + 1.5 x km x waterlogging/100
+                 + 1.0 x km x damage/100 + 1.0 x km x (100 - safety)/100 + 0.5 x minutes
+                 (+ 4 x km extra if safety < 25). A blocked segment has infinite cost.
+- Utility for MAX = -(reported cost already driven + cheapest reported cost to the
+  destination); -1000 penalty if the destination is unreachable.
+
+B3. GAME MOVES
+- MAX: choose one of up to 3 outgoing road options and drive one leg (default 600 m on the
+  full network) along the cheapest reported route. Labels: select route, continue, reroute,
+  alternative, reach destination.
+- MIN (budget 4 disruptions per game, at most 2 road blocks):
+    block road | increase congestion (+20) | increase waterlogging (+50) |
+    decrease waterlogging (-40) | false congestion report (-60 on alternatives or +60 on the
+    plan) | false waterlogging report (-40 / +50) | false safety report (unsafe road shown as
+    90) | no disruption.
+  Physical actions change both layers; false reports change only the REPORTED layer.
+- Game ends when the destination is reached, no route remains, or after 60 MAX moves.
+- MIN behaviour in a simulation: "greedy" (picks the move that most increases the
+  coordinator's actual cost) or "random".
+
+B4. SCENARIOS
+  A normal traffic | B heavy traffic | C waterlogging | D road blockage (up to 3 blocks) |
+  E false congestion | F false waterlogging | G false safety | H combined (all actions) |
+  I no disruption (baseline)
+Each run is compared with a no-disruption baseline (same seed and conditions).
+
+B5. ALGORITHMS IMPLEMENTED
+- Minimax: full depth-limited game tree (default depth 4 standalone, 3 integrated).
+- Alpha-Beta Pruning: same tree and evaluation; gives the same value and move as Minimax while
+  visiting fewer nodes; counts pruned branches.
+- MCTS (UCT): selection with C = 0.7, expansion, rollouts (default 200), backpropagation;
+  the most-visited move is chosen.
+- All three use the same move order and evaluation function; time limit 60 s per decision.
+- Networks: full Dhaka graph, plus benchmark subsets (200 to 10,000 vertices).
+
+======================================================================================
+PART C - INTEGRATION OF ASSIGNMENT 2 AND ASSIGNMENT 3
+======================================================================================
+- Assignment 3 has two modes: Standalone Routing Simulation (unchanged; manual or default
+  source and destination) and Integrated Emergency Simulation.
+- Integrated mode reads the committed Assignment 2 allocation (or a chosen stored run,
+  read-only). The user selects an Assignment 2 scenario, sees the assigned incidents (ID,
+  type, priority, resource ID, source and destination locations) and starts a simulation.
+- Source node = the assigned unit's base; destination node = the incident location. Both are
+  the same road-graph vertices that Assignment 2 used. Assignment 2 road closures are closed
+  from the start.
+- The vehicle moves first; then the Disruption Agent acts; the coordinator replans with
+  Minimax, Alpha-Beta or MCTS. All three can be compared on the same vehicle and seed.
+- Completion check: A2 and A3 use different time models, so only the extra delay caused by
+  disruptions (compared with the no-disruption baseline) is added to Assignment 2's planned
+  arrival. The vehicle is "served", "late" (window missed) or "failed" (no route).
+- If late or failed, Assignment 2's unchanged CSP pipeline (AC-3 + chosen solver + validator)
+  runs in memory, excluding the failed and busy units and adding closures learned during the
+  run, and suggests a replacement unit. The suggestion is never saved or committed.
+- The user can switch between incidents and assigned resources. The map replays each turn and
+  marks where MIN disrupted. Destinations cannot be changed.
+- Limitation: only Assignment 2 closures are carried over; its waterlogging and congestion
+  factors are not.
+
+ASSIGNMENT 2 UNCHANGED
+Assignment 2's source code was not modified, and the integration never writes to Assignment
+2's database tables (integration results are stored in Assignment 3's own table). This was
+checked with file checksums and automated tests (98 backend and 23 frontend tests pass).
