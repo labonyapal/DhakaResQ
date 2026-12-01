@@ -1,6 +1,7 @@
 // Assignment 3 API client (all endpoints under /api/a3). Search runs on the backend only.
 import type {
-  A3Meta, Benchmarks, DecisionParams, DecisionResult, EpisodeParams, EpisodeResult, RoadsPayload, RunBriefA3,
+  A3Meta, Benchmarks, DecisionParams, DecisionResult, EpisodeParams, EpisodeResult, IntegratedAllocations,
+  IntegratedParams, IntegratedResult, IntegratedRoadsPayload, IntegratedSourceScenario, RoadsPayload, RunBriefA3,
 } from "../types/a3";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "/api";
@@ -39,4 +40,12 @@ export const a3api = {
   decision: (p: DecisionParams) => post<DecisionResult>("/decisions", p),
   runs: () => req<RunBriefA3[]>("/runs?limit=30"),
   benchmarks: () => req<Benchmarks>("/benchmarks"),
+
+  // Integrated Emergency Simulation: Assignment 2 allocation results are READ, never written.
+  integratedSources: () => req<IntegratedSourceScenario[]>("/integrated/sources"),
+  integratedAllocations: (scenarioId: number, runId: number | null) =>
+    req<IntegratedAllocations>(`/integrated/scenarios/${scenarioId}/allocations${runId ? `?run_id=${runId}` : ""}`),
+  integratedRoads: (p: { scenario_id: number; run_id: number | null; incident_code: string; unit: string; disruption_scenario: string; seed: number; carry_a2_closures: boolean }) =>
+    post<IntegratedRoadsPayload>("/integrated/roads", p),
+  integratedSimulate: (p: IntegratedParams) => post<IntegratedResult>("/integrated/simulate", p),
 };

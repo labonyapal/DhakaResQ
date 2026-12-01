@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Button, Card, ErrorBanner, Field, Input, Select, SimBadge, Spinner, cx, td, th } from "../../components/ui";
 import { useAction, useAsync } from "../../hooks/useAsync";
 import AdversarialMap, { MapLegend } from "../../map/AdversarialMap";
@@ -7,12 +8,44 @@ import type { A3Algorithm, EpisodeParams, EpisodeResult, LatLng, MaxTurn, MinTur
 import { A3_ALGOS, A3_LABEL, KIND_LABEL, TERMINATION_LABEL, baseCond, n2, replayAt } from "./a3model";
 import { AlgoDot, CondTable, GameFields, SourceBadge, StatsGrid } from "./parts";
 
+// Mode 2 is loaded on demand so Mode 1 (the standalone console below) is unaffected.
+const IntegratedSimulationPage = lazy(() => import("./IntegratedSimulationPage"));
+
+type A3PageMode = "standalone" | "integrated";
+const MODES: { key: A3PageMode; label: string; hint: string }[] = [
+  { key: "standalone", label: "Standalone Routing Simulation", hint: "Pick or generate any source / destination" },
+  { key: "integrated", label: "Integrated Emergency Simulation", hint: "Vehicles and emergencies from the Assignment 2 allocation" },
+];
+
+/** /a3 – two modes. The mode is kept in the URL (?mode=integrated) so it survives reloads. */
+export default function A3GamePage() {
+  const [params, setParams] = useSearchParams();
+  const mode: A3PageMode = params.get("mode") === "integrated" ? "integrated" : "standalone";
+  return (
+    <div className="flex flex-col">
+      <div role="tablist" aria-label="Assignment 3 mode" className="flex flex-wrap gap-1 border-b border-ink-700 px-4 pt-3">
+        {MODES.map((m) => (
+          <button key={m.key} role="tab" aria-selected={mode === m.key} title={m.hint}
+            onClick={() => setParams(m.key === "standalone" ? {} : { mode: m.key })}
+            className={cx("-mb-px rounded-t-lg border px-3 py-2 text-sm",
+              mode === m.key ? "border-ink-700 border-b-ink-950 bg-ink-950 font-semibold text-ink-100" : "border-transparent text-ink-400 hover:text-ink-200")}>
+            {m.label}
+          </button>
+        ))}
+      </div>
+      {mode === "standalone" ? <StandaloneRoutingSimulation /> : (
+        <Suspense fallback={<div className="grid h-64 place-items-center"><Spinner /></div>}><IntegratedSimulationPage /></Suspense>
+      )}
+    </div>
+  );
+}
+
 const DEFAULTS: EpisodeParams = {
   graph: "full", scenario: "combined", seed: 1, source: null, target: null, leg_m: null,
   max_branch: 3, disruption_budget: 4, algorithm: "alphabeta", depth: 4, rollouts: 200, policy: "greedy",
 };
 
-export default function A3GamePage() {
+export function StandaloneRoutingSimulation() {
   const meta = useAsync(() => a3api.meta(), []);
   const [params, setParams] = useState<EpisodeParams>(DEFAULTS);
   const src: LatLng | null = params.source ? [params.source.lat, params.source.lon] : null;
@@ -145,7 +178,7 @@ export default function A3GamePage() {
   );
 }
 
-function Timeline({ ep, step, setStep }: { ep: EpisodeResult; step: number; setStep: (n: number) => void }) {
+export function Timeline({ ep, step, setStep }: { ep: EpisodeResult; step: number; setStep: (n: number) => void }) {
   const t = step > 0 ? ep.turns[step - 1] : null;
   return (
     <Card title={<span className="flex items-center gap-2">Replay <SourceBadge source="live" /></span>}
@@ -165,7 +198,7 @@ function Timeline({ ep, step, setStep }: { ep: EpisodeResult; step: number; setS
   );
 }
 
-function TurnDetail({ ep, step }: { ep: EpisodeResult; step: number }) {
+export function TurnDetail({ ep, step }: { ep: EpisodeResult; step: number }) {
   if (step === 0) {
     const first = ep.turns[0] as MaxTurn | undefined;
     return (
@@ -235,7 +268,7 @@ function MinDetail({ t, response }: { t: MinTurn; response?: MaxTurn }) {
   );
 }
 
-function BeforeAfter({ ep }: { ep: EpisodeResult }) {
+export function BeforeAfter({ ep }: { ep: EpisodeResult }) {
   const f = ep.final_route, b = ep.baseline?.final_route, c = ep.comparison;
   const rows: [string, string, string][] = [
     ["Actual route cost", n2(b?.actual_cost), n2(f.actual_cost)],
@@ -270,7 +303,7 @@ function BeforeAfter({ ep }: { ep: EpisodeResult }) {
   );
 }
 
-function TurnLog({ ep, step, setStep }: { ep: EpisodeResult; step: number; setStep: (n: number) => void }) {
+export function TurnLog({ ep, step, setStep }: { ep: EpisodeResult; step: number; setStep: (n: number) => void }) {
   return (
     <Card title="Turn log" bodyClass="p-0 max-h-80 overflow-auto">
       <table className="w-full text-xs">
@@ -295,7 +328,7 @@ function TurnLog({ ep, step, setStep }: { ep: EpisodeResult; step: number; setSt
   );
 }
 
-function RoadInspector({ edgeId, roads, ep, replay, onClose }: {
+export function RoadInspector({ edgeId, roads, ep, replay, onClose }: {
   edgeId: number; roads: { id: number; name: string; cls: string; len: number; c: number; w: number; d: number; s: number; coords: LatLng[]; oneway: number }[];
   ep: EpisodeResult | null; replay: ReturnType<typeof replayAt> | null; onClose: () => void;
 }) {

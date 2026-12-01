@@ -5,7 +5,9 @@ from sqlalchemy.orm import Session
 
 from app.database.session import get_db
 from app.schemas.adversarial import DecisionRequest, EpisodeRequest, SnapRequest
+from app.schemas.integration import IntegratedRequest, IntegratedRoadsRequest
 from app.services import adversarial_service as svc
+from app.services import integration_service as isvc
 
 router = APIRouter(prefix="/a3", tags=["assignment 3 - adversarial routing"])
 
@@ -67,3 +69,34 @@ def run(run_id: int, db: Session = Depends(get_db)):
 def benchmarks():
     """PRECOMPUTED network-size / rollout-budget / scenario benchmark results (measured)."""
     return svc.benchmarks()
+
+
+# ---------------------------------------------------------------------- integrated mode
+# Integrated Emergency Simulation: reads Assignment 2 allocation results (read-only) and runs
+# the adversarial game for the actually assigned vehicles. See services/integration_service.py.
+
+@router.get("/integrated/sources")
+def integrated_sources(db: Session = Depends(get_db)):
+    """Assignment 2 scenarios and stored runs that integrated mode can read."""
+    return isvc.sources(db)
+
+
+@router.get("/integrated/scenarios/{scenario_id}/allocations")
+def integrated_allocations(scenario_id: int, run_id: int | None = Query(None, ge=1),
+                           db: Session = Depends(get_db)):
+    """Emergencies with their assigned units (committed assignments, or one stored run)."""
+    return isvc.allocations(db, scenario_id, run_id)
+
+
+@router.post("/integrated/roads")
+def integrated_roads(body: IntegratedRoadsRequest, db: Session = Depends(get_db)):
+    """Map layer for one assigned vehicle (same simulated base conditions as its episode)."""
+    return isvc.roads(db, body)
+
+
+@router.post("/integrated/simulate")
+def integrated_simulate(body: IntegratedRequest, db: Session = Depends(get_db)):
+    """Run the adversarial game for every assigned vehicle of one emergency with each selected
+    algorithm; evaluate reassignment with Assignment 2's CSP (in memory) if a vehicle fails.
+    Stored as a LIVE Assignment 3 run (kind ``integrated``)."""
+    return isvc.simulate(db, body)

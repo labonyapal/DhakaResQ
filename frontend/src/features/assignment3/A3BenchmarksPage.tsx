@@ -36,7 +36,9 @@ export default function A3BenchmarksPage() {
               <td className={cx(td, "text-ink-400")}>
                 {r.kind === "episode"
                   ? `actual ${n2(r.summary.actual_cost as number)} · est. ${n2(r.summary.estimated_cost as number)} · Δ vs baseline ${n2(r.summary.cost_increase_pct as number, 1)} %`
-                  : `same value: ${String((r.summary.checks as { same_value?: boolean } | null)?.same_value ?? "—")}`}
+                  : r.kind === "integrated"
+                    ? `integrated · ${String(r.summary.incident ?? "")} · ${String(r.summary.allocation ?? "")} · ${String(r.summary.emergency_status ?? "")}`
+                    : `same value: ${String((r.summary.checks as { same_value?: boolean } | null)?.same_value ?? "—")}`}
               </td>
             </tr>
           ))}</tbody>

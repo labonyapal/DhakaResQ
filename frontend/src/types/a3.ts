@@ -287,7 +287,7 @@ export interface DecisionResult {
 export interface RunBriefA3 {
   id: number;
   created_at: string;
-  kind: "episode" | "decision";
+  kind: "episode" | "decision" | "integrated";
   source: "live";
   graph: string;
   scenario: string;
@@ -332,4 +332,241 @@ export interface Benchmarks {
   aggregates: { search: BenchSearchAgg[]; mcts: BenchMctsAgg[]; scenarios: BenchScenarioAgg[] };
   total_seconds: number;
   notice: string;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Integrated Emergency Simulation (Assignment 2 allocation -> Assignment 3 adversarial routing)
+// Every source / destination below comes from stored Assignment 2 records (read-only).
+
+export interface IntegratedRunRef {
+  id: number;
+  algorithm: string;
+  committed: boolean;
+  feasible: boolean;
+  created_at: string;
+  slots_filled: number | null;
+}
+
+export interface IntegratedSourceScenario {
+  id: number;
+  name: string;
+  scale: string;
+  incidents: number;
+  committed_runs: number[];
+  runs: IntegratedRunRef[];
+}
+
+export interface IntegratedUnit {
+  code: string;
+  rtype: "ambulance" | "fire" | "rescue";
+  state: string;
+  base_id: string;
+  base_name: string;
+  base_kind: string;
+  base_source: string;
+  base_latlon: LatLng;
+  node: number;
+  node_latlon: LatLng;
+  capabilities: string[];
+  team_size: number;
+  capacity: number;
+}
+
+export interface IntegratedIncident {
+  code: string;
+  category: string;
+  severity: number;
+  priority: "super_emergency" | "emergency" | "less_urgent";
+  status: string;
+  location_label: string;
+  latlon: LatLng;
+  node: number;
+  node_latlon: LatLng;
+  reported_minute: number;
+  service_minutes: number;
+  window_minutes: number;
+  requirements: Record<string, unknown>[];
+}
+
+export interface AllocationSource {
+  kind: "committed" | "run";
+  run_ids: number[];
+  label: string;
+  committed?: boolean;
+  algorithm?: string;
+  feasible?: boolean;
+}
+
+export interface IntegratedSlot {
+  slot_id: string;
+  resource_type: string;
+  status: "assigned" | "unassigned";
+  a2_travel_minutes: number | null;
+  a2_distance_km: number | null;
+  a2_reason: string;
+  run_id: number;
+  units: IntegratedUnit[];
+}
+
+export interface IntegratedAllocations {
+  scenario: { id: number; name: string };
+  source: AllocationSource;
+  emergencies: { incident: IntegratedIncident; slots: IntegratedSlot[] }[];
+  simulated: true;
+}
+
+export interface IntegratedRoadsPayload extends RoadsPayload {
+  a2_closures: { edge: number; coords: LatLng[] }[];
+}
+
+export type CompletionStatus = "served" | "late" | "failed";
+
+export interface Completion {
+  status: CompletionStatus;
+  reason: string;
+  a2_planned_arrival_minutes: number | null;
+  disruption_delay_minutes: number | null;
+  projected_arrival_minutes: number | null;
+  window_minutes: number;
+  sim_arrival_minutes: number | null;
+  sim_baseline_arrival_minutes: number | null;
+  termination: string;
+  needs_reassignment: boolean;
+}
+
+export interface ReassignmentSlot {
+  slot_id: string;
+  units: string[];
+  status: "assigned" | "unassigned";
+  travel_minutes: number | null;
+  distance_km: number | null;
+  reason: string;
+  domain_size_initial: number;
+  domain_size_after_ac3: number | null;
+}
+
+export interface Reassignment {
+  evaluated: boolean;
+  note?: string;
+  persisted?: false;
+  committed?: false;
+  interface?: string;
+  algorithm?: string;
+  feasible?: boolean;
+  violations?: unknown[];
+  slots?: ReassignmentSlot[];
+  recommendation?: "reassign" | "partial_reassignment" | "no_alternative";
+  excluded_units?: string[];
+  learned_closures?: number;
+  units_available?: number;
+  runtime_ms?: number;
+}
+
+export interface AdversaryDecision {
+  turn: number;
+  action: string;
+  label: string | null;
+  variant: string | null;
+  road: string | null;
+  layer: string | null;
+  misleading: boolean;
+  stretch_m: number | null;
+}
+
+export interface CoordinatorDecision {
+  turn: number;
+  decision: string;
+  estimated_utility: number | null;
+  planned_estimated_cost: number | null;
+  planned_actual_cost: number | null;
+  leg_km: number | null;
+  nodes_visited: number;
+  runtime_ms: number;
+  drove_misreported: number;
+  position_after_latlon: LatLng | null;
+}
+
+export interface RerouteEvent extends CoordinatorDecision {
+  after_disruption: AdversaryDecision | null;
+  route_coords: LatLng[] | null;
+}
+
+export interface IntegratedAlgorithmResult {
+  episode: EpisodeResult;
+  completion: Completion;
+  reassignment: Reassignment | null;
+  adversary_decisions: AdversaryDecision[];
+  coordinator_decisions: CoordinatorDecision[];
+  disruption_events: (AdversaryDecision & { edge_coords?: LatLng[][] })[];
+  rerouting_history: RerouteEvent[];
+}
+
+export interface IntegratedVehicle {
+  slot_id: string;
+  resource_type: string;
+  unit: IntegratedUnit;
+  joint_with: string[];
+  a2: { travel_minutes: number | null; distance_km: number | null; reason: string; run_id: number };
+  source_node: number;
+  target_node: number;
+  baseline: { algorithm: string; termination: string; reached_destination: boolean; final_route: RouteSummary; reroutes: number; arrival_minutes: number | null };
+  algorithms: Partial<Record<A3Algorithm, IntegratedAlgorithmResult>>;
+}
+
+export interface IntegratedComparisonRow {
+  algorithm: A3Algorithm;
+  label: string;
+  served: number;
+  late: number;
+  failed: number;
+  vehicles: number;
+  actual_cost: number | null;
+  max_projected_arrival_minutes: number | null;
+  disruption_delay_minutes: number | null;
+  reroutes: number;
+  disruptions: number;
+  nodes_visited: number;
+  nodes_expanded: number;
+  pruned_branches: number;
+  rollouts: number;
+  search_ms: number | null;
+}
+
+export interface IntegratedResult {
+  run_id: number;
+  result_source: "live";
+  mode: "integrated";
+  scenario: { id: number; name: string };
+  allocation_source: AllocationSource;
+  incident: IntegratedIncident;
+  disruption_scenario: ScenarioInfo;
+  policy: string;
+  seed: number;
+  algorithms: A3Algorithm[];
+  depth: number;
+  rollouts: number;
+  a2_closures_carried: number;
+  turnout_minutes: number;
+  vehicles: IntegratedVehicle[];
+  comparison: IntegratedComparisonRow[];
+  emergency_status: "served" | "at_risk" | "failed";
+  wall_ms: number;
+}
+
+export interface IntegratedParams {
+  scenario_id: number;
+  run_id: number | null;
+  incident_code: string;
+  units?: string[];
+  algorithms: A3Algorithm[];
+  disruption_scenario: string;
+  seed: number;
+  depth: number;
+  rollouts: number;
+  policy: string;
+  max_branch: number;
+  disruption_budget: number;
+  carry_a2_closures: boolean;
+  evaluate_reassignment: boolean;
+  reassignment_algorithm: "backtracking" | "cbj" | "min_conflicts";
 }

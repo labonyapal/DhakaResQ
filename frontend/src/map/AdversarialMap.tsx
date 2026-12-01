@@ -1,5 +1,5 @@
 import L from "leaflet";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import {
   OVERLAY, ROAD_CATEGORIES, ROAD_STYLE, baseCond, categorize, distToPolyline, type RoadCategory,
@@ -27,6 +27,8 @@ export interface AdversarialMapProps {
   onPick?: (lat: number, lon: number) => void;
   fitKey?: string;
   className?: string;
+  /** Extra map layers (rendered inside the map, above everything else). Optional. */
+  children?: ReactNode;
 }
 
 function Fit({ points, fitKey }: { points: LatLng[]; fitKey?: string }) {
@@ -156,6 +158,7 @@ export default function AdversarialMap(p: AdversarialMapProps) {
           <Tooltip direction="top" permanent>Vehicle</Tooltip>
         </CircleMarker>
       )}
+      {p.children}
     </MapContainer>
   );
 }
