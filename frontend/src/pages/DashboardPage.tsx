@@ -1,25 +1,27 @@
 import { Link } from "react-router-dom";
-import { useAsync } from "../hooks/useAsync";
+import { useAction, useAsync } from "../hooks/useAsync";
 import { useScenario } from "../hooks/useScenario";
 import { api } from "../services/api";
-import type { RType } from "../types/api";
+import type { AllocationProposal, CommittedState, RType } from "../types/api";
 import {
   ALGO_LABEL, CATEGORY_LABEL, PRIORITIES, PRIORITY_COLOR, PRIORITY_LABEL, RTYPE_COLOR, RTYPE_LABEL, fmt,
 } from "../types/labels";
-import { Bar, Card, Empty, ErrorBanner, Pill, Spinner, Stat } from "../components/ui";
+import { Bar, Button, Card, Empty, ErrorBanner, Pill, Spinner, Stat } from "../components/ui";
 import NoScenario from "../features/NoScenario";
 
 const STATUS_ORDER = ["open", "allocated", "partial", "unallocated", "closed"];
 
 export default function DashboardPage() {
-  const { scenarioId, version } = useScenario();
+  const { scenarioId, version, touch } = useScenario();
   const summary = useAsync(() => (scenarioId === null ? null : api.summary(scenarioId)), [scenarioId, version]);
   const meta = useAsync(() => api.networkMeta(), []);
+  const commit = useAction(async (runId: number) => { await api.commit(runId); touch(); });
 
   if (scenarioId === null) return <NoScenario />;
   const s = summary.data;
-  const run = s?.latest_run;
-  const active = s ? s.incidents_total - (s.incidents_by_status.closed ?? 0) : 0;
+  // Committed state (incident/resource tables) drives the status table and headline figures.
+  // The latest proposal is shown separately and changes nothing until it is committed.
+  const c = s?.committed;
   const avail = s ? Object.values(s.resources_by_type).reduce((a, t) => a + (t.available ?? 0), 0) : 0;
 
   return (
@@ -35,17 +37,17 @@ export default function DashboardPage() {
       {s && (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <Stat label="Active incidents" value={active} sub={`${s.incidents_by_status.open ?? 0} awaiting allocation`} />
+            <Stat label="Active incidents" value={c!.incidents_active} sub={`${c!.awaiting_allocation} awaiting allocation`} />
             <Stat label="Super-emergency" value={Object.values(s.incidents_by_priority.super_emergency ?? {}).reduce((a, b) => a + b, 0)}
               accent={PRIORITY_COLOR.super_emergency} sub="30-min window (configurable)" />
             <Stat label="Units available" value={`${avail} / ${s.resources_total}`} sub="across hospitals, fire stations, rescue bases" />
-            <Stat label="Fully served (latest run)" value={run?.metrics.solution_found ? `${run.metrics.incidents_fully_served_pct}%` : "—"}
-              accent={run?.feasible ? "#22c55e" : undefined}
-              sub={run ? `${ALGO_LABEL[run.algorithm]} · run #${run.id}` : "no allocation run yet"} />
+            <Stat label="Committed: fully allocated" value={`${c!.fully_allocated} / ${c!.incidents_active}`}
+              accent={c!.run_ids.length ? "#22c55e" : undefined}
+              sub={c!.run_ids.length ? `${c!.partially_allocated} partial · ${c!.slots_filled}/${c!.slots_total} slots filled` : "nothing committed yet"} />
           </div>
 
           <div className="grid gap-4 xl:grid-cols-3">
-            <Card title="Incidents by priority & status" className="xl:col-span-2">
+            <Card title="Incidents by priority & status (committed)" className="xl:col-span-2">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
@@ -99,40 +101,10 @@ export default function DashboardPage() {
             </Card>
           </div>
 
-          <div className="grid gap-4 xl:grid-cols-3">
-            <Card title="Allocation status" className="xl:col-span-2"
-              actions={<Link to="/allocation" className="text-xs text-accent hover:underline">Open allocation →</Link>}>
-              {run?.metrics.solution_found ? (
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="grid grid-cols-2 gap-3 text-sm">
-                    <Kv k="Algorithm" v={ALGO_LABEL[run.algorithm]} />
-                    <Kv k="Hard-constraint violations" v={<span className={run.violations.length ? "text-rose-400" : "text-emerald-400"}>{run.violations.length}</span>} />
-                    <Kv k="Slots filled" v={`${run.metrics.slots_filled} / ${run.metrics.slots_total}`} />
-                    <Kv k="Incidents partial / unserved" v={`${run.metrics.incidents_partial} / ${run.metrics.incidents_unserved}`} />
-                    <Kv k="Avg simulated travel" v={fmt.min(run.metrics.avg_travel_minutes)} />
-                    <Kv k="Total time (end-to-end)" v={fmt.ms(run.timings.total_ms)} />
-                    <Kv k="Committed" v={run.committed ? "yes (units dispatched)" : "no (proposal)"} />
-                    <Kv k="Utilisation" v={`${run.metrics.utilization_pct}%`} />
-                  </div>
-                  <div className="flex flex-col gap-3">
-                    {PRIORITIES.map((p) => {
-                      const m = run.metrics.priority[p];
-                      return (
-                        <div key={p}>
-                          <div className="mb-1 flex justify-between text-xs">
-                            <span style={{ color: PRIORITY_COLOR[p] }}>{PRIORITY_LABEL[p]} served within window</span>
-                            <span className="tabular text-ink-300">{m.fully_served_within_window} / {m.incidents}</span>
-                          </div>
-                          <Bar value={m.fully_served_within_window} max={m.incidents} color={PRIORITY_COLOR[p]} />
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : (
-                <Empty title="No allocation computed yet">Run AC-3 and a solver from the Allocation page.</Empty>
-              )}
-            </Card>
+          <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+            <CommittedCard c={c!} />
+            <ProposalCard p={s.proposal} committing={commit.busy} error={commit.error}
+              onCommit={(id) => void commit.run(id)} />
             <Card title="Recent events" bodyClass="p-0">
               <ul className="max-h-72 divide-y divide-ink-800 overflow-auto text-sm">
                 {s.events.length === 0 && <li className="px-4 py-3 text-ink-400">No events.</li>}
@@ -173,5 +145,85 @@ function Kv({ k, v }: { k: string; v: React.ReactNode }) {
       <div className="text-[11px] uppercase tracking-wide text-ink-400">{k}</div>
       <div className="tabular text-ink-100">{v}</div>
     </div>
+  );
+}
+
+export function CommittedCard({ c }: { c: CommittedState }) {
+  const last = c.latest_run;
+  return (
+    <Card title="Committed allocation">
+      <p className="mb-3 text-xs text-ink-400">Current incident and unit state. Only committing a proposal changes it.</p>
+      <div className="grid grid-cols-2 gap-3 text-sm">
+        <Kv k="Fully allocated" v={c.fully_allocated} />
+        <Kv k="Partially allocated" v={c.partially_allocated} />
+        <Kv k="Unallocated" v={c.unallocated} />
+        <Kv k="Open (not yet allocated)" v={c.open} />
+        <Kv k="Resource slots filled" v={c.slots_total ? `${c.slots_filled} / ${c.slots_total}` : "—"} />
+        <Kv k="Units committed" v={c.units_committed} />
+      </div>
+      <div className="mt-3 text-xs text-ink-400">
+        {last
+          ? <>Last commit: run #{last.id} · {ALGO_LABEL[last.algorithm]}{c.run_ids.length > 1 && ` · ${c.run_ids.length} committed runs`}</>
+          : "No allocation has been committed yet."}
+      </div>
+    </Card>
+  );
+}
+
+export function ProposalCard({ p, onCommit, committing, error }: {
+  p: AllocationProposal | null; onCommit: (runId: number) => void; committing: boolean; error: string | null;
+}) {
+  const run = p?.run;
+  return (
+    <Card title="Latest allocation proposal"
+      actions={<Link to="/allocation" className="text-xs text-accent hover:underline">Open allocation →</Link>}>
+      {!p || !run ? (
+        <Empty title="No pending proposal">Run a solver on the Allocation page. Runs older than the last commit no longer apply.</Empty>
+      ) : !run.metrics.solution_found ? (
+        <Empty title={`Run #${run.id} found no assignment`}>{p.issues.join(" · ")}</Empty>
+      ) : (
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-400">
+            <span className="text-sm text-ink-100">Run #{run.id} · {ALGO_LABEL[run.algorithm]}</span>
+            {run.batch_id && <span className="font-mono">batch {run.batch_id}</span>}
+            <Pill color={p.commit_ready ? "#f59e0b" : "#ef4444"}>{p.commit_ready ? "Proposal · not committed" : "Cannot commit as-is"}</Pill>
+          </div>
+          <div className="grid grid-cols-2 gap-3 text-sm">
+            <Kv k="Fully allocated incidents" v={p.fully_allocated} />
+            <Kv k="Partially allocated incidents" v={p.partially_allocated} />
+            <Kv k="Unallocated incidents" v={p.unallocated} />
+            <Kv k="Resource slots filled" v={`${p.slots_filled} / ${p.slots_total}`} />
+            <Kv k="Hard-constraint violations" v={<span className={run.violations.length ? "text-rose-400" : "text-emerald-400"}>{run.violations.length}</span>} />
+            <Kv k="Avg simulated travel" v={fmt.min(run.metrics.avg_travel_minutes)} />
+          </div>
+          <div className="flex flex-col gap-2">
+            {PRIORITIES.map((pr) => {
+              const m = run.metrics.priority[pr];
+              return (
+                <div key={pr}>
+                  <div className="mb-1 flex justify-between text-xs">
+                    <span style={{ color: PRIORITY_COLOR[pr] }}>{PRIORITY_LABEL[pr]} served within window</span>
+                    <span className="tabular text-ink-300">{m.fully_served_within_window} / {m.incidents}</span>
+                  </div>
+                  <Bar value={m.fully_served_within_window} max={m.incidents} color={PRIORITY_COLOR[pr]} />
+                </div>
+              );
+            })}
+          </div>
+          {p.issues.length > 0 && (
+            <ul className="text-xs text-rose-300">{p.issues.map((i) => <li key={i}>{i}. Re-run the solver.</li>)}</ul>
+          )}
+          <ErrorBanner error={error} />
+          {p.commit_ready && (
+            <div>
+              <Button variant="primary" busy={committing} onClick={() => onCommit(run.id)}
+                title="Re-validates server-side, then updates incident statuses and marks units assigned (simulated)">
+                Commit proposal
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+    </Card>
   );
 }

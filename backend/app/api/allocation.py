@@ -6,7 +6,8 @@ from app.database.session import get_db
 from app.models.entities import ExperimentRun
 from app.schemas.api import CompareRequest, SolveRequest
 from app.services import allocation_service as svc
-from app.services.scenario_service import run_brief
+from app.services.allocation_state import committed_assignments, committed_runs
+from app.services.scenario_service import get_scenario, run_brief
 
 router = APIRouter(tags=["CSP allocation & experiments"])
 
@@ -33,6 +34,14 @@ def compare(scenario_id: int, body: CompareRequest, db: Session = Depends(get_db
     lim = svc.default_limits(time_limit_s=body.time_limit_s, node_limit=body.node_limit,
                              max_iterations=body.max_iterations, max_restarts=body.max_restarts)
     return svc.compare(db, scenario_id, body.seeds, lim, body.algorithms)
+
+
+@router.get("/scenarios/{scenario_id}/committed-assignments")
+def committed(scenario_id: int, db: Session = Depends(get_db)):
+    """Committed slot rows per incident (what was dispatched), independent of newer proposals."""
+    get_scenario(db, scenario_id)
+    rows = committed_assignments(committed_runs(db, scenario_id))
+    return {code: [assignment_row(a) for a in rs] for code, rs in rows.items()}
 
 
 @router.get("/runs")
@@ -67,11 +76,13 @@ def run_detail(run: ExperimentRun) -> dict:
     out = run_brief(run)
     out["scenario_id"] = run.scenario_id
     out["environment"] = run.environment
-    out["assignments"] = [
-        {"slot_id": a.slot_id, "incident": a.incident_code, "resource_type": a.resource_type,
-         "priority": a.priority, "rank": a.rank, "units": a.resource_codes, "status": a.status,
-         "travel_minutes": a.travel_minutes, "distance_km": a.distance_km, "cost": a.cost,
-         "domain_size_initial": a.domain_size_initial,
-         "domain_size_after_ac3": a.domain_size_after_ac3, "reason": a.reason}
-        for a in run.assignments]
+    out["assignments"] = [assignment_row(a) for a in run.assignments]
     return out
+
+
+def assignment_row(a) -> dict:
+    return {"slot_id": a.slot_id, "incident": a.incident_code, "resource_type": a.resource_type,
+            "priority": a.priority, "rank": a.rank, "units": a.resource_codes, "status": a.status,
+            "travel_minutes": a.travel_minutes, "distance_km": a.distance_km, "cost": a.cost,
+            "domain_size_initial": a.domain_size_initial,
+            "domain_size_after_ac3": a.domain_size_after_ac3, "reason": a.reason, "run_id": a.run_id}

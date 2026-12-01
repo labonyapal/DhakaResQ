@@ -81,6 +81,8 @@ class ResourceOut(BaseModel):
     initial_state: str
     cost_base: float
     cost_per_km: float
+    # incidents this unit is committed to (from committed runs); empty while available
+    assigned_incidents: list[str] = []
 
 
 class ResourceUpdate(BaseModel):

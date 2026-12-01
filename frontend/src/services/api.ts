@@ -1,6 +1,6 @@
 // Thin typed client for the FastAPI backend. All business logic lives server-side.
 import type {
-  AC3Report, Base, Candidates, CompareResult, ConditionsLayer, GenerateParams, GeoJSONFC, Incident,
+  AC3Report, AssignmentRow, Base, Candidates, CompareResult, ConditionsLayer, GenerateParams, GeoJSONFC, Incident,
   NetworkMeta, Resource, RouteResult, RunBrief, RunDetail, ScenarioBrief, SolveParams, Summary,
 } from "../types/api";
 
@@ -83,4 +83,5 @@ export const api = {
   run: (rid: number) => request<RunDetail>(`/runs/${rid}`),
   batch: (batch_id: string) => request<CompareResult>(`/runs/batches/${batch_id}/aggregate`),
   commit: (rid: number) => post<{ run_id: number; committed: boolean; units_dispatched: number }>(`/runs/${rid}/commit`),
+  committedAssignments: (id: number) => request<Record<string, AssignmentRow[]>>(`/scenarios/${id}/committed-assignments`),
 };

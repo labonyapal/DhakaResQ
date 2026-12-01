@@ -86,6 +86,9 @@ export default function ResourcesPage() {
                   <td className={td}>
                     <div className="flex items-center gap-2">
                       <StateBadge s={r.state} />
+                      {r.assigned_incidents.length > 0 && (
+                        <span className="font-mono text-[11px] text-ink-300" title="Committed assignment">→ {r.assigned_incidents.join(", ")}</span>
+                      )}
                       <Select aria-label={`Set state of ${r.code}`} className="py-0.5 text-xs" value={r.state}
                         onChange={(e) => void update.run(r.id, e.target.value as ResourceState)}>
                         {RESOURCE_STATES.map((s) => <option key={s} value={s}>{STATE_LABEL[s]}</option>)}

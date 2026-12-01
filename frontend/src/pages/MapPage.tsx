@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useAction, useAsync } from "../hooks/useAsync";
-import { useAssignmentsByIncident, useBases, useLatestRun } from "../hooks/useData";
+import { useAllocationView, useBases } from "../hooks/useData";
 import { useScenario } from "../hooks/useScenario";
 import { api } from "../services/api";
 import type { Incident } from "../types/api";
@@ -16,8 +16,8 @@ export default function MapPage() {
   const resources = useAsync(() => (scenarioId === null ? null : api.resources(scenarioId)), [scenarioId, version]);
   const conditions = useAsync(() => (scenarioId === null ? null : api.conditions(scenarioId)), [scenarioId, version]);
   const bases = useBases();
-  const run = useLatestRun();
-  const byInc = useAssignmentsByIncident(run.data);
+  const { byInc, committed } = useAllocationView();
+  const committedRows = useMemo(() => Object.values(committed).flat(), [committed]);
   const [selected, setSelected] = useState<Incident | null>(null);
   const toggle = useAction(async (id: number, active: boolean) => { await api.toggleCondition(id, active); touch(); });
 
@@ -28,18 +28,18 @@ export default function MapPage() {
   }, [resources.data]);
 
   const links = useMemo<DispatchLink[]>(() => {
-    if (!run.data || !resources.data || !bases.data || !incidents.data) return [];
+    if (!committedRows.length || !resources.data || !bases.data || !incidents.data) return [];
     const unitBase = new Map(resources.data.map((r) => [r.code, r.base_id]));
     const baseLoc = new Map(bases.data.map((b) => [b.id, [b.lat, b.lon] as [number, number]]));
     const incLoc = new Map(incidents.data.map((i) => [i.code, [i.lat, i.lon] as [number, number]]));
     const out: DispatchLink[] = [];
-    run.data.assignments.forEach((a) => a.units.forEach((u) => {
+    committedRows.forEach((a) => a.units.forEach((u) => {
       const from = baseLoc.get(unitBase.get(u) ?? "");
       const to = incLoc.get(a.incident);
       if (from && to) out.push({ from, to, color: RTYPE_COLOR[a.resource_type], label: `${u} → ${a.incident} (${a.travel_minutes?.toFixed(1)} min by road)` });
     }));
     return out;
-  }, [run.data, resources.data, bases.data, incidents.data]);
+  }, [committedRows, resources.data, bases.data, incidents.data]);
 
   if (scenarioId === null) return <NoScenario />;
   const sel = selected ? incidents.data?.find((i) => i.id === selected.id) ?? selected : null;
@@ -63,7 +63,7 @@ export default function MapPage() {
         </div>
         <div className="absolute inset-x-3 bottom-6 z-[500] rounded-lg border border-ink-700 bg-ink-900/90 px-3 py-2">
           <MapLegend />
-          {run.data && <div className="mt-1 text-[11px] text-ink-400">Dotted links: dispatches from run #{run.data.id} (straight lines for overview; exact road routes on the Dispatch page).</div>}
+          {links.length > 0 && <div className="mt-1 text-[11px] text-ink-400">Dotted links: committed dispatches (straight lines for overview; exact road routes on the Dispatch page). Uncommitted proposals are not drawn.</div>}
         </div>
       </div>
       <aside className="w-full shrink-0 overflow-auto border-l border-ink-700 bg-ink-900 p-4 lg:w-[420px]">
@@ -71,8 +71,7 @@ export default function MapPage() {
         {sel ? (
           <IncidentDetailPanel
             incident={sel}
-            assignments={byInc.get(sel.code)}
-            runId={run.data?.id}
+            allocation={byInc.get(sel.code)}
             onChanged={() => { touch(); }}
             onClose={() => setSelected(null)}
           />

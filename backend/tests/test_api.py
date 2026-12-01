@@ -113,3 +113,67 @@ def test_export_and_load_scenario(client, scenario):
     assert client.post("/api/scenarios/load", json={"filename": "../secret.json"}).status_code == 404
     from app.services.scenario_service import SCENARIO_DIR
     (SCENARIO_DIR / fname).unlink()  # do not leave test artefacts in data/scenarios
+
+
+def test_proposal_vs_committed_state(client, scenario):
+    """A solve is only a proposal: it never changes incident/resource state. Commit applies it,
+    and the summary reports both states separately, derived from the stored rows."""
+    sid = scenario["id"]
+    client.post(f"/api/scenarios/{sid}/reset")
+    pending = [i for i in client.get(f"/api/scenarios/{sid}/incidents").json()
+               if i["status"] != "closed"]
+    s0 = client.get(f"/api/scenarios/{sid}/summary").json()
+    assert s0["proposal"] is None and s0["committed"]["run_ids"] == []
+
+    first = client.post(f"/api/scenarios/{sid}/solve", json={"algorithm": "min_conflicts", "seed": 1}).json()
+    run = client.post(f"/api/scenarios/{sid}/solve", json={"algorithm": "min_conflicts", "seed": 2}).json()
+    m = run["metrics"]
+    s1 = client.get(f"/api/scenarios/{sid}/summary").json()
+    # new proposals leave committed state untouched
+    assert s1["incidents_by_status"] == s0["incidents_by_status"]
+    assert s1["resources_by_type"] == s0["resources_by_type"]
+    c1 = s1["committed"]
+    assert c1["fully_allocated"] == c1["partially_allocated"] == c1["slots_filled"] == 0
+    assert c1["awaiting_allocation"] == len(pending)
+    # the latest proposal is the newest run, and its counts match the solver's own metrics
+    p = s1["proposal"]
+    assert p["run"]["id"] == run["id"] != first["id"]
+    assert (p["fully_allocated"], p["partially_allocated"], p["unallocated"]) == (
+        m["incidents_fully_served"], m["incidents_partial"], m["incidents_unserved"])
+    assert (p["slots_filled"], p["slots_total"]) == (m["slots_filled"], m["slots_total"])
+    assert p["incidents"] == m["incidents_total"] == len(pending)
+    assert p["commit_ready"] and p["issues"] == []
+
+    c = client.post(f"/api/runs/{run['id']}/commit").json()
+    s2 = client.get(f"/api/scenarios/{sid}/summary").json()
+    c2 = s2["committed"]
+    assert s2["proposal"] is None  # superseded runs are not proposals any more
+    assert c2["run_ids"] == [run["id"]]
+    assert c2["fully_allocated"] == m["incidents_fully_served"] == s2["incidents_by_status"].get("allocated", 0)
+    assert c2["partially_allocated"] == m["incidents_partial"] == s2["incidents_by_status"].get("partial", 0)
+    assert c2["unallocated"] == m["incidents_unserved"]
+    assert (c2["slots_filled"], c2["slots_total"]) == (m["slots_filled"], m["slots_total"])
+    assert c2["units_committed"] == c["units_dispatched"]
+    assert s2["incidents_by_status"].get("open", 0) == 0
+    # resource assignments: every dispatched unit reports the incident(s) it is committed to
+    assigned = client.get(f"/api/scenarios/{sid}/resources", params={"state": "assigned"}).json()
+    assert len(assigned) == c["units_dispatched"] and all(r["assigned_incidents"] for r in assigned)
+    held = client.get(f"/api/scenarios/{sid}/committed-assignments").json()
+    assert sum(1 for rows in held.values() for a in rows if a["status"] == "assigned") == m["slots_filled"]
+
+    # a new incident makes a fresh proposal; until it is committed, committed state stays put
+    new = client.post(f"/api/scenarios/{sid}/incidents",
+                      json={"category": "medical", "severity": 1, "lat": 23.78, "lon": 90.40}).json()
+    run2 = client.post(f"/api/scenarios/{sid}/solve", json={"algorithm": "min_conflicts", "seed": 3}).json()
+    s3 = client.get(f"/api/scenarios/{sid}/summary").json()
+    assert s3["committed"] == {**c2, "awaiting_allocation": c2["awaiting_allocation"] + 1,
+                               "open": c2["open"] + 1, "incidents_active": c2["incidents_active"] + 1}
+    assert s3["proposal"]["run"]["id"] == run2["id"]
+    covered = {a["incident"] for a in run2["assignments"]}
+    assert new["code"] in covered and not covered & set(held)
+    # if the scenario changes again, the proposal is flagged as not committable
+    client.post(f"/api/scenarios/{sid}/incidents",
+                json={"category": "fire", "severity": 2, "lat": 23.76, "lon": 90.41})
+    s4 = client.get(f"/api/scenarios/{sid}/summary").json()
+    assert not s4["proposal"]["commit_ready"] and s4["proposal"]["issues"]
+    client.post(f"/api/scenarios/{sid}/reset")

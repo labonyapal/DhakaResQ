@@ -1,16 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAction, useAsync } from "../hooks/useAsync";
+import type { IncidentAllocation } from "../hooks/useData";
 import { useScenario } from "../hooks/useScenario";
 import { api } from "../services/api";
 import type { AssignmentRow, Incident } from "../types/api";
 import { CATEGORY_LABEL, PRIORITY_COLOR, RTYPE_COLOR, RTYPE_LABEL, fmt } from "../types/labels";
 import { Button, ErrorBanner, Pill, PriorityBadge, Spinner, StatusBadge, cx } from "../components/ui";
 
-export default function IncidentDetailPanel({ incident, assignments, runId, onChanged, onClose }: {
+export default function IncidentDetailPanel({ incident, allocation, onChanged, onClose }: {
   incident: Incident;
-  assignments: AssignmentRow[] | undefined;
-  runId: number | undefined;
+  /** committed rows for committed incidents, latest-proposal rows for pending ones */
+  allocation: IncidentAllocation | undefined;
   onChanged: () => void;
   onClose?: () => void;
 }) {
@@ -23,6 +24,8 @@ export default function IncidentDetailPanel({ incident, assignments, runId, onCh
   const close = useAction(async () => { await api.closeIncident(incident.id); onChanged(); });
   const windows = current?.config.response_windows_minutes;
   const windowMin = windows?.[incident.priority];
+  const assignments: AssignmentRow[] | undefined = allocation?.rows;
+  const runId = allocation?.runId;
 
   return (
     <div className="flex flex-col gap-4 text-sm">
@@ -67,11 +70,13 @@ export default function IncidentDetailPanel({ incident, assignments, runId, onCh
 
       <section>
         <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-ink-400">
-          Allocation {runId ? `(latest run #${runId})` : ""}
+          Allocation {allocation && (allocation.source === "proposal"
+            ? `· proposal, not committed (run #${runId})`
+            : `· committed (run #${runId})`)}
         </h3>
         {!assignments || assignments.length === 0 ? (
           <div className="text-ink-400">
-            {incident.status === "closed" ? "Incident closed." : runId ? "Not part of the latest run (created or reopened after it)." : "No allocation run yet."}
+            {incident.status === "closed" ? "Incident closed." : "No committed allocation, and the latest proposal does not cover it. Run a solver."}
           </div>
         ) : (
           <ul className="flex flex-col gap-2">

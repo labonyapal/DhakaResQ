@@ -24,10 +24,9 @@ from app.csp.validator import validate
 from app.models.entities import Assignment, ExperimentRun, Incident, Resource, Scenario
 from app.routing.graph import get_graph
 from app.routing.travel import TravelTable, travel_cache
+from app.services.allocation_state import ALLOCATABLE_STATUSES, incident_outcomes
 from app.services.scenario_service import get_scenario, log_event, road_conditions, run_brief
 from app.simulation.profiles import expand_requirements, sim_config
-
-ALLOCATABLE_STATUSES = ("open", "unallocated")
 
 
 @dataclass
@@ -266,15 +265,17 @@ def commit_run(db: Session, run_id: int) -> dict:
             raise HTTPException(409, f"Unit {code} is no longer available")
     for code in used:
         locked[code].state = "assigned"
-    status: dict[str, list[bool]] = {}
-    for a in run.assignments:
-        status.setdefault(a.incident_code, []).append(a.status == "assigned")
+    outcomes = incident_outcomes(run.assignments)
     for inc in db.scalars(select(Incident).where(Incident.scenario_id == sid)):
-        if inc.code in status:
-            flags = status[inc.code]
-            inc.status = "allocated" if all(flags) else ("partial" if any(flags) else "unallocated")
+        if inc.code in outcomes:
+            inc.status = outcomes[inc.code]
     run.committed = True
-    log_event(db, sid, "dispatch", f"Run #{run.id} ({run.algorithm}) committed: "
-                                   f"{len(used)} units dispatched (simulated)")
+    n_out = {s: sum(1 for v in outcomes.values() if v == s)
+             for s in ("allocated", "partial", "unallocated")}
+    log_event(db, sid, "dispatch",
+              f"Run #{run.id} ({run.algorithm}) committed: {len(used)} units dispatched (simulated); "
+              f"incidents {n_out['allocated']} allocated, {n_out['partial']} partial, "
+              f"{n_out['unallocated']} unallocated")
     db.commit()
-    return {"run_id": run.id, "committed": True, "units_dispatched": len(used)}
+    return {"run_id": run.id, "committed": True, "units_dispatched": len(used),
+            "incident_statuses": n_out}

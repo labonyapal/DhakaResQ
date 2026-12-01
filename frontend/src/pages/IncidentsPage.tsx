@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAction, useAsync } from "../hooks/useAsync";
-import { useAssignmentsByIncident, useLatestRun } from "../hooks/useData";
+import { useAllocationView } from "../hooks/useData";
 import { useScenario } from "../hooks/useScenario";
 import { api } from "../services/api";
 import type { Category, Incident, Priority } from "../types/api";
@@ -25,8 +25,7 @@ export default function IncidentsPage() {
     () => (scenarioId === null ? null : api.incidents(scenarioId, { q: qDebounced, priority, category, status })),
     [scenarioId, version, qDebounced, priority, category, status],
   );
-  const run = useLatestRun();
-  const byInc = useAssignmentsByIncident(run.data);
+  const { byInc } = useAllocationView();
 
   if (scenarioId === null) return <NoScenario />;
   const selected = list.data?.find((i) => i.id === selectedId) ?? null;
@@ -70,7 +69,8 @@ export default function IncidentsPage() {
             </thead>
             <tbody>
               {list.data?.map((inc) => {
-                const rows = byInc.get(inc.code);
+                const alloc = byInc.get(inc.code);
+                const rows = alloc?.rows;
                 const filled = rows?.filter((r) => r.status === "assigned").length ?? 0;
                 return (
                   <tr key={inc.id} onClick={() => setSelectedId(inc.id)}
@@ -92,7 +92,11 @@ export default function IncidentsPage() {
                     <td className={td}>
                       <div className="flex items-center gap-2">
                         <StatusBadge s={inc.status} />
-                        {rows && <span className="tabular text-[11px] text-ink-400">{filled}/{rows.length} slots</span>}
+                        {alloc && rows && (
+                          <span className="tabular text-[11px] text-ink-400" title={alloc.source === "proposal" ? `Latest proposal (run #${alloc.runId}), not committed` : `Committed in run #${alloc.runId}`}>
+                            {filled}/{rows.length} slots {alloc.source === "proposal" ? "proposed" : "committed"}
+                          </span>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -107,7 +111,7 @@ export default function IncidentsPage() {
         {creating ? (
           <CreateIncident scenarioId={scenarioId} onDone={(inc) => { setCreating(false); if (inc) { setSelectedId(inc.id); touch(); } }} />
         ) : selected ? (
-          <IncidentDetailPanel incident={selected} assignments={byInc.get(selected.code)} runId={run.data?.id}
+          <IncidentDetailPanel incident={selected} allocation={byInc.get(selected.code)}
             onChanged={touch} onClose={() => setSelectedId(null)} />
         ) : (
           <Empty title="No incident selected">Select a row to see requirements, deadline, candidate units, route feasibility and allocation.</Empty>

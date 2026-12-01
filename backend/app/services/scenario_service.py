@@ -15,6 +15,10 @@ from app.models.entities import (
     EventLog, ExperimentRun, Incident, Resource, ResourceBase, RoadCondition, Scenario,
 )
 from app.routing.conditions import RoadConditions
+from app.services.allocation_state import (
+    ALLOCATABLE_STATUSES, allocation_counts, committed_assignments, committed_runs,
+    latest_proposal, proposal_issues,
+)
 from app.routing.graph import get_graph
 from app.simulation.generator import GenParams, generate
 
@@ -186,6 +190,7 @@ def summary(db: Session, scenario_id: int) -> dict:
     events = db.scalars(select(EventLog).where(EventLog.scenario_id == sc.id)
                         .order_by(EventLog.id.desc()).limit(15)).all()
     return {
+        **allocation_summary(db, sc),
         "scenario": scenario_brief(sc),
         "incidents_total": len(inc),
         "incidents_by_priority": {k: dict(v) for k, v in by_pri_status.items()},
@@ -194,9 +199,39 @@ def summary(db: Session, scenario_id: int) -> dict:
         "resources_total": len(res),
         "resources_by_type": {k: dict(v) for k, v in by_type_state.items()},
         "road_conditions": dict(Counter(c.kind for c in sc.road_conditions)),
+        # newest run of any kind (proposal, committed or comparison); kept for API compatibility
         "latest_run": run_brief(latest) if latest else None,
         "events": [{"ts": e.ts.isoformat(), "kind": e.kind, "message": e.message} for e in events],
     }
+
+
+def allocation_summary(db: Session, sc: Scenario) -> dict:
+    """Committed state (incident/resource tables) and the latest proposal, kept separate."""
+    cruns = committed_runs(db, sc.id)
+    active = [i for i in sc.incidents if i.status != "closed"]
+    status = Counter(i.status for i in active)
+    rows = committed_assignments(cruns)
+    slots = allocation_counts(a for i in active for a in rows.get(i.code, []))
+    committed = {
+        "run_ids": [r.id for r in cruns],
+        "latest_run": run_brief(cruns[-1]) if cruns else None,
+        "incidents_active": len(active),
+        "fully_allocated": status["allocated"],
+        "partially_allocated": status["partial"],
+        "unallocated": status["unallocated"],
+        "open": status["open"],
+        "awaiting_allocation": sum(status[s] for s in ALLOCATABLE_STATUSES),
+        "slots_filled": slots["slots_filled"],
+        "slots_total": slots["slots_total"],
+        "units_committed": slots["units_used"],
+    }
+    prop = latest_proposal(db, sc.id, cruns[-1].id if cruns else None)
+    proposal = None
+    if prop is not None:
+        issues = proposal_issues(sc, prop)
+        proposal = {"run": run_brief(prop), **allocation_counts(prop.assignments),
+                    "commit_ready": not issues, "issues": issues}
+    return {"committed": committed, "proposal": proposal}
 
 
 def scenario_brief(sc: Scenario) -> dict:

@@ -6,6 +6,7 @@ from app.schemas.api import (
     IncidentCreate, IncidentOut, IncidentUpdate, ResourceOut, ResourceUpdate, RoadConditionToggle,
 )
 from app.services import inventory_service as svc
+from app.services.allocation_state import unit_commitments
 
 router = APIRouter(tags=["incidents & resources"])
 
@@ -45,7 +46,10 @@ def delete_incident(incident_id: int, db: Session = Depends(get_db)):
 @router.get("/scenarios/{scenario_id}/resources", response_model=list[ResourceOut])
 def list_resources(scenario_id: int, rtype: str | None = None, state: str | None = None,
                    base_id: str | None = None, db: Session = Depends(get_db)):
-    return svc.list_resources(db, scenario_id, rtype, state, base_id)
+    held = unit_commitments(db, scenario_id)
+    return [ResourceOut.model_validate(r).model_copy(
+                update={"assigned_incidents": held.get(r.code, []) if r.state != "available" else []})
+            for r in svc.list_resources(db, scenario_id, rtype, state, base_id)]
 
 
 @router.patch("/resources/{resource_id}", response_model=ResourceOut)

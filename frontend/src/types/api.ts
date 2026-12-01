@@ -49,6 +49,8 @@ export interface Resource {
   initial_state: string;
   cost_base: number;
   cost_per_km: number;
+  /** incidents this unit is committed to (committed runs only); empty while available */
+  assigned_incidents: string[];
 }
 
 export interface Base {
@@ -174,6 +176,7 @@ export interface AssignmentRow {
   domain_size_initial: number;
   domain_size_after_ac3: number | null;
   reason: string;
+  run_id?: number;
 }
 
 export interface RunDetail extends RunBrief {
@@ -200,8 +203,41 @@ export interface Summary {
   resources_total: number;
   resources_by_type: Record<string, Record<string, number>>;
   road_conditions: Record<string, number>;
+  /** newest run of any kind (proposal, committed or comparison) */
   latest_run: RunBrief | null;
+  committed: CommittedState;
+  proposal: AllocationProposal | null;
   events: { ts: string; kind: string; message: string }[];
+}
+
+/** What the incident/resource tables hold: changed only by committing a run. */
+export interface CommittedState {
+  run_ids: number[];
+  latest_run: RunBrief | null;
+  incidents_active: number;
+  fully_allocated: number;
+  partially_allocated: number;
+  unallocated: number;
+  open: number;
+  /** open + unallocated: incidents the next solve will consider */
+  awaiting_allocation: number;
+  slots_filled: number;
+  slots_total: number;
+  units_committed: number;
+}
+
+/** Newest uncommitted run created after the last commit. */
+export interface AllocationProposal {
+  run: RunBrief;
+  incidents: number;
+  fully_allocated: number;
+  partially_allocated: number;
+  unallocated: number;
+  slots_filled: number;
+  slots_total: number;
+  units_used: number;
+  commit_ready: boolean;
+  issues: string[];
 }
 
 export interface CandidateRow {
