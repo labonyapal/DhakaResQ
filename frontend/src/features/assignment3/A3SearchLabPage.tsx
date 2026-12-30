@@ -4,9 +4,12 @@ import { Button, Card, ErrorBanner, Field, Input, SimBadge, cx, td, th } from ".
 import { useAction, useAsync } from "../../hooks/useAsync";
 import AdversarialMap from "../../map/AdversarialMap";
 import { a3api } from "../../services/a3api";
-import type { DecisionParams, DecisionResult } from "../../types/a3";
+import type { A3Algorithm, DecisionParams, DecisionResult } from "../../types/a3";
 import { A3_COLOR, A3_LABEL, KIND_LABEL, n2 } from "./a3model";
 import { AlgoDot, GameFields, SourceBadge } from "./parts";
+import { SearchTreeCard } from "./SearchTreeView";
+
+const ALL_ALGS: A3Algorithm[] = ["minimax", "alphabeta", "mcts"];
 
 const DEFAULTS: DecisionParams = {
   graph: "full", scenario: "combined", seed: 1, source: null, target: null, leg_m: null, max_branch: 3,
@@ -34,16 +37,31 @@ export default function A3SearchLabPage() {
       <div className="grid gap-4 xl:grid-cols-[20rem_minmax(0,1fr)]">
         <Card title="Configuration" bodyClass="flex flex-col gap-3">
           <GameFields meta={meta.data} value={p} onChange={(v) => setP({ ...p, ...v })} />
+          <Field label="Algorithms to run" hint="Run one algorithm or all three on the same decision">
+            <div className="flex flex-wrap gap-3 pt-1">
+              {ALL_ALGS.map((a) => (
+                <label key={a} className="flex cursor-pointer items-center gap-1.5 text-sm text-ink-100">
+                  <input type="checkbox" id={`alg-${a}`} checked={p.algorithms.includes(a)} className="accent-sky-400"
+                    onChange={(e) => setP({ ...p, algorithms: e.target.checked ? ALL_ALGS.filter((x) => x === a || p.algorithms.includes(x)) : p.algorithms.filter((x) => x !== a) })} />
+                  <AlgoDot alg={a} />
+                </label>
+              ))}
+            </div>
+          </Field>
           <Field label="Search depth (plies, MAX+MIN)" hint="Identical for Minimax, Alpha-Beta and MCTS">
             <Input type="number" min={1} max={8} value={p.depth} onChange={(e) => setP({ ...p, depth: Number(e.target.value) })} />
           </Field>
           <Field label="MCTS rollout budgets" hint="e.g. 50, 100, 200, 400">
-            <Input value={budgets} onChange={(e) => setBudgets(e.target.value)} />
+            <Input value={budgets} disabled={!p.algorithms.includes("mcts")} onChange={(e) => setBudgets(e.target.value)} />
           </Field>
-          <Field label="MCTS seeds (repeated runs)" hint="Fixed seeds → reproducible; several seeds → variability">
-            <Input value={seeds} onChange={(e) => setSeeds(e.target.value)} />
+          <Field label="MCTS seeds (repeated runs)" hint="Fixed seeds → reproducible; several seeds → variability. The search tree is shown for the first seed.">
+            <Input value={seeds} disabled={!p.algorithms.includes("mcts")} onChange={(e) => setSeeds(e.target.value)} />
           </Field>
-          <Button variant="primary" busy={run.busy} onClick={async () => { const r = await run.run(); if (r) setRes(r); }}>Run comparison</Button>
+          <Button variant="primary" busy={run.busy} disabled={!p.algorithms.length}
+            onClick={async () => { const r = await run.run(); if (r) setRes(r); }}>
+            {p.algorithms.length === 1 ? `Run ${A3_LABEL[p.algorithms[0]]}` : p.algorithms.length ? "Run comparison" : "Select an algorithm"}
+          </Button>
+          <p className="text-[11px] text-ink-500">The search tree card replays each algorithm's real game tree step by step. Depth 2–3 gives a fully labelled tree.</p>
           <p className="text-[11px] text-ink-500">On the full network a depth-5 Minimax can take tens of seconds; every number shown is measured, never estimated.</p>
           <ErrorBanner error={run.error ?? meta.error} />
         </Card>
@@ -51,6 +69,7 @@ export default function A3SearchLabPage() {
           <Card><p className="text-sm text-ink-400">Run a comparison to see nodes visited / expanded / pruned, runtimes, the selected actions and how MCTS changes with its rollout budget.</p></Card>
         )}
       </div>
+      {res && <SearchTreeCard key={res.run_id} r={res} />}
     </div>
   );
 }
@@ -74,7 +93,7 @@ function Results({ r }: { r: DecisionResult }) {
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <Card title={<span className="flex items-center gap-2">Minimax vs Alpha-Beta <SourceBadge source="live" /></span>}
+      {algs.length > 0 && <Card title={<span className="flex items-center gap-2">{algs.length === 2 ? "Minimax vs Alpha-Beta" : A3_LABEL[algs[0]]} <SourceBadge source="live" /></span>}
         actions={<span className="text-xs text-ink-400">run #{r.run_id} · {r.graph.name} ({r.graph.nodes.toLocaleString()} nodes) · {r.scenario.letter}. {r.scenario.title} · depth {r.depth}</span>}>
         {r.checks && (
           <div className="mb-3 flex flex-wrap gap-2 text-xs">
@@ -110,7 +129,7 @@ function Results({ r }: { r: DecisionResult }) {
               series={[{ key: "minimax", label: "Minimax", color: A3_COLOR.minimax }, { key: "alphabeta", label: "Alpha-Beta", color: A3_COLOR.alphabeta }]} />
           </div>
         )}
-      </Card>
+      </Card>}
 
       {r.mcts_summary.length > 0 && (
         <Card title={<span className="flex items-center gap-2">MCTS – rollout budgets <SourceBadge source="live" /></span>}>
@@ -160,8 +179,8 @@ function Results({ r }: { r: DecisionResult }) {
       <Card title="Root options on the map">
         <div className="h-72 overflow-hidden rounded-lg border border-ink-700">
           <AdversarialMap layer="actual" source={r.source_latlon} target={r.target_latlon}
-            plan={mm?.route_coords ?? ab?.route_coords ?? null}
-            alternatives={r.root_options.filter((o) => o.action !== (mm?.action ?? ab?.action)).map((o) => o.coords)}
+            plan={mm?.route_coords ?? ab?.route_coords ?? r.mcts[0]?.route_coords ?? null}
+            alternatives={r.root_options.filter((o) => o.action !== (mm?.action ?? ab?.action ?? r.mcts[0]?.action)).map((o) => o.coords)}
             fitKey={`${r.run_id}`} />
         </div>
         <ul className="mt-2 text-xs text-ink-300">

@@ -248,6 +248,28 @@ export interface DecisionAlgResult {
   stats: SearchStats;
   root: RootRow[];
   route_coords: LatLng[] | null;
+  /** Search tree recorded by a traced replay of this run (live view only, not stored). */
+  trace?: SearchTrace;
+}
+
+/** One game-tree node of a recorded search. `key`/`kind` describe the action that led to it. */
+export interface TraceNode {
+  id: number;
+  parent: number | null;
+  ply: number;
+  player: "MAX" | "MIN";
+  key: string | null;
+  kind: string | null;
+}
+
+/** Event list as produced by backend/app/search/trace.py (first element = event type). */
+export type TraceEvent = [string, ...unknown[]];
+
+export interface SearchTrace {
+  nodes: TraceNode[];
+  events: TraceEvent[];
+  truncated: boolean;
+  consistent: boolean;
 }
 
 export interface MctsRun extends Omit<DecisionAlgResult, "label"> {
