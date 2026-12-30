@@ -29,6 +29,7 @@ from app.models.adversarial import AdversarialRun
 from app.schemas.adversarial import DecisionRequest, EpisodeRequest, GameIn
 from app.search.engine import ALGORITHM_LABEL, ALGORITHMS, SearchConfig, run_search
 from app.search.game import GameConfig
+from app.search.trace import TreeTrace
 
 RESULTS_FILE = ggm.BENCHMARK_DIR / "results" / "a3_benchmarks.json"
 _table_ready = False
@@ -195,6 +196,20 @@ def _sd(xs: list[float]) -> float:
     return statistics.stdev(xs) if len(xs) > 1 else 0.0
 
 
+def _traced(alg: str, game, root, cfg: SearchConfig, measured, seed: int = 0) -> dict:
+    """Re-run an already measured search with a tree recorder, for the Search-tree view only.
+
+    The measured numbers come from the untraced run. This replay uses the same game, seed and
+    configuration (graph-search caches are warm, so it is fast) and must select the same action
+    with the same value; ``consistent`` reports that check."""
+    tr = TreeTrace()
+    r = run_search(alg, game, root, cfg, seed=seed, tracer=tr)
+    same_action = (r.action.key if r.action else None) == (measured.action.key if measured.action else None)
+    same_value = (r.value == measured.value) or (
+        math.isfinite(r.value) and math.isfinite(measured.value) and abs(r.value - measured.value) <= 1e-9)
+    return {**tr.as_dict(), "consistent": bool(same_action and same_value)}
+
+
 def decision(db: Session, req: DecisionRequest) -> dict:
     """One decision from the initial state, every algorithm on the SAME game, depth, action
     order and evaluation function; graph-search caches are cleared before every run."""
@@ -225,6 +240,9 @@ def decision(db: Session, req: DecisionRequest) -> dict:
             "stats": r.stats.as_dict(), "root": r.root,
             "route_coords": gg.path_coords(s, r.action.route_edges) if r.action else None,
         }
+        if r.completed:
+            out["results"][alg]["trace"] = _traced(
+                alg, game, root, SearchConfig(depth=req.depth, time_limit_s=req.time_limit_s), r)
     mm, ab = out["results"].get("minimax"), out["results"].get("alphabeta")
     if mm and ab and mm["completed"] and ab["completed"]:
         v1, v2 = mm["stats"]["nodes_visited"], ab["stats"]["nodes_visited"]
@@ -250,6 +268,10 @@ def decision(db: Session, req: DecisionRequest) -> dict:
                        "kind": r.action.kind if r.action else None, "value": r.value,
                        "stats": r.stats.as_dict(), "root": r.root,
                        "route_coords": gg.path_coords(s, r.action.route_edges) if r.action else None}
+                if sd == req.mcts_seeds[0] and r.completed:
+                    row["trace"] = _traced("mcts", game, root, SearchConfig(
+                        depth=req.depth, rollouts=b, uct_c=req.uct_c, time_limit_s=req.time_limit_s),
+                        r, seed=sd)
                 rows.append(row)
                 out["mcts"].append(row)
             acts = Counter(r["action"] for r in rows)
@@ -273,8 +295,12 @@ def decision(db: Session, req: DecisionRequest) -> dict:
                   for a, v in out["results"].items()}}
     total_ms = sum(v["stats"]["runtime_ms"] for v in out["results"].values()) + sum(
         r["stats"]["runtime_ms"] for r in out["mcts"])
+    # search-tree traces are large and only used for the live view: not stored with the run
+    stored = {**out, "results": {a: {k: v for k, v in x.items() if k != "trace"}
+                                 for a, x in out["results"].items()},
+              "mcts": [{k: v for k, v in m.items() if k != "trace"} for m in out["mcts"]]}
     out["run_id"] = _store(db, "decision", req.graph, req.scenario, ",".join(req.algorithms),
-                           req.seed, total_ms, req.model_dump(), summary, out)
+                           req.seed, total_ms, req.model_dump(), summary, stored)
     return out
 
 
