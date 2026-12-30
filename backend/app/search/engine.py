@@ -28,12 +28,12 @@ class SearchConfig:
 
 
 def run_search(algorithm: str, game: AdversarialGame, state: GameState, cfg: SearchConfig,
-               seed: int = 0) -> SearchResult:
+               seed: int = 0, tracer=None) -> SearchResult:
     if algorithm == "minimax":
-        return minimax_decision(game, state, cfg.depth, cfg.time_limit_s)
+        return minimax_decision(game, state, cfg.depth, cfg.time_limit_s, tracer=tracer)
     if algorithm == "alphabeta":
-        return alphabeta_decision(game, state, cfg.depth, cfg.time_limit_s)
+        return alphabeta_decision(game, state, cfg.depth, cfg.time_limit_s, tracer=tracer)
     if algorithm == "mcts":
         return mcts_decision(game, state, cfg.rollouts, cfg.depth, seed=seed, uct_c=cfg.uct_c,
-                             greedy_p=cfg.greedy_p, time_limit_s=cfg.time_limit_s)
+                             greedy_p=cfg.greedy_p, time_limit_s=cfg.time_limit_s, tracer=tracer)
     raise ValueError(f"unknown algorithm {algorithm!r}")
